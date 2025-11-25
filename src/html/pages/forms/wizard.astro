@@ -1,0 +1,628 @@
+---
+import Head from "@components/_head.astro";
+import Footer from "@components/dashboard/_footer.astro";
+import Topbar from "@components/dashboard/_topbar.astro";
+import Sidenav from "@components/dashboard/_sidenav.astro";
+import Scripts from "@components/_scripts.astro";
+
+const title = "AdminLTE 4 | Form Wizard";
+const path = "../../../dist";
+const mainPage = "forms";
+const page = "wizard";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <Head title={title} path={path} />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">{title}</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item">
+                    <a href="#">Home</a>
+                  </li>
+                  <li class="breadcrumb-item">
+                    <a href="#">Forms</a>
+                  </li>
+                  <li class="breadcrumb-item active" aria-current="page">
+                    {title}
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-12">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Multi-Step Form Wizard</h3>
+                  </div>
+                  <!--begin::Card Body-->
+                  <div class="card-body">
+                    <!--begin::Wizard Steps-->
+                    <ul class="nav nav-pills wizard-steps mb-4" role="tablist">
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="step1-tab" data-bs-toggle="tab" data-bs-target="#step1" type="button" role="tab" aria-controls="step1" aria-selected="true">
+                          <i class="fas fa-user me-2"></i>Personal Info
+                        </button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="step2-tab" data-bs-toggle="tab" data-bs-target="#step2" type="button" role="tab" aria-controls="step2" aria-selected="false">
+                          <i class="fas fa-address-book me-2"></i>Contact Details
+                        </button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="step3-tab" data-bs-toggle="tab" data-bs-target="#step3" type="button" role="tab" aria-controls="step3" aria-selected="false">
+                          <i class="fas fa-credit-card me-2"></i>Billing Information
+                        </button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="step4-tab" data-bs-toggle="tab" data-bs-target="#step4" type="button" role="tab" aria-controls="step4" aria-selected="false">
+                          <i class="fas fa-check-circle me-2"></i>Review & Submit
+                        </button>
+                      </li>
+                    </ul>
+                    <!--end::Wizard Steps-->
+                    <!--begin::Tab Content-->
+                    <div class="tab-content">
+                      <!--begin::Step 1-->
+                      <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="step1-tab">
+                        <form id="step1Form">
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone">
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="birthDate" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="birthDate" name="birthDate">
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label class="form-label">Gender</label>
+                                <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="gender" id="male" value="male">
+                                  <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                                  <label class="form-check-label" for="female">Female</label>
+                                </div>
+                                <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="gender" id="other" value="other">
+                                  <label class="form-check-label" for="other">Other</label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+                      <!--end::Step 1-->
+                      <!--begin::Step 2-->
+                      <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="step2-tab">
+                        <form id="step2Form">
+                          <div class="row">
+                            <div class="col-md-12">
+                              <div class="form-group mb-3">
+                                <label for="address" class="form-label">Street Address</label>
+                                <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" name="city" required>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="state" class="form-label">State/Province</label>
+                                <input type="text" class="form-control" id="state" name="state">
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="zipCode" class="form-label">ZIP Code</label>
+                                <input type="text" class="form-control" id="zipCode" name="zipCode" required>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="country" class="form-label">Country</label>
+                                <select class="form-select" id="country" name="country" required>
+                                  <option value="">Select a country</option>
+                                  <option value="US">United States</option>
+                                  <option value="CA">Canada</option>
+                                  <option value="UK">United Kingdom</option>
+                                  <option value="AU">Australia</option>
+                                  <option value="DE">Germany</option>
+                                  <option value="FR">France</option>
+                                  <option value="JP">Japan</option>
+                                  <option value="CN">China</option>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+                      <!--end::Step 2-->
+                      <!--begin::Step 3-->
+                      <div class="tab-pane fade" id="step3" role="tabpanel" aria-labelledby="step3-tab">
+                        <form id="step3Form">
+                          <div class="row">
+                            <div class="col-md-12">
+                              <div class="form-group mb-3">
+                                <label for="cardName" class="form-label">Name on Card</label>
+                                <input type="text" class="form-control" id="cardName" name="cardName" required>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-8">
+                              <div class="form-group mb-3">
+                                <label for="cardNumber" class="form-label">Card Number</label>
+                                <input type="text" class="form-control" id="cardNumber" name="cardNumber" required>
+                              </div>
+                            </div>
+                            <div class="col-md-4">
+                              <div class="form-group mb-3">
+                                <label for="cvv" class="form-label">CVV</label>
+                                <input type="text" class="form-control" id="cvv" name="cvv" required>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="expMonth" class="form-label">Expiration Month</label>
+                                <select class="form-select" id="expMonth" name="expMonth" required>
+                                  <option value="">Select month</option>
+                                  <option value="01">January</option>
+                                  <option value="02">February</option>
+                                  <option value="03">March</option>
+                                  <option value="04">April</option>
+                                  <option value="05">May</option>
+                                  <option value="06">June</option>
+                                  <option value="07">July</option>
+                                  <option value="08">August</option>
+                                  <option value="09">September</option>
+                                  <option value="10">October</option>
+                                  <option value="11">November</option>
+                                  <option value="12">December</option>
+                                </select>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group mb-3">
+                                <label for="expYear" class="form-label">Expiration Year</label>
+                                <select class="form-select" id="expYear" name="expYear" required>
+                                  <!-- Years will be populated by JavaScript -->
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-12">
+                              <div class="form-group mb-3">
+                                <label for="billingAddress" class="form-label">Billing Address (if different from above)</label>
+                                <textarea class="form-control" id="billingAddress" name="billingAddress" rows="3"></textarea>
+                              </div>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+                      <!--end::Step 3-->
+                      <!--begin::Step 4-->
+                      <div class="tab-pane fade" id="step4" role="tabpanel" aria-labelledby="step4-tab">
+                        <div class="row">
+                          <div class="col-md-12">
+                            <h4>Review Your Information</h4>
+                            <hr>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-6">
+                            <h5>Personal Information</h5>
+                            <div class="review-item mb-2">
+                              <strong>First Name:</strong> <span id="reviewFirstName"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Last Name:</strong> <span id="reviewLastName"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Email:</strong> <span id="reviewEmail"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Phone:</strong> <span id="reviewPhone"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Date of Birth:</strong> <span id="reviewBirthDate"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Gender:</strong> <span id="reviewGender"></span>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <h5>Contact Information</h5>
+                            <div class="review-item mb-2">
+                              <strong>Address:</strong> <span id="reviewAddress"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>City:</strong> <span id="reviewCity"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>State:</strong> <span id="reviewState"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>ZIP Code:</strong> <span id="reviewZipCode"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Country:</strong> <span id="reviewCountry"></span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row mt-4">
+                          <div class="col-md-12">
+                            <h5>Billing Information</h5>
+                            <div class="review-item mb-2">
+                              <strong>Card Name:</strong> <span id="reviewCardName"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Card Number:</strong> <span id="reviewCardNumber"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Expiration Date:</strong> <span id="reviewExpDate"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>CVV:</strong> <span id="reviewCVV"></span>
+                            </div>
+                            <div class="review-item mb-2">
+                              <strong>Billing Address:</strong> <span id="reviewBillingAddress"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!--end::Step 4-->
+                    </div>
+                    <!--end::Tab Content-->
+                    <!--begin::Wizard Navigation Buttons-->
+                    <div class="d-flex justify-content-between mt-4">
+                      <button type="button" class="btn btn-secondary" id="prevBtn">
+                        <i class="fas fa-arrow-left me-2"></i>Previous
+                      </button>
+                      <div>
+                        <button type="button" class="btn btn-primary" id="nextBtn">
+                          Next<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button type="button" class="btn btn-success" id="submitBtn" style="display: none;">
+                          <i class="fas fa-check me-2"></i>Submit
+                        </button>
+                        <button type="button" class="btn btn-danger" id="resetBtn">
+                          <i class="fas fa-times me-2"></i>Reset
+                        </button>
+                      </div>
+                    </div>
+                    <!--end::Wizard Navigation Buttons-->
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+        <!-- Form Wizard Script -->
+        <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Form data storage
+      let formData = {};
+      let currentStep = 1;
+      const totalSteps = 4;
+
+      // Initialize expiration years
+      const currentYear = new Date().getFullYear();
+      const expYearSelect = document.getElementById('expYear');
+      for (let i = currentYear; i <= currentYear + 10; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        expYearSelect.appendChild(option);
+      }
+
+      // Update step navigation
+      function updateStepNavigation() {
+        // Update step indicators
+        const navLinks = document.querySelectorAll('.wizard-steps .nav-link');
+        navLinks.forEach((link, index) => {
+          const step = index + 1;
+          if (step < currentStep) {
+            link.classList.remove('active');
+            link.classList.add('completed');
+          } else if (step === currentStep) {
+            link.classList.add('active');
+            link.classList.remove('completed');
+          } else {
+            link.classList.remove('active', 'completed');
+          }
+        });
+
+        // Update navigation buttons
+        document.getElementById('prevBtn').disabled = currentStep === 1;
+        if (currentStep === totalSteps) {
+          document.getElementById('nextBtn').style.display = 'none';
+          document.getElementById('submitBtn').style.display = 'inline-block';
+        } else {
+          document.getElementById('nextBtn').style.display = 'inline-block';
+          document.getElementById('submitBtn').style.display = 'none';
+        }
+      }
+
+      // Save form data
+      function saveFormData(step) {
+        const form = document.getElementById(`step${step}Form`);
+        const data = new FormData(form);
+        const formDataObj = Object.fromEntries(data.entries());
+        formData = { ...formData, ...formDataObj };
+      }
+
+      // Load form data
+      function loadFormData(step) {
+        const form = document.getElementById(`step${step}Form`);
+        const inputs = form.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+          const name = input.getAttribute('name');
+          if (formData[name]) {
+            input.value = formData[name];
+          }
+        });
+      }
+
+      // Update review data
+      function updateReviewData() {
+        document.getElementById('reviewFirstName').textContent = formData.firstName || '';
+        document.getElementById('reviewLastName').textContent = formData.lastName || '';
+        document.getElementById('reviewEmail').textContent = formData.email || '';
+        document.getElementById('reviewPhone').textContent = formData.phone || '';
+        document.getElementById('reviewBirthDate').textContent = formData.birthDate || '';
+        document.getElementById('reviewGender').textContent = formData.gender || '';
+        document.getElementById('reviewAddress').textContent = formData.address || '';
+        document.getElementById('reviewCity').textContent = formData.city || '';
+        document.getElementById('reviewState').textContent = formData.state || '';
+        document.getElementById('reviewZipCode').textContent = formData.zipCode || '';
+        document.getElementById('reviewCountry').textContent = formData.country || '';
+        document.getElementById('reviewCardName').textContent = formData.cardName || '';
+        document.getElementById('reviewCardNumber').textContent = formData.cardNumber || '';
+        document.getElementById('reviewExpDate').textContent = `${formData.expMonth || ''}/${formData.expYear || ''}`;
+        document.getElementById('reviewCVV').textContent = formData.cvv || '';
+        document.getElementById('reviewBillingAddress').textContent = formData.billingAddress || '';
+      }
+
+      // Validate email format
+      function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+
+      // Validate credit card number (basic check)
+      function isValidCreditCard(number) {
+        const cardRegex = /^[0-9]{13,19}$/;
+        return cardRegex.test(number);
+      }
+
+      // Validate CVV
+      function isValidCVV(cvv) {
+        const cvvRegex = /^[0-9]{3,4}$/;
+        return cvvRegex.test(cvv);
+      }
+
+      // Validate current step form
+      function validateCurrentForm() {
+        let isValid = true;
+        const currentForm = document.getElementById(`step${currentStep}Form`);
+        const inputs = currentForm.querySelectorAll('input[required], select[required], textarea[required]');
+
+        // Clear previous errors
+        currentForm.querySelectorAll('.is-invalid').forEach(input => {
+          input.classList.remove('is-invalid');
+        });
+        currentForm.querySelectorAll('.invalid-feedback').forEach(error => {
+          error.remove();
+        });
+
+        inputs.forEach(input => {
+          const value = input.value.trim();
+          if (!value) {
+            showError(input, 'This field is required');
+            isValid = false;
+          } else if (input.type === 'email' && !isValidEmail(value)) {
+            showError(input, 'Please enter a valid email address');
+            isValid = false;
+          } else if (input.name === 'cardNumber' && !isValidCreditCard(value)) {
+            showError(input, 'Please enter a valid credit card number');
+            isValid = false;
+          } else if (input.name === 'cvv' && !isValidCVV(value)) {
+            showError(input, 'Please enter a valid CVV');
+            isValid = false;
+          }
+        });
+
+        return isValid;
+      }
+
+      // Show error message
+      function showError(input, message) {
+        const errorElement = document.createElement('span');
+        errorElement.className = 'invalid-feedback';
+        errorElement.textContent = message;
+        input.classList.add('is-invalid');
+        const formGroup = input.closest('.form-group');
+        formGroup.appendChild(errorElement);
+      }
+
+      // Next button click handler
+      document.getElementById('nextBtn').addEventListener('click', function () {
+        // Validate current step
+        const isValid = validateCurrentForm();
+        if (!isValid) {
+          return;
+        }
+
+        // Save current step data
+        saveFormData(currentStep);
+
+        // Move to next step
+        currentStep++;
+        const nextTab = document.querySelector(`.nav-link[href="#step${currentStep}"]`);
+        const tab = new bootstrap.Tab(nextTab);
+        tab.show();
+        updateStepNavigation();
+
+        // If next step is review step, update review data
+        if (currentStep === totalSteps) {
+          updateReviewData();
+        }
+      });
+
+      // Previous button click handler
+      document.getElementById('prevBtn').addEventListener('click', function () {
+        // Save current step data
+        saveFormData(currentStep);
+
+        // Move to previous step
+        currentStep--;
+        const prevTab = document.querySelector(`.nav-link[href="#step${currentStep}"]`);
+        const tab = new bootstrap.Tab(prevTab);
+        tab.show();
+        updateStepNavigation();
+        loadFormData(currentStep);
+      });
+
+      // Submit button click handler
+      document.getElementById('submitBtn').addEventListener('click', function () {
+        // Save review step data (if any)
+        saveFormData(currentStep);
+
+        // Show loading state
+        const submitBtn = this;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        submitBtn.disabled = true;
+
+        // Simulate form submission
+        setTimeout(function () {
+          // Show success message
+          alert('Form submitted successfully!');
+
+          // Reset form
+          document.getElementById('resetBtn').click();
+
+          // Reset submit button
+          submitBtn.innerHTML = '<i class="fas fa-check me-2"></i>Submit';
+          submitBtn.disabled = false;
+        }, 2000);
+      });
+
+      // Reset button click handler
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        // Reset form data
+        formData = {};
+
+        // Reset current step
+        currentStep = 1;
+
+        // Reset all forms
+        document.querySelectorAll('form').forEach(form => {
+          form.reset();
+          form.querySelectorAll('.is-valid, .is-invalid').forEach(input => {
+            input.classList.remove('is-valid', 'is-invalid');
+          });
+          form.querySelectorAll('.invalid-feedback').forEach(error => {
+            error.remove();
+          });
+        });
+
+        // Reset review data
+        document.querySelectorAll('.review-item span').forEach(span => {
+          span.textContent = '';
+        });
+
+        // Reset step navigation
+        const firstTab = document.querySelector('.nav-link:first-child');
+        const tab = new bootstrap.Tab(firstTab);
+        tab.show();
+        updateStepNavigation();
+      });
+
+      // Initialize step navigation
+      updateStepNavigation();
+    });
+        </script>
+      </main>
+      <!--end::App Main-->
+      <Footer path={path} />
+    </div>
+    <!--end::App Wrapper-->
+  </body>
+  <!--end::Body-->
+</html>
