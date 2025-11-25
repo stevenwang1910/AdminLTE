@@ -1,0 +1,45 @@
+// Notification Drawer Component
+// ------------------------------
+
+.notification-drawer {
+  min-width: 400px;
+  max-width: 500px;
+}
+
+.notification-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background-color 0.15s ease-in-out;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+}
+
+.notification-unread {
+  background-color: rgba(255, 193, 7, 0.05);
+  font-weight: 500;
+}
+
+.notification-read {
+  color: #6c757d;
+}
+
+// Responsive Design
+// ------------------------------
+
+@media (max-width: 576px) {
+  .notification-drawer {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
