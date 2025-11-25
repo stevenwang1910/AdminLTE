@@ -1,0 +1,176 @@
+/**
+ * --------------------------------------------
+ * @file AdminLTE _notification-drawer.scss
+ * @description Notification drawer styles for AdminLTE.
+ * @license MIT
+ * --------------------------------------------
+ */
+
+// Notification Drawer Container
+.notification-drawer {
+  .dropdown-menu {
+    max-width: 400px;
+    width: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+// Notification Header
+.notification-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid $dropdown-divider-bg;
+  background-color: $dropdown-bg;
+  color: $dropdown-header-color;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-lg;
+}
+
+// Notification Filter
+.notification-filter {
+  background-color: $dropdown-bg;
+  border-bottom: 1px solid $dropdown-divider-bg;
+  padding: .75rem 1.5rem;
+
+  .btn-group {
+    width: 100%;
+
+    .btn {
+      background-color: transparent;
+      border: none;
+      color: $dropdown-link-color;
+      flex: 1;
+      font-size: $font-size-sm;
+      padding: .25rem .5rem;
+      text-align: center;
+
+      &:hover {
+        background-color: $dropdown-link-hover-bg;
+        color: $dropdown-link-hover-color;
+      }
+
+      &.active {
+        background-color: $primary;
+        color: $white;
+      }
+    }
+  }
+}
+
+// Notification List
+.notification-list {
+  padding: 0;
+}
+
+// Notification Item
+.notification-item {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid $dropdown-divider-bg;
+  transition: all $transition-base;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: $dropdown-link-hover-bg;
+    color: $dropdown-link-hover-color;
+  }
+
+  .notification-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: $white;
+    font-size: $font-size-lg;
+  }
+}
+
+// Unread Notification
+.notification-unread {
+  background-color: rgba($primary, 0.05);
+  font-weight: $font-weight-medium;
+
+  .dropdown-item-title {
+    color: $primary;
+  }
+}
+
+// Read Notification
+.notification-read {
+  background-color: $dropdown-bg;
+  opacity: 0.8;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// Notification Actions
+.notification-actions {
+  background-color: $dropdown-bg;
+  border-top: 1px solid $dropdown-divider-bg;
+  padding: .75rem 1.5rem;
+
+  .btn {
+    font-size: $font-size-sm;
+    padding: .25rem .75rem;
+  }
+}
+
+// Notification Empty State
+.notification-empty {
+  color: $gray-500;
+  padding: 2rem 1.5rem;
+  text-align: center;
+
+  .bi {
+    color: $gray-400;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .notification-drawer {
+    .dropdown-menu {
+      width: 300px;
+      max-width: 300px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .notification-drawer {
+    .dropdown-menu {
+      width: 280px;
+      max-width: 280px;
+      right: 0 !important;
+      left: auto !important;
+    }
+  }
+}
+
+// Custom Scrollbar
+.notification-drawer .dropdown-menu {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $dropdown-bg;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $gray-400;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $gray-500;
+  }
+}

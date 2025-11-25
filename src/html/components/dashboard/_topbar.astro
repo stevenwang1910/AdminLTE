@@ -127,32 +127,41 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
       <!--end::Messages Dropdown Menu-->
 
       <!--begin::Notifications Dropdown Menu-->
-      <li class="nav-item dropdown">
-        <a class="nav-link" data-bs-toggle="dropdown" href="#">
+      <li class="nav-item dropdown notification-drawer">
+        <a class="nav-link" data-bs-toggle="dropdown" href="#" data-lte-toggle="notification-drawer">
           <i class="bi bi-bell-fill"></i>
-          <span class="navbar-badge badge text-bg-warning">15</span>
+          <span class="navbar-badge badge text-bg-warning notification-badge">0</span>
         </a>
         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-          <span class="dropdown-item dropdown-header">15 Notifications</span>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="bi bi-envelope me-2"></i> 4 new messages
-            <span class="float-end text-secondary fs-7">3 mins</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="bi bi-people-fill me-2"></i> 8 friend requests
-            <span class="float-end text-secondary fs-7">12 hours</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
-            <span class="float-end text-secondary fs-7">2 days</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item dropdown-footer">
-            See All Notifications
-          </a>
+          <!-- Notification Header -->
+          <div class="notification-header">
+            <i class="bi bi-bell-fill me-2"></i> Notifications
+          </div>
+          
+          <!-- Notification Filter -->
+          <div class="notification-filter">
+            <div class="btn-group" role="group">
+              <button type="button" class="btn active" data-lte-filter="all">All</button>
+              <button type="button" class="btn" data-lte-filter="system">System</button>
+              <button type="button" class="btn" data-lte-filter="business">Business</button>
+              <button type="button" class="btn" data-lte-filter="task">Tasks</button>
+            </div>
+          </div>
+          
+          <!-- Notification List -->
+          <div class="notification-list">
+            <!-- Notifications will be dynamically rendered here -->
+          </div>
+          
+          <!-- Notification Actions -->
+          <div class="notification-actions">
+            <button type="button" class="btn btn-sm btn-outline-primary me-2" data-lte-action="mark-all-read">
+              <i class="bi bi-check-all me-1"></i> Mark All Read
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-lte-action="clear-all">
+              <i class="bi bi-trash me-1"></i> Clear All
+            </button>
+          </div>
         </div>
       </li>
       <!--end::Notifications Dropdown Menu-->
