@@ -1,0 +1,352 @@
+---
+const { id = 'file-upload', title = 'File Upload', multiple = true, maxSize = 10485760, acceptedFiles = 'image/*,application/pdf' } = Astro.props;
+---
+
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">{title}</h3>
+  </div>
+  <div class="card-body">
+    <!-- Dropzone Area -->
+    <div id={id} class="dropzone" data-max-size={maxSize} data-accepted-files={acceptedFiles} data-multiple={multiple}>
+      <div class="dz-message needsclick">
+        <i class="bi bi-cloud-upload fs-2 text-muted"></i>
+        <p>Drag and drop files here or click to upload.</p>
+        <p class="text-sm text-muted">
+          (Max file size: {(maxSize / 1048576).toFixed(2)}MB, Accepted files: {acceptedFiles.replace(/\*/g, 'all')})
+        </p>
+      </div>
+    </div>
+
+    <!-- File List -->
+    <div id={`${id}-file-list`} class="mt-4">
+      <h5>Uploaded Files</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Size</th>
+              <th>Status</th>
+              <th>Upload Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id={`${id}-file-list-body`}>
+            <!-- File rows will be added here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Preview Modal -->
+<div class="modal fade" id={`${id}-preview-modal`} tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="previewModalLabel">File Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id={`${id}-preview-content`}></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Import Dropzone.js
+  import Dropzone from 'dropzone';
+  import 'dropzone/dist/dropzone.css';
+
+  // Initialize Dropzone
+  document.addEventListener('DOMContentLoaded', () => {
+    // Find all dropzone elements
+    const dropzoneElements = document.querySelectorAll('.dropzone');
+    
+    dropzoneElements.forEach(dropzoneElement => {
+      // Get the id from the element
+      const id = dropzoneElement.id;
+      if (!id) {
+        console.error('Dropzone element without id found');
+        return;
+      }
+
+      // Get other configuration from data attributes
+      const maxSize = parseInt(dropzoneElement.getAttribute('data-max-size')) || 10485760;
+      const acceptedFiles = dropzoneElement.getAttribute('data-accepted-files') || 'image/*,application/pdf';
+      const multiple = dropzoneElement.getAttribute('data-multiple') === 'true';
+
+      // Initialize Dropzone
+      const dropzone = new Dropzone(dropzoneElement, {
+        url: '/upload', // Mock URL
+        method: 'POST',
+        maxFilesize: maxSize / 1048576, // MB
+        acceptedFiles: acceptedFiles,
+        multiple: multiple,
+        parallelUploads: 5,
+        chunking: true,
+        forceChunking: true,
+        chunkSize: 1048576, // 1MB chunks
+        retryChunks: true,
+        retryChunksLimit: 3,
+        autoProcessQueue: true, // Auto upload files when added
+
+        // Customizing the dropzone appearance
+        dictDefaultMessage: '',
+        dictFallbackMessage: 'Your browser does not support drag and drop file uploads.',
+        dictFileTooBig: `File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB.`,
+        dictInvalidFileType: 'You can\'t upload files of this type.',
+        dictResponseError: 'Server responded with {{statusCode}} code.',
+        dictCancelUpload: 'Cancel upload',
+        dictCancelUploadConfirmation: 'Are you sure you want to cancel this upload?',
+        dictRemoveFile: 'Remove file',
+        dictRemoveFileConfirmation: null,
+        dictMaxFilesExceeded: 'You can\'t upload any more files.',
+
+        // Event handlers
+        init: function() {
+          this.on('addedfile', function(file) {
+            // Add file to the file list
+            addFileToList(file, id);
+          });
+
+          this.on('uploadprogress', function(file, progress, bytesSent) {
+            // Update progress bar
+            updateFileProgress(file, progress);
+          });
+
+          this.on('success', function(file, response) {
+            // Update file status to success
+            updateFileStatus(file, 'success', 'Uploaded', id);
+            // Add preview button
+            addPreviewButton(file, id);
+          });
+
+          this.on('error', function(file, errorMessage) {
+            // Update file status to error
+            updateFileStatus(file, 'error', errorMessage, id);
+          });
+
+          this.on('cancelled', function(file) {
+            // Update file status to cancelled
+            updateFileStatus(file, 'cancelled', 'Cancelled', id);
+          });
+
+          this.on('removedfile', function(file) {
+            // Remove file from the file list
+            removeFileFromList(file);
+          });
+        }
+      });
+
+      // Store dropzone instance globally for easy access
+      window[`dropzone_${id}`] = dropzone;
+    });
+  });
+
+  // Function to add file to the file list
+  function addFileToList(file, dropzoneId) {
+    const fileListBody = document.getElementById(`${dropzoneId}-file-list-body`);
+    if (!fileListBody) return;
+    
+    const row = document.createElement('tr');
+    row.id = `file-${file.upload.uuid}`;
+    row.innerHTML = `
+      <td>${file.name}</td>
+      <td>${formatFileSize(file.size)}</td>
+      <td><span class="badge bg-warning">Uploading...</span></td>
+      <td>${new Date().toLocaleString()}</td>
+      <td>
+        <button class="btn btn-sm btn-danger" onclick="removeFile('${file.upload.uuid}', '${dropzoneId}')">
+          <i class="bi bi-trash"></i>
+        </button>
+        <button class="btn btn-sm btn-secondary" onclick="cancelUpload('${file.upload.uuid}', '${dropzoneId}')" disabled>
+          <i class="bi bi-x-circle"></i>
+        </button>
+      </td>
+    `;
+    fileListBody.appendChild(row);
+  }
+
+  // Function to update file progress
+  function updateFileProgress(file, progress) {
+    const row = document.getElementById(`file-${file.upload.uuid}`);
+    const statusCell = row.querySelector('td:nth-child(3)');
+    statusCell.innerHTML = `
+      <div class="progress" style="height: 20px;">
+        <div class="progress-bar" role="progressbar" style="width: ${progress}%" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100">
+          ${Math.round(progress)}%
+        </div>
+      </div>
+    `;
+  }
+
+  // Function to update file status
+  function updateFileStatus(file, status, message, dropzoneId) {
+    const row = document.getElementById(`file-${file.upload.uuid}`);
+    if (!row) return;
+    
+    const statusCell = row.querySelector('td:nth-child(3)');
+    const actionCell = row.querySelector('td:nth-child(5)');
+    if (!statusCell || !actionCell) return;
+
+    let badgeClass = '';
+    switch(status) {
+      case 'success':
+        badgeClass = 'bg-success';
+        break;
+      case 'error':
+        badgeClass = 'bg-danger';
+        break;
+      case 'cancelled':
+        badgeClass = 'bg-secondary';
+        break;
+    }
+
+    statusCell.innerHTML = `<span class="badge ${badgeClass}">${message}</span>`;
+
+    // Update action buttons
+    if (status === 'success') {
+      actionCell.innerHTML = `
+        <button class="btn btn-sm btn-danger" onclick="removeFile('${file.upload.uuid}', '${dropzoneId}')">
+          <i class="bi bi-trash"></i>
+        </button>
+        <button class="btn btn-sm btn-primary" onclick="previewFile(${JSON.stringify(file)}, '${dropzoneId}')">
+          <i class="bi bi-eye"></i>
+        </button>
+      `;
+    } else if (status === 'error') {
+      actionCell.innerHTML = `
+        <button class="btn btn-sm btn-danger" onclick="removeFile('${file.upload.uuid}', '${dropzoneId}')">
+          <i class="bi bi-trash"></i>
+        </button>
+        <button class="btn btn-sm btn-warning" onclick="retryUpload('${file.upload.uuid}', '${dropzoneId}')">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      `;
+    } else if (status === 'cancelled') {
+      actionCell.innerHTML = `
+        <button class="btn btn-sm btn-danger" onclick="removeFile('${file.upload.uuid}', '${dropzoneId}')">
+          <i class="bi bi-trash"></i>
+        </button>
+        <button class="btn btn-sm btn-primary" onclick="retryUpload('${file.upload.uuid}', '${dropzoneId}')">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      `;
+    }
+  }
+
+  // Function to add preview button
+  function addPreviewButton(file, dropzoneId) {
+    const row = document.getElementById(`file-${file.upload.uuid}`);
+    if (!row) return;
+    
+    const actionCell = row.querySelector('td:nth-child(5)');
+    if (!actionCell) return;
+    
+    const previewButton = document.createElement('button');
+    previewButton.className = 'btn btn-sm btn-primary';
+    previewButton.innerHTML = '<i class="bi bi-eye"></i>';
+    previewButton.onclick = () => previewFile(file, dropzoneId);
+    actionCell.appendChild(previewButton);
+  }
+
+  // Function to remove file from list
+  function removeFileFromList(file) {
+    const row = document.getElementById(`file-${file.upload.uuid}`);
+    if (row) {
+      row.remove();
+    }
+  }
+
+  // Function to format file size
+  function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  // Function to cancel upload
+  function cancelUpload(fileUuid, dropzoneId) {
+    const dropzone = window[`dropzone_${dropzoneId}`] || Dropzone.forElement(`#${dropzoneId}`);
+    if (!dropzone) return;
+    
+    const file = dropzone.getAcceptedFiles().find(f => f.upload.uuid === fileUuid);
+    if (file) {
+      dropzone.cancelUpload(file);
+    }
+  }
+
+  // Function to retry upload
+  function retryUpload(fileUuid, dropzoneId) {
+    const dropzone = window[`dropzone_${dropzoneId}`] || Dropzone.forElement(`#${dropzoneId}`);
+    if (!dropzone) return;
+    
+    const file = dropzone.getRejectedFiles().find(f => f.upload.uuid === fileUuid) || 
+                dropzone.getAcceptedFiles().find(f => f.upload.uuid === fileUuid);
+    if (file) {
+      dropzone.removeFile(file);
+      dropzone.addFile(file);
+    }
+  }
+
+  // Function to remove file
+  function removeFile(fileUuid, dropzoneId) {
+    const dropzone = window[`dropzone_${dropzoneId}`] || Dropzone.forElement(`#${dropzoneId}`);
+    if (!dropzone) return;
+    
+    const file = dropzone.getAcceptedFiles().find(f => f.upload.uuid === fileUuid) || 
+                dropzone.getRejectedFiles().find(f => f.upload.uuid === fileUuid) ||
+                dropzone.getQueuedFiles().find(f => f.upload.uuid === fileUuid);
+    if (file) {
+      dropzone.removeFile(file);
+    }
+  }
+
+  // Function to preview file
+  function previewFile(file, dropzoneId) {
+    const modal = document.getElementById(`${dropzoneId}-preview-modal`);
+    const previewContent = document.getElementById(`${dropzoneId}-preview-content`);
+    
+    if (!modal || !previewContent) {
+      console.error(`Modal or preview content not found for dropzone ${dropzoneId}`);
+      return;
+    }
+
+    // Clear previous preview
+    previewContent.innerHTML = '';
+
+    if (file.type.startsWith('image/')) {
+      // Image preview
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      img.className = 'img-fluid rounded';
+      img.style.maxHeight = '500px'; // Limit image height
+      previewContent.appendChild(img);
+    } else if (file.type === 'application/pdf') {
+      // PDF preview
+      const embed = document.createElement('embed');
+      embed.src = URL.createObjectURL(file);
+      embed.className = 'w-100';
+      embed.style.height = '500px';
+      embed.type = 'application/pdf';
+      previewContent.appendChild(embed);
+    } else {
+      // Unsupported file type
+      previewContent.innerHTML = '<p class="text-muted text-center">Preview not available for this file type.</p>';
+    }
+
+    // Show modal
+    try {
+      const bootstrapModal = new bootstrap.Modal(modal);
+      bootstrapModal.show();
+    } catch (error) {
+      console.error('Error showing modal:', error);
+    }
+  }
+</script>
