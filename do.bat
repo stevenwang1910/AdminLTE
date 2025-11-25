@@ -27,27 +27,40 @@ if %ERRORLEVEL% neq 0 (
 
 REM 2. Get the latest t branch number
 echo [2/5] Finding the latest t branch...
-for /f "tokens=*" %%i in ('git branch -a ^| findstr "remotes/origin/t"') do set latestBranch=%%i
+set max_num=0
 
-if "%latestBranch%"=="" (
-    echo Warning: No t-prefixed remote branch found, starting from t01
-    set nextNum=1
-) else (
-    REM Extract branch number
-    for /f "tokens=*" %%j in ('echo %latestBranch% ^| sed "s/.*t//"') do set latestNum=%%j
-    REM Handle case where sed is not available
-    if "!latestNum!"=="" (
-        for /f "tokens=2 delims=t" %%k in ("!latestBranch!") do set latestNum=%%k
+REM Loop through all remote branches starting with t
+for /f "tokens=*" %%i in ('git branch -a ^| findstr "remotes/origin/t"') do (
+    REM Extract branch name
+    set branch_name=%%i
+    REM Remove prefix to get just the branch name
+    set branch_name=!branch_name:remotes/origin/=!
+    
+    REM Check if it starts with t
+    echo !branch_name! | findstr /b "t" >nul
+    if !errorlevel! equ 0 (
+        REM Extract the number part after t
+        set num_part=!branch_name:t=!
+        REM Check if it's a valid number
+        echo !num_part! | findstr /r "^[0-9][0-9]*$" >nul
+        if !errorlevel! equ 0 (
+            REM Compare with current max
+            if !num_part! gtr !max_num! (
+                set max_num=!num_part!
+            )
+        )
     )
-    set /a nextNum=!latestNum!+1
 )
 
+REM Increment the number
+set /a next_num=max_num + 1
+
 REM 3. Create new branch
-set nextBranch=t!nextNum!
-echo [3/5] Creating new branch: !nextBranch!
-git checkout -b !nextBranch!
+set next_branch=t!next_num!
+echo [3/5] Creating new branch: !next_branch!
+git checkout -b !next_branch!
 if %ERRORLEVEL% neq 0 (
-    echo Error: Failed to create new branch !nextBranch!
+    echo Error: Failed to create new branch !next_branch!
     exit /b 1
 )
 
@@ -66,7 +79,7 @@ if %ERRORLEVEL% neq 0 (
 
 REM 5. Push to remote
 echo [5/5] Pushing branch to remote repository...
-git push origin !nextBranch!
+git push origin !next_branch!
 if %ERRORLEVEL% neq 0 (
     echo Error: Failed to push branch to remote repository
     exit /b 1
@@ -74,18 +87,18 @@ if %ERRORLEVEL% neq 0 (
 
 REM 6. Create PR
 echo Creating Pull Request...
-gh pr create --title "%CN_STRING%" --body "Changes for branch !nextBranch!" --base master --head !nextBranch!
+gh pr create --title "%CN_STRING%" --body "Changes for branch !next_branch!" --base master --head !next_branch!
 if %ERRORLEVEL% neq 0 (
     echo Warning: Failed to create PR automatically, please create manually
     echo You can visit the following URL to create PR manually:
-    echo https://github.com/stevenwang1910/AdminLTE/pull/new/!nextBranch!
+    echo https://github.com/stevenwang1910/AdminLTE/pull/new/!next_branch!
 ) else (
     echo Pull Request created successfully!
 )
 
 echo ========================================
 echo Workflow completed!
-echo Branch name: !nextBranch!
+echo Branch name: !next_branch!
 echo ========================================
 
 endlocal
