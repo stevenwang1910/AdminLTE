@@ -138,13 +138,13 @@
      * Constants
      * ====================================================
      */
-    const DATA_KEY$4 = 'lte.card-widget';
-    const EVENT_KEY$4 = `.${DATA_KEY$4}`;
-    const EVENT_COLLAPSED$2 = `collapsed${EVENT_KEY$4}`;
-    const EVENT_EXPANDED$2 = `expanded${EVENT_KEY$4}`;
-    const EVENT_REMOVE = `remove${EVENT_KEY$4}`;
-    const EVENT_MAXIMIZED$1 = `maximized${EVENT_KEY$4}`;
-    const EVENT_MINIMIZED$1 = `minimized${EVENT_KEY$4}`;
+    const DATA_KEY$5 = 'lte.card-widget';
+    const EVENT_KEY$5 = `.${DATA_KEY$5}`;
+    const EVENT_COLLAPSED$2 = `collapsed${EVENT_KEY$5}`;
+    const EVENT_EXPANDED$2 = `expanded${EVENT_KEY$5}`;
+    const EVENT_REMOVE = `remove${EVENT_KEY$5}`;
+    const EVENT_MAXIMIZED$1 = `maximized${EVENT_KEY$5}`;
+    const EVENT_MINIMIZED$1 = `minimized${EVENT_KEY$5}`;
     const CLASS_NAME_CARD = 'card';
     const CLASS_NAME_COLLAPSED = 'collapsed-card';
     const CLASS_NAME_COLLAPSING = 'collapsing-card';
@@ -325,11 +325,11 @@
      * ------------------------------------------------------------------------
      */
     // const NAME = 'Treeview'
-    const DATA_KEY$3 = 'lte.treeview';
-    const EVENT_KEY$3 = `.${DATA_KEY$3}`;
-    const EVENT_EXPANDED$1 = `expanded${EVENT_KEY$3}`;
-    const EVENT_COLLAPSED$1 = `collapsed${EVENT_KEY$3}`;
-    const EVENT_LOAD_DATA_API = `load${EVENT_KEY$3}`;
+    const DATA_KEY$4 = 'lte.treeview';
+    const EVENT_KEY$4 = `.${DATA_KEY$4}`;
+    const EVENT_EXPANDED$1 = `expanded${EVENT_KEY$4}`;
+    const EVENT_COLLAPSED$1 = `collapsed${EVENT_KEY$4}`;
+    const EVENT_LOAD_DATA_API = `load${EVENT_KEY$4}`;
     const CLASS_NAME_MENU_OPEN$1 = 'menu-open';
     const SELECTOR_NAV_ITEM$1 = '.nav-item';
     const SELECTOR_NAV_LINK = '.nav-link';
@@ -410,7 +410,12 @@
                 const target = event.target;
                 const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
                 const targetLink = target.closest(SELECTOR_NAV_LINK);
+                const targetTreeviewMenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU);
                 const lteToggleElement = event.currentTarget;
+                // Avoid creating Treeview instances on non menu elements
+                if (!targetTreeviewMenu) {
+                    return;
+                }
                 if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
@@ -441,10 +446,10 @@
      * Constants
      * ====================================================
      */
-    const DATA_KEY$2 = 'lte.direct-chat';
-    const EVENT_KEY$2 = `.${DATA_KEY$2}`;
-    const EVENT_EXPANDED = `expanded${EVENT_KEY$2}`;
-    const EVENT_COLLAPSED = `collapsed${EVENT_KEY$2}`;
+    const DATA_KEY$3 = 'lte.direct-chat';
+    const EVENT_KEY$3 = `.${DATA_KEY$3}`;
+    const EVENT_EXPANDED = `expanded${EVENT_KEY$3}`;
+    const EVENT_COLLAPSED = `collapsed${EVENT_KEY$3}`;
     const SELECTOR_DATA_TOGGLE = '[data-lte-toggle="chat-pane"]';
     const SELECTOR_DIRECT_CHAT = '.direct-chat';
     const CLASS_NAME_DIRECT_CHAT_OPEN = 'direct-chat-contacts-open';
@@ -501,10 +506,10 @@
      * Constants
      * ============================================================================
      */
-    const DATA_KEY$1 = 'lte.fullscreen';
-    const EVENT_KEY$1 = `.${DATA_KEY$1}`;
-    const EVENT_MAXIMIZED = `maximized${EVENT_KEY$1}`;
-    const EVENT_MINIMIZED = `minimized${EVENT_KEY$1}`;
+    const DATA_KEY$2 = 'lte.fullscreen';
+    const EVENT_KEY$2 = `.${DATA_KEY$2}`;
+    const EVENT_MAXIMIZED = `maximized${EVENT_KEY$2}`;
+    const EVENT_MINIMIZED = `minimized${EVENT_KEY$2}`;
     const SELECTOR_FULLSCREEN_TOGGLE = '[data-lte-toggle="fullscreen"]';
     const SELECTOR_MAXIMIZE_ICON = '[data-lte-icon="maximize"]';
     const SELECTOR_MINIMIZE_ICON = '[data-lte-icon="minimize"]';
@@ -587,10 +592,10 @@
      * Constants
      * ------------------------------------------------------------------------
      */
-    const DATA_KEY = 'lte.push-menu';
-    const EVENT_KEY = `.${DATA_KEY}`;
-    const EVENT_OPEN = `open${EVENT_KEY}`;
-    const EVENT_COLLAPSE = `collapse${EVENT_KEY}`;
+    const DATA_KEY$1 = 'lte.push-menu';
+    const EVENT_KEY$1 = `.${DATA_KEY$1}`;
+    const EVENT_OPEN = `open${EVENT_KEY$1}`;
+    const EVENT_COLLAPSE = `collapse${EVENT_KEY$1}`;
     const CLASS_NAME_SIDEBAR_MINI = 'sidebar-mini';
     const CLASS_NAME_SIDEBAR_COLLAPSE = 'sidebar-collapse';
     const CLASS_NAME_SIDEBAR_OPEN = 'sidebar-open';
@@ -1021,10 +1026,13 @@
                         label.append(indicator);
                     }
                 }
-                // Handle invalid states
-                htmlInput.addEventListener('invalid', () => {
-                    this.handleFormError(htmlInput);
-                });
+                // Handle invalid state unless the element explicitly opts out via the
+                // 'disable-adminlte-validations' class.
+                if (!htmlInput.classList.contains('disable-adminlte-validations')) {
+                    htmlInput.addEventListener('invalid', () => {
+                        this.handleFormError(htmlInput);
+                    });
+                }
             });
         }
         handleFormError(input) {
@@ -1035,7 +1043,11 @@
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
                 errorElement.setAttribute('role', 'alert');
-                input.parentNode?.insertBefore(errorElement, input.nextSibling);
+                // Always append the error element as the last child of the parent.
+                // This prevents breaking layouts where inputs use Bootstrap's
+                // `.input-group-text` decorators, ensuring the error stays below
+                // the entire input group.
+                input.parentNode?.append(errorElement);
             }
             errorElement.textContent = input.validationMessage;
             input.setAttribute('aria-describedby', errorId);
@@ -1148,6 +1160,198 @@
     };
 
     /**
+     * --------------------------------------------
+     * @file AdminLTE permission.ts
+     * @description Permission management system for AdminLTE.
+     * @license MIT
+     * --------------------------------------------
+     */
+    /**
+     * ------------------------------------------------------------------------
+     * Constants
+     * ------------------------------------------------------------------------
+     */
+    const DATA_KEY = 'lte.permission';
+    const EVENT_KEY = `.${DATA_KEY}`;
+    const EVENT_PERMISSION_UPDATED = `permissionUpdated${EVENT_KEY}`;
+    const SELECTOR_MENU_ITEM = '.nav-item';
+    const SELECTOR_MENU_LINK = '.nav-link';
+    const SELECTOR_DATA_PERMISSION = '[data-lte-permission]';
+    const SELECTOR_DATA_PERMISSION_EXCLUDE = '[data-lte-permission-exclude]';
+    /**
+     * Class Definition
+     * ====================================================
+     */
+    class PermissionManager {
+        _config;
+        _userPermissions;
+        constructor(config) {
+            this._config = config;
+            this._userPermissions = this._mergeUserPermissions(config.user);
+        }
+        /**
+         * Merge permissions from user and user's roles
+         */
+        _mergeUserPermissions(user) {
+            const permissions = new Set();
+            // Add user's direct permissions
+            user.permissions.forEach(permission => permissions.add(permission));
+            // Add permissions from user's roles
+            user.roles.forEach(role => {
+                role.permissions.forEach(permission => permissions.add(permission));
+            });
+            return permissions;
+        }
+        /**
+         * Check if user has a specific permission
+         */
+        hasPermission(permission) {
+            return this._userPermissions.has(permission);
+        }
+        /**
+         * Check if user has any of the specified permissions
+         */
+        hasAnyPermission(permissions) {
+            return permissions.some(permission => this._userPermissions.has(permission));
+        }
+        /**
+         * Check if user has all of the specified permissions
+         */
+        hasAllPermissions(permissions) {
+            return permissions.every(permission => this._userPermissions.has(permission));
+        }
+        /**
+         * Check if user can access a specific route
+         */
+        canAccessRoute(path) {
+            const routePermission = this._config.routes.find(route => route.path === path);
+            if (!routePermission) {
+                // If no permission is required for this route, allow access
+                return true;
+            }
+            return this.hasAnyPermission(routePermission.permissions);
+        }
+        /**
+         * Filter menu items based on user permissions
+         */
+        filterMenuItems(menuItems) {
+            return menuItems
+                .filter(item => {
+                // Check if user has any of the required permissions for this item
+                if (item.permissions.length === 0) {
+                    return true;
+                }
+                return this.hasAnyPermission(item.permissions);
+            })
+                .map(item => ({
+                ...item,
+                children: item.children ? this.filterMenuItems(item.children) : undefined
+            }))
+                .filter(item => {
+                // Remove items with no children if they had children before filtering
+                return !(item.children && item.children.length === 0);
+            });
+        }
+        /**
+         * Update menu visibility based on user permissions
+         */
+        updateMenuVisibility() {
+            const menuItems = document.querySelectorAll(SELECTOR_MENU_ITEM);
+            menuItems.forEach(item => {
+                const menuLink = item.querySelector(SELECTOR_MENU_LINK);
+                if (!menuLink)
+                    return;
+                // Get permissions from data attribute
+                const permissionsAttr = menuLink.dataset.ltePermission;
+                const permissions = permissionsAttr ? permissionsAttr.split(',').map(p => p.trim()) : [];
+                // Check if user has any of the required permissions
+                const hasAccess = permissions.length === 0 || this.hasAnyPermission(permissions);
+                // Show or hide the menu item
+                const menuItemElement = item;
+                if (hasAccess) {
+                    menuItemElement.style.display = '';
+                }
+                else {
+                    menuItemElement.style.display = 'none';
+                }
+            });
+            // Dispatch event to notify that permissions have been updated
+            const event = new Event(EVENT_PERMISSION_UPDATED);
+            document.dispatchEvent(event);
+        }
+        /**
+         * Update page elements visibility based on user permissions
+         */
+        updateElementVisibility() {
+            // Show/hide elements based on permissions
+            const permissionElements = document.querySelectorAll(SELECTOR_DATA_PERMISSION);
+            permissionElements.forEach(element => {
+                const htmlElement = element;
+                const permissionsAttr = htmlElement.dataset.ltePermission;
+                const permissions = permissionsAttr ? permissionsAttr.split(',').map(p => p.trim()) : [];
+                const hasAccess = permissions.length === 0 || this.hasAnyPermission(permissions);
+                htmlElement.style.display = hasAccess ? '' : 'none';
+            });
+            // Hide elements based on excluded permissions
+            const excludeElements = document.querySelectorAll(SELECTOR_DATA_PERMISSION_EXCLUDE);
+            excludeElements.forEach(element => {
+                const htmlElement = element;
+                const permissionsAttr = htmlElement.dataset.ltePermissionExclude;
+                const permissions = permissionsAttr ? permissionsAttr.split(',').map(p => p.trim()) : [];
+                const hasExcludedPermission = permissions.length > 0 && this.hasAnyPermission(permissions);
+                htmlElement.style.display = hasExcludedPermission ? 'none' : '';
+            });
+        }
+        /**
+         * Check current route access and redirect if unauthorized
+         */
+        checkCurrentRoute() {
+            const currentPath = window.location.pathname;
+            if (!this.canAccessRoute(currentPath)) {
+                // Show permission denied message
+                alert(this._config.permissionDeniedMessage);
+                // Redirect to unauthorized page
+                window.location.href = this._config.unauthorizedRedirect;
+            }
+        }
+        /**
+         * Update user permissions and refresh UI
+         */
+        updatePermissions(newUser) {
+            this._config.user = newUser;
+            this._userPermissions = this._mergeUserPermissions(newUser);
+            this.updateMenuVisibility();
+            this.updateElementVisibility();
+            this.checkCurrentRoute();
+        }
+        /**
+         * Get current user permissions
+         */
+        getPermissions() {
+            return new Set(this._userPermissions);
+        }
+        /**
+         * Get current user
+         */
+        getUser() {
+            return this._config.user;
+        }
+    }
+    onDOMContentLoaded(() => {
+        // Check if permission configuration is available in window
+        if (window.ltePermissionConfig) {
+            const permissionManager = new PermissionManager(window.ltePermissionConfig);
+            // Update UI based on permissions
+            permissionManager.updateMenuVisibility();
+            permissionManager.updateElementVisibility();
+            // Check current route access
+            permissionManager.checkCurrentRoute();
+            // Store permission manager in window for global access
+            window.ltePermissionManager = permissionManager;
+        }
+    });
+
+    /**
      * AdminLTE v4.0.0-rc5
      * Author: Colorlib
      * Website: AdminLTE.io <https://adminlte.io>
@@ -1183,6 +1387,7 @@
     exports.DirectChat = DirectChat;
     exports.FullScreen = FullScreen;
     exports.Layout = Layout;
+    exports.PermissionManager = PermissionManager;
     exports.PushMenu = PushMenu;
     exports.Treeview = Treeview;
     exports.initAccessibility = initAccessibility;

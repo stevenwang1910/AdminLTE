@@ -1,0 +1,232 @@
+---
+import Head from "@components/_head.astro"
+import Footer from "@components/dashboard/_footer.astro"
+import Topbar from "@components/dashboard/_topbar.astro"
+import Sidenav from "@components/dashboard/_sidenav.astro"
+import Scripts from "@components/_scripts.astro"
+
+const title = "AdminLTE v4 | Permission Example"
+const path = "../../dist"
+const mainPage = "examples"
+const page = "permission-example"
+
+// Smart path resolution: calculate relative path based on directory depth
+const pathname = Astro.url.pathname;
+const pathSegments = pathname.split('/').filter(segment => segment !== '');
+const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0;
+const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
+---
+
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <Head title={title} path={path} />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Permission Example</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href={path + "/index.html"}>Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">
+                    Permission Example
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Permission Management Example</h3>
+                  </div>
+                  <!-- /.card-header -->
+                  <div class="card-body">
+                    <p>This page demonstrates the permission management system in AdminLTE.</p>
+                    <p>The menu items on the left are shown/hidden based on the user's permissions.</p>
+                    <p>You can also control the visibility of page elements using data attributes:</p>
+                    
+                    <div class="row mt-4">
+                      <div class="col-md-6">
+                        <div class="card card-primary">
+                          <div class="card-header">
+                            <h3 class="card-title">User Management</h3>
+                          </div>
+                          <div class="card-body">
+                            <button class="btn btn-primary" data-lte-permission="create_users">Create User</button>
+                            <button class="btn btn-warning" data-lte-permission="edit_users">Edit User</button>
+                            <button class="btn btn-danger" data-lte-permission="delete_users">Delete User</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="card card-success">
+                          <div class="card-header">
+                            <h3 class="card-title">Role Management</h3>
+                          </div>
+                          <div class="card-body">
+                            <button class="btn btn-success" data-lte-permission="create_roles">Create Role</button>
+                            <button class="btn btn-warning" data-lte-permission="edit_roles">Edit Role</button>
+                            <button class="btn btn-danger" data-lte-permission="delete_roles">Delete Role</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                      <div class="col-12">
+                        <div class="card card-info">
+                          <div class="card-header">
+                            <h3 class="card-title">Permission Configuration</h3>
+                          </div>
+                          <div class="card-body">
+                            <pre id="permission-config"></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                      <div class="col-12">
+                        <div class="card card-secondary">
+                          <div class="card-header">
+                            <h3 class="card-title">Test Different Roles</h3>
+                          </div>
+                          <div class="card-body">
+                            <button class="btn btn-primary me-2" onclick="switchRole('admin')">Switch to Admin Role</button>
+                            <button class="btn btn-warning me-2" onclick="switchRole('editor')">Switch to Editor Role</button>
+                            <button class="btn btn-info" onclick="switchRole('guest')">Switch to Guest Role</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <Footer path={path} />
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Scripts-->
+    <Scripts path={path} />
+    <!--end::Scripts-->
+
+    <script>
+      // Define user permissions configuration
+      window.ltePermissionConfig = {
+        user: {
+          id: '1',
+          name: 'Alexander Pierce',
+          email: 'alexander.pierce@example.com',
+          roles: [
+            {
+              id: '1',
+              name: 'Admin',
+              permissions: ['view_users', 'create_users', 'edit_users', 'delete_users', 'view_roles', 'create_roles', 'edit_roles', 'delete_roles', 'view_permissions']
+            }
+          ],
+          permissions: []
+        },
+        routes: [
+          {
+            path: '/permission-example.html',
+            permissions: ['view_permissions']
+          }
+        ],
+        menu: [],
+        unauthorizedRedirect: '/index.html',
+        permissionDeniedMessage: 'You do not have permission to access this page.'
+      }
+
+      // Display permission configuration on the page
+      document.addEventListener('DOMContentLoaded', function() {
+        const permissionConfigElement = document.getElementById('permission-config');
+        if (permissionConfigElement) {
+          permissionConfigElement.textContent = JSON.stringify(window.ltePermissionConfig, null, 2);
+        }
+      });
+
+      // Function to switch between different roles for testing
+      function switchRole(roleType) {
+        let newPermissions = [];
+        let newRoles = [];
+
+        switch(roleType) {
+          case 'admin':
+            newRoles = [{
+              id: '1',
+              name: 'Admin',
+              permissions: ['view_users', 'create_users', 'edit_users', 'delete_users', 'view_roles', 'create_roles', 'edit_roles', 'delete_roles', 'view_permissions']
+            }];
+            break;
+          case 'editor':
+            newRoles = [{
+              id: '2',
+              name: 'Editor',
+              permissions: ['view_users', 'edit_users', 'view_roles', 'edit_roles']
+            }];
+            break;
+          case 'guest':
+            newRoles = [{
+              id: '3',
+              name: 'Guest',
+              permissions: ['view_users']
+            }];
+            break;
+        }
+
+        // Update the permission configuration
+        window.ltePermissionConfig.user.roles = newRoles;
+        window.ltePermissionConfig.user.permissions = [];
+
+        // Update the permission configuration display
+        const permissionConfigElement = document.getElementById('permission-config');
+        if (permissionConfigElement) {
+          permissionConfigElement.textContent = JSON.stringify(window.ltePermissionConfig, null, 2);
+        }
+
+        // Show a message to the user
+        alert(`Switched to ${roleType} role. The page will refresh to apply new permissions.`);
+        // Refresh the page to apply changes
+        location.reload();
+      }
+    </script>
+  </body>
+  <!--end::Body-->
+</html>
