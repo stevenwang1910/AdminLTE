@@ -6,6 +6,8 @@ import DirectChat from './direct-chat.js'
 import FullScreen from './fullscreen.js'
 import PushMenu from './push-menu.js'
 import { initAccessibility } from './accessibility.js'
+import './i18n.js'
+import LanguageSwitcher from './language-switcher.js'
 
 /**
  * AdminLTE v4.0.0-rc5
@@ -37,6 +39,12 @@ onDOMContentLoaded(() => {
   // Add semantic landmarks
   accessibilityManager.addLandmarks()
   
+  /**
+   * Initialize Internationalization (i18n)
+   * -------------------------------------
+   */
+  const languageSwitcher = new LanguageSwitcher()
+  
   // Mark app as loaded after initialization
   setTimeout(() => {
     document.body.classList.add('app-loaded')
@@ -50,5 +58,6 @@ export {
   DirectChat,
   FullScreen,
   PushMenu,
-  initAccessibility
+  initAccessibility,
+  LanguageSwitcher
 }

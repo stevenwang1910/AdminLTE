@@ -410,7 +410,12 @@
                 const target = event.target;
                 const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
                 const targetLink = target.closest(SELECTOR_NAV_LINK);
+                const targetTreeviewMenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU);
                 const lteToggleElement = event.currentTarget;
+                // Avoid creating Treeview instances on non menu elements
+                if (!targetTreeviewMenu) {
+                    return;
+                }
                 if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
@@ -1021,10 +1026,13 @@
                         label.append(indicator);
                     }
                 }
-                // Handle invalid states
-                htmlInput.addEventListener('invalid', () => {
-                    this.handleFormError(htmlInput);
-                });
+                // Handle invalid state unless the element explicitly opts out via the
+                // 'disable-adminlte-validations' class.
+                if (!htmlInput.classList.contains('disable-adminlte-validations')) {
+                    htmlInput.addEventListener('invalid', () => {
+                        this.handleFormError(htmlInput);
+                    });
+                }
             });
         }
         handleFormError(input) {
@@ -1035,7 +1043,11 @@
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
                 errorElement.setAttribute('role', 'alert');
-                input.parentNode?.insertBefore(errorElement, input.nextSibling);
+                // Always append the error element as the last child of the parent.
+                // This prevents breaking layouts where inputs use Bootstrap's
+                // `.input-group-text` decorators, ensuring the error stays below
+                // the entire input group.
+                input.parentNode?.append(errorElement);
             }
             errorElement.textContent = input.validationMessage;
             input.setAttribute('aria-describedby', errorId);
@@ -1147,6 +1159,257 @@
         return new AccessibilityManager(config);
     };
 
+    // 从全局对象上获取i18next和LanguageDetector模块
+    const i18next = window.i18next;
+    const LanguageDetector = window.i18nextBrowserLanguageDetector;
+    // 确保i18next和LanguageDetector模块被正确导入
+    if (!i18next) {
+        throw new Error('i18next module not found');
+    }
+    if (!LanguageDetector) {
+        throw new Error('i18next-browser-languagedetector module not found');
+    }
+    // 语言资源
+    const resources = {
+        en: {
+            translation: {
+                // 导航菜单
+                'dashboard': 'Dashboard',
+                'theme_generate': 'Theme Generate',
+                'widgets': 'Widgets',
+                'layout': 'Layout Options',
+                'UI': 'UI Elements',
+                'forms': 'Forms',
+                'tables': 'Tables',
+                'charts': 'Charts',
+                'calendar': 'Calendar',
+                'mailbox': 'Mailbox',
+                'examples': 'Examples',
+                'documentation': 'Documentation',
+                // 按钮
+                'save': 'Save',
+                'cancel': 'Cancel',
+                'submit': 'Submit',
+                'reset': 'Reset',
+                'edit': 'Edit',
+                'delete': 'Delete',
+                'add': 'Add',
+                'close': 'Close',
+                // 标签
+                'name': 'Name',
+                'email': 'Email',
+                'password': 'Password',
+                'confirm_password': 'Confirm Password',
+                'phone': 'Phone',
+                'address': 'Address',
+                'role': 'Role',
+                'status': 'Status',
+                'created_at': 'Created At',
+                'updated_at': 'Updated At',
+                // 提示信息
+                'success': 'Success',
+                'error': 'Error',
+                'warning': 'Warning',
+                'info': 'Info',
+                'confirm_delete': 'Are you sure you want to delete this item?',
+                'save_success': 'Data saved successfully',
+                'save_error': 'Error saving data',
+                'delete_success': 'Item deleted successfully',
+                'delete_error': 'Error deleting item',
+                // 表单验证
+                'required_field': 'This field is required',
+                'invalid_email': 'Please enter a valid email address',
+                'password_mismatch': 'Passwords do not match',
+                'min_length': 'Minimum length is {{length}} characters',
+                'max_length': 'Maximum length is {{length}} characters',
+            }
+        },
+        zh: {
+            translation: {
+                // 导航菜单
+                'dashboard': '仪表盘',
+                'theme_generate': '主题生成',
+                'widgets': '小部件',
+                'layout': '布局选项',
+                'UI': 'UI元素',
+                'forms': '表单',
+                'tables': '表格',
+                'charts': '图表',
+                'calendar': '日历',
+                'mailbox': '邮箱',
+                'examples': '示例',
+                'documentation': '文档',
+                // 按钮
+                'save': '保存',
+                'cancel': '取消',
+                'submit': '提交',
+                'reset': '重置',
+                'edit': '编辑',
+                'delete': '删除',
+                'add': '添加',
+                'close': '关闭',
+                // 标签
+                'name': '姓名',
+                'email': '邮箱',
+                'password': '密码',
+                'confirm_password': '确认密码',
+                'phone': '电话',
+                'address': '地址',
+                'role': '角色',
+                'status': '状态',
+                'created_at': '创建时间',
+                'updated_at': '更新时间',
+                // 提示信息
+                'success': '成功',
+                'error': '错误',
+                'warning': '警告',
+                'info': '信息',
+                'confirm_delete': '您确定要删除此项目吗？',
+                'save_success': '数据保存成功',
+                'save_error': '保存数据失败',
+                'delete_success': '项目删除成功',
+                'delete_error': '删除项目失败',
+                // 表单验证
+                'required_field': '此字段为必填项',
+                'invalid_email': '请输入有效的邮箱地址',
+                'password_mismatch': '密码不匹配',
+                'min_length': '最小长度为{{length}}个字符',
+                'max_length': '最大长度为{{length}}个字符',
+            }
+        }
+    };
+    // 初始化i18next
+    const i18nPromise = i18next
+        .use(LanguageDetector)
+        .init({
+        resources,
+        lng: 'zh', // 默认语言设置为中文
+        fallbackLng: 'en',
+        debug: false,
+        interpolation: {
+            escapeValue: false // 不需要转义HTML
+        },
+        detection: {
+            order: ['localStorage', 'navigator'],
+            caches: ['localStorage']
+        }
+    });
+
+    class LanguageSwitcher {
+        selectElement = null;
+        languageElements = null;
+        constructor() {
+            this.init();
+        }
+        init() {
+            // 创建语言选择器
+            this.createLanguageSelector();
+            // 收集所有需要翻译的元素
+            this.languageElements = document.querySelectorAll('[data-i18n]');
+            // 等待i18next初始化完成后再翻译页面内容
+            i18nPromise.then(() => {
+                this.translatePage();
+            });
+            // 监听语言变化
+            i18next.on('languageChanged', () => {
+                this.translatePage();
+            });
+        }
+        createLanguageSelector() {
+            // 检查是否已经存在语言选择器
+            if (document.querySelector('#language-switcher')) {
+                this.selectElement = document.querySelector('#language-switcher');
+                return;
+            }
+            // 创建语言选择器元素
+            this.selectElement = document.createElement('select');
+            this.selectElement.id = 'language-switcher';
+            this.selectElement.className = 'form-select form-select-sm ms-2';
+            // 添加语言选项
+            const languages = [
+                { code: 'en', name: 'English' },
+                { code: 'zh', name: '中文' }
+            ];
+            languages.forEach(lang => {
+                const option = document.createElement('option');
+                option.value = lang.code;
+                option.textContent = lang.name;
+                if (lang.code === i18next.language) {
+                    option.selected = true;
+                }
+                this.selectElement.appendChild(option);
+            });
+            // 添加到页面（通常放在导航栏右上角）
+            let headerRight = document.querySelector('.navbar-nav.ms-auto');
+            // 如果找不到.ms-auto的导航栏，尝试其他常见的导航栏右侧选择器
+            if (!headerRight) {
+                headerRight = document.querySelector('.navbar-nav.me-auto'); // Bootstrap 5使用me-auto
+            }
+            if (!headerRight) {
+                headerRight = document.querySelector('.navbar-right'); // 旧版本Bootstrap
+            }
+            if (!headerRight) {
+                headerRight = document.querySelector('.navbar-nav'); // 最后尝试直接找导航栏
+            }
+            if (headerRight) {
+                const navItem = document.createElement('li');
+                navItem.className = 'nav-item';
+                navItem.appendChild(this.selectElement);
+                headerRight.appendChild(navItem);
+            }
+            else {
+                // 如果还是找不到导航栏，将语言选择器添加到body的右上角
+                this.selectElement.style.position = 'fixed';
+                this.selectElement.style.top = '10px';
+                this.selectElement.style.right = '10px';
+                this.selectElement.style.zIndex = '10000';
+                document.body.appendChild(this.selectElement);
+            }
+            // 监听语言切换事件
+            this.selectElement.addEventListener('change', (e) => {
+                const target = e.target;
+                i18next.changeLanguage(target.value);
+            });
+        }
+        translatePage() {
+            if (!this.languageElements)
+                return;
+            this.languageElements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (key) {
+                    // 翻译文本内容
+                    const translation = i18next.t(key);
+                    if (element.textContent !== translation) {
+                        element.textContent = translation;
+                    }
+                    // 翻译占位符
+                    if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+                        const placeholderKey = element.getAttribute('data-i18n-placeholder');
+                        if (placeholderKey) {
+                            const placeholderTranslation = i18next.t(placeholderKey);
+                            if (element.placeholder !== placeholderTranslation) {
+                                element.placeholder = placeholderTranslation;
+                            }
+                        }
+                    }
+                    // 翻译标题
+                    const titleKey = element.getAttribute('data-i18n-title');
+                    if (titleKey) {
+                        const titleTranslation = i18next.t(titleKey);
+                        if (element.title !== titleTranslation) {
+                            element.title = titleTranslation;
+                        }
+                    }
+                }
+            });
+        }
+        // 公共方法：更新翻译（用于动态生成内容）
+        updateTranslation() {
+            this.languageElements = document.querySelectorAll('[data-i18n]');
+            this.translatePage();
+        }
+    }
+
     /**
      * AdminLTE v4.0.0-rc5
      * Author: Colorlib
@@ -1173,6 +1436,11 @@
         });
         // Add semantic landmarks
         accessibilityManager.addLandmarks();
+        /**
+         * Initialize Internationalization (i18n)
+         * -------------------------------------
+         */
+        new LanguageSwitcher();
         // Mark app as loaded after initialization
         setTimeout(() => {
             document.body.classList.add('app-loaded');
@@ -1182,6 +1450,7 @@
     exports.CardWidget = CardWidget;
     exports.DirectChat = DirectChat;
     exports.FullScreen = FullScreen;
+    exports.LanguageSwitcher = LanguageSwitcher;
     exports.Layout = Layout;
     exports.PushMenu = PushMenu;
     exports.Treeview = Treeview;

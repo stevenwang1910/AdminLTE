@@ -48,7 +48,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "dashboard" && "active"]}
           >
             <i class="nav-icon bi bi-speedometer"></i>
-            <p>
+            <p data-i18n="dashboard">
               Dashboard
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -89,7 +89,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", page === "theme-generate" && "active"]}
           >
             <i class="nav-icon bi bi-palette"></i>
-            <p>Theme Generate</p>
+            <p data-i18n="theme_generate">Theme Generate</p>
           </a>
         </li>
         <li class:list={["nav-item", mainPage === "widgets" && "menu-open"]}>
@@ -98,7 +98,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "widgets" && "active"]}
           >
             <i class="nav-icon bi bi-box-seam-fill"></i>
-            <p>
+            <p data-i18n="widgets">
               Widgets
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -139,7 +139,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "layout" && "active"]}
           >
             <i class="nav-icon bi bi-clipboard-fill"></i>
-            <p>
+            <p data-i18n="layout">
               Layout Options
               <span class="nav-badge badge text-bg-secondary me-3"
               >6</span

@@ -16,6 +16,7 @@ export default {
     banner,
     name: 'adminlte'
   },
+  external: ['i18next', 'i18next-browser-languagedetector'],
   plugins: [
     typescript({
       tsconfig: './tsconfig.json',
