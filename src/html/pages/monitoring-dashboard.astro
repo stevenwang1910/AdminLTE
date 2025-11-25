@@ -1,0 +1,613 @@
+---
+import Head from "@components/_head.astro"
+import Footer from "@components/dashboard/_footer.astro"
+import Topbar from "@components/dashboard/_topbar.astro"
+import Sidenav from "@components/dashboard/_sidenav.astro"
+import Scripts from "@components/_scripts.astro"
+
+const title = "AdminLTE v4 | Real-time Monitoring Dashboard"
+const path = "../../dist"
+const mainPage = "dashboard"
+const page = "monitoring-dashboard"
+
+// Smart path resolution: calculate relative path based on directory depth
+const pathname = Astro.url.pathname;
+const pathSegments = pathname.split('/').filter(segment => segment !== '');
+const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0;
+const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
+---
+
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <Head title={title} path={path} />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Real-time Monitoring Dashboard</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="#">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">
+                    Monitoring Dashboard
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <!--begin::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 1-->
+                <div class="small-box text-bg-primary">
+                  <div class="inner">
+                    <h3 id="total-orders">0</h3>
+                    <p>Total Orders</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z"
+                    ></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 1-->
+              </div>
+              <!--end::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 2-->
+                <div class="small-box text-bg-success">
+                  <div class="inner">
+                    <h3 id="revenue">0</h3>
+                    <p>Revenue</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z"
+                    ></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 2-->
+              </div>
+              <!--end::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 3-->
+                <div class="small-box text-bg-warning">
+                  <div class="inner">
+                    <h3 id="active-users">0</h3>
+                    <p>Active Users</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z"
+                    ></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 3-->
+              </div>
+              <!--end::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 4-->
+                <div class="small-box text-bg-danger">
+                  <div class="inner">
+                    <h3 id="error-rate">0%</h3>
+                    <p>Error Rate</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      clip-rule="evenodd"
+                      fill-rule="evenodd"
+                      d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z"
+                    ></path>
+                    <path
+                      clip-rule="evenodd"
+                      fill-rule="evenodd"
+                      d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z"
+                    ></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 4-->
+              </div>
+              <!--end::Col-->
+            </div>
+            <!--end::Row-->
+
+            <!--begin::Row-->
+            <div class="row">
+              <!--begin::Col-->
+              <div class="col-lg-8">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Real-time Sales Trend</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--end::Card Header-->
+                  <div class="card-body">
+                    <div class="chart">
+                      <canvas id="salesChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                    </div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+
+              <!--begin::Col-->
+              <div class="col-lg-4">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Product Category Distribution</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--end::Card Header-->
+                  <div class="card-body">
+                    <div class="chart">
+                      <canvas id="categoryChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                    </div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+            </div>
+            <!--end::Row-->
+
+            <!--begin::Row-->
+            <div class="row">
+              <!--begin::Col-->
+              <div class="col-lg-6">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Hourly Traffic</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--end::Card Header-->
+                  <div class="card-body">
+                    <div class="chart">
+                      <canvas id="trafficChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                    </div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+
+              <!--begin::Col-->
+              <div class="col-lg-6">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">User Location Distribution</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--end::Card Header-->
+                  <div class="card-body">
+                    <div class="chart">
+                      <canvas id="locationChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                    </div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <Footer path={path} />
+    </div>
+    <!--end::App Wrapper-->
+
+    <!--begin::Scripts-->
+    <Scripts path={path} />
+    <!--end::Scripts-->
+
+    <!--begin::Custom Scripts-->
+    <script>
+      // Initialize Chart.js charts
+      const salesChartCanvas = document.getElementById('salesChart').getContext('2d');
+      const categoryChartCanvas = document.getElementById('categoryChart').getContext('2d');
+      const trafficChartCanvas = document.getElementById('trafficChart').getContext('2d');
+      const locationChartCanvas = document.getElementById('locationChart').getContext('2d');
+
+      // Sales Chart
+      const salesChart = new Chart(salesChartCanvas, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: 'Sales',
+              data: [],
+              borderColor: 'rgb(79, 70, 229)',
+              backgroundColor: 'rgba(79, 70, 229, 0.1)',
+              tension: 0.4,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            x: {
+              display: true,
+              grid: {
+                display: false
+              }
+            },
+            y: {
+              display: true,
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)'
+              }
+            }
+          }
+        }
+      });
+
+      // Category Chart
+      const categoryChart = new Chart(categoryChartCanvas, {
+        type: 'doughnut',
+        data: {
+          labels: ['Electronics', 'Clothing', 'Home & Garden', 'Books', 'Sports'],
+          datasets: [
+            {
+              label: 'Product Categories',
+              data: [30, 20, 25, 15, 10],
+              backgroundColor: [
+                'rgba(79, 70, 229, 0.8)',
+                'rgba(16, 185, 129, 0.8)',
+                'rgba(245, 158, 11, 0.8)',
+                'rgba(239, 68, 68, 0.8)',
+                'rgba(59, 130, 246, 0.8)'
+              ],
+              borderWidth: 2,
+              borderColor: '#fff'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+
+      // Traffic Chart
+      const trafficChart = new Chart(trafficChartCanvas, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: 'Page Views',
+              data: [],
+              backgroundColor: 'rgba(79, 70, 229, 0.8)',
+              borderColor: 'rgba(79, 70, 229, 1)',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            x: {
+              display: true,
+              grid: {
+                display: false
+              }
+            },
+            y: {
+              display: true,
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)'
+              }
+            }
+          }
+        }
+      });
+
+      // Location Chart
+      const locationChart = new Chart(locationChartCanvas, {
+        type: 'pie',
+        data: {
+          labels: ['North America', 'Europe', 'Asia', 'Africa', 'Oceania'],
+          datasets: [
+            {
+              label: 'User Locations',
+              data: [40, 25, 20, 10, 5],
+              backgroundColor: [
+                'rgba(79, 70, 229, 0.8)',
+                'rgba(16, 185, 129, 0.8)',
+                'rgba(245, 158, 11, 0.8)',
+                'rgba(239, 68, 68, 0.8)',
+                'rgba(59, 130, 246, 0.8)'
+              ],
+              borderWidth: 2,
+              borderColor: '#fff'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+
+      // Simulate WebSocket connection for real-time data
+      class MockWebSocket {
+        constructor(url) {
+          this.url = url;
+          this.readyState = 0;
+          this.onopen = null;
+          this.onmessage = null;
+          this.onclose = null;
+          this.onerror = null;
+          this.interval = null;
+
+          // Simulate connection delay
+          setTimeout(() => {
+            this.readyState = 1;
+            if (this.onopen) {
+              this.onopen();
+            }
+            // Start sending mock data
+            this.startSendingData();
+          }, 1000);
+        }
+
+        startSendingData() {
+          this.interval = setInterval(() => {
+            if (this.readyState === 1 && this.onmessage) {
+              const now = new Date();
+              const timeString = now.toLocaleTimeString();
+              const hourString = now.getHours().toString().padStart(2, '0') + ':00';
+
+              // Generate mock data
+              const data = {
+                totalOrders: Math.floor(Math.random() * 1000) + 500,
+                revenue: Math.floor(Math.random() * 5000) + 2000,
+                activeUsers: Math.floor(Math.random() * 200) + 50,
+                errorRate: (Math.random() * 5).toFixed(2),
+                sales: {
+                  time: timeString,
+                  value: Math.floor(Math.random() * 100) + 50
+                },
+                traffic: {
+                  hour: hourString,
+                  value: Math.floor(Math.random() * 500) + 100
+                },
+                category: {
+                  Electronics: Math.floor(Math.random() * 40) + 20,
+                  Clothing: Math.floor(Math.random() * 30) + 10,
+                  'Home & Garden': Math.floor(Math.random() * 30) + 15,
+                  Books: Math.floor(Math.random() * 20) + 5,
+                  Sports: Math.floor(Math.random() * 20) + 5
+                },
+                location: {
+                  'North America': Math.floor(Math.random() * 50) + 30,
+                  Europe: Math.floor(Math.random() * 35) + 15,
+                  Asia: Math.floor(Math.random() * 30) + 10,
+                  Africa: Math.floor(Math.random() * 15) + 5,
+                  Oceania: Math.floor(Math.random() * 10) + 2
+                }
+              };
+
+              // Send message
+              this.onmessage({ data: JSON.stringify(data) });
+            }
+          }, 2000);
+        }
+
+        close() {
+          this.readyState = 2;
+          clearInterval(this.interval);
+          setTimeout(() => {
+            this.readyState = 3;
+            if (this.onclose) {
+              this.onclose();
+            }
+          }, 100);
+        }
+
+        send(data) {
+          if (this.readyState !== 1) {
+            throw new Error('WebSocket is not open');
+          }
+          // Simulate sending data (do nothing for mock)
+        }
+      }
+
+      // Initialize mock WebSocket
+      const ws = new MockWebSocket('ws://localhost:8080/monitoring');
+
+      // WebSocket event handlers
+      ws.onopen = () => {
+        console.log('WebSocket connection established');
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+
+          // Update summary cards
+          document.getElementById('total-orders').textContent = data.totalOrders;
+          document.getElementById('revenue').textContent = '$' + data.revenue.toLocaleString();
+          document.getElementById('active-users').textContent = data.activeUsers;
+          document.getElementById('error-rate').textContent = data.errorRate + '%';
+
+          // Update sales chart
+          if (salesChart.data.labels.length >= 10) {
+            salesChart.data.labels.shift();
+            salesChart.data.datasets[0].data.shift();
+          }
+          salesChart.data.labels.push(data.sales.time);
+          salesChart.data.datasets[0].data.push(data.sales.value);
+          salesChart.update('none');
+
+          // Update traffic chart
+          const trafficIndex = trafficChart.data.labels.indexOf(data.traffic.hour);
+          if (trafficIndex !== -1) {
+            trafficChart.data.datasets[0].data[trafficIndex] = data.traffic.value;
+          } else {
+            if (trafficChart.data.labels.length >= 24) {
+              trafficChart.data.labels.shift();
+              trafficChart.data.datasets[0].data.shift();
+            }
+            trafficChart.data.labels.push(data.traffic.hour);
+            trafficChart.data.datasets[0].data.push(data.traffic.value);
+          }
+          trafficChart.update('none');
+
+          // Update category chart
+          categoryChart.data.datasets[0].data = [
+            data.category.Electronics,
+            data.category.Clothing,
+            data.category['Home & Garden'],
+            data.category.Books,
+            data.category.Sports
+          ];
+          categoryChart.update('none');
+
+          // Update location chart
+          locationChart.data.datasets[0].data = [
+            data.location['North America'],
+            data.location.Europe,
+            data.location.Asia,
+            data.location.Africa,
+            data.location.Oceania
+          ];
+          locationChart.update('none');
+        } catch (error) {
+          console.error('Error processing WebSocket message:', error);
+        }
+      };
+
+      ws.onerror = (error) => {
+        console.error('WebSocket error:', error);
+      };
+
+      ws.onclose = () => {
+        console.log('WebSocket connection closed');
+      };
+
+      // Close WebSocket when page unloads
+      window.addEventListener('beforeunload', () => {
+        ws.close();
+      });
+    </script>
+    <!--end::Custom Scripts-->
+  </body>
+  <!--end::Body-->
+</html>
