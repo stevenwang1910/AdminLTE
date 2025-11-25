@@ -1,0 +1,143 @@
+---
+import Head from "../../components/_head.astro";
+import Scripts from "../../components/_scripts.astro";
+import Sidebar from "../../components/dashboard/_sidenav.astro";
+import Topbar from "../../components/dashboard/_topbar.astro";
+
+const mainPage = "cms";
+const page = "tags";
+const path = "../..";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title="CMS | Tags" path={path} />
+  </head>
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <Topbar path={path} />
+      <!--end::Header-->
+      <!--begin::Sidebar-->
+      <Sidebar path={path} mainPage={mainPage} page={page} />
+      <!--end::Sidebar-->
+      <!--begin::Content Wrapper-->
+      <div class="content-wrapper">
+        <!--begin::Content Header (Page header)-->
+        <div class="content-header">
+          <div class="container-fluid">
+            <div class="row mb-2">
+              <div class="col-sm-6">
+                <h1 class="m-0">Tags</h1>
+              </div><!-- /.col -->
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                  <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                  <li class="breadcrumb-item active">CMS</li>
+                  <li class="breadcrumb-item active">Tags</li>
+                </ol>
+              </div><!-- /.col -->
+            </div><!-- /.row -->
+          </div><!-- /.container-fluid -->
+        </div>
+        <!--end::Content Header (Page header)-->
+
+        <!--begin::Main content-->
+        <section class="content">
+          <div class="container-fluid">
+            <!--begin::Card-->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Tag Management</h3>
+                <div class="card-tools">
+                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createTagModal">
+                    <i class="bi bi-plus-circle"></i> Create New Tag
+                  </button>
+                </div>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <!--begin::Tag Table-->
+                <table id="tagTable" class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Created At</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tagTableBody">
+                  </tbody>
+                </table>
+                <!--end::Tag Table-->
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!--end::Card-->
+          </div><!-- /.container-fluid -->
+        </section>
+        <!--end::Main content-->
+      </div>
+      <!--end::Content Wrapper-->
+
+      <!--begin::Create Tag Modal-->
+      <div class="modal fade" id="createTagModal" tabindex="-1" aria-labelledby="createTagModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="createTagModalLabel">Create New Tag</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="createTagForm">
+                <div class="form-group">
+                  <label for="tagName">Tag Name</label>
+                  <input type="text" class="form-control" id="tagName" required>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary" id="saveTagBtn">Save Tag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::Create Tag Modal-->
+
+      <!--begin::Edit Tag Modal-->
+      <div class="modal fade" id="editTagModal" tabindex="-1" aria-labelledby="editTagModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="editTagModalLabel">Edit Tag</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="editTagForm">
+                <input type="hidden" id="editTagId">
+                <div class="form-group">
+                  <label for="editTagName">Tag Name</label>
+                  <input type="text" class="form-control" id="editTagName" required>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary" id="updateTagBtn">Update Tag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::Edit Tag Modal-->
+    </div>
+    <!--end::App Wrapper-->
+
+    <Scripts path={path} />
+    <!-- CMS Tags JS -->
+    <script src="/js/cms/tags.js" is:inline></script>
+  </body>
+</html>

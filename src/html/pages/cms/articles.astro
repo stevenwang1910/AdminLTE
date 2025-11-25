@@ -1,0 +1,245 @@
+---
+import Head from "../../components/_head.astro";
+import Scripts from "../../components/_scripts.astro";
+import Sidebar from "../../components/dashboard/_sidenav.astro";
+import Topbar from "../../components/dashboard/_topbar.astro";
+
+const mainPage = "cms";
+const page = "articles";
+const path = "../..";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title="CMS | Articles" path={path} />
+    <!-- Summernote CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs5.min.css" rel="stylesheet">
+    <!-- Cropper.js CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" rel="stylesheet">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <Topbar path={path} />
+      <!--end::Header-->
+      <!--begin::Sidebar-->
+      <Sidebar path={path} mainPage={mainPage} page={page} />
+      <!--end::Sidebar-->
+      <!--begin::Content Wrapper-->
+      <div class="content-wrapper">
+        <!--begin::Content Header (Page header)-->
+        <div class="content-header">
+          <div class="container-fluid">
+            <div class="row mb-2">
+              <div class="col-sm-6">
+                <h1 class="m-0">Articles</h1>
+              </div><!-- /.col -->
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                  <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+                  <li class="breadcrumb-item active">CMS</li>
+                  <li class="breadcrumb-item active">Articles</li>
+                </ol>
+              </div><!-- /.col -->
+            </div><!-- /.row -->
+          </div><!-- /.container-fluid -->
+        </div>
+        <!--end::Content Header (Page header)-->
+
+        <!--begin::Main content-->
+        <section class="content">
+          <div class="container-fluid">
+            <!--begin::Card-->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Article Management</h3>
+                <div class="card-tools">
+                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createArticleModal">
+                    <i class="bi bi-plus-circle"></i> Create New Article
+                  </button>
+                </div>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <!--begin::Filters-->
+                <div class="row mb-3">
+                  <div class="col-md-3">
+                    <select class="form-control" id="categoryFilter">
+                      <option value="">All Categories</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <select class="form-control" id="tagFilter">
+                      <option value="">All Tags</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <select class="form-control" id="statusFilter">
+                      <option value="">All Statuses</option>
+                      <option value="draft">Draft</option>
+                      <option value="published">Published</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <button type="button" class="btn btn-secondary" id="clearFilters">Clear Filters</button>
+                  </div>
+                </div>
+                <!--end::Filters-->
+
+                <!--begin::Article Table-->
+                <table id="articleTable" class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" id="selectAll"></th>
+                      <th>Title</th>
+                      <th>Category</th>
+                      <th>Tags</th>
+                      <th>Author</th>
+                      <th>Status</th>
+                      <th>Created At</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="articleTableBody">
+                  </tbody>
+                </table>
+                <!--end::Article Table-->
+
+                <!--begin::Bulk Actions-->
+                <div class="row mt-3" id="bulkActions" style="display: none;">
+                  <div class="col-md-12">
+                    <button type="button" class="btn btn-danger" id="bulkDelete">
+                      <i class="bi bi-trash"></i> Delete Selected
+                    </button>
+                  </div>
+                </div>
+                <!--end::Bulk Actions-->
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!--end::Card-->
+          </div><!-- /.container-fluid -->
+        </section>
+        <!--end::Main content-->
+      </div>
+      <!--end::Content Wrapper-->
+
+      <!--begin::Create Article Modal-->
+      <div class="modal fade" id="createArticleModal" tabindex="-1" aria-labelledby="createArticleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="createArticleModalLabel">Create New Article</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form id="createArticleForm">
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group">
+                      <label for="articleTitle">Title</label>
+                      <input type="text" class="form-control" id="articleTitle" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="articleContent">Content</label>
+                      <textarea id="articleContent" class="form-control" rows="10"></textarea>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="articleCategory">Category</label>
+                      <select class="form-control" id="articleCategory" required>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="articleTags">Tags</label>
+                      <select class="form-control" id="articleTags" multiple required>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="articleStatus">Status</label>
+                      <select class="form-control" id="articleStatus" required>
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="articleCover">Cover Image</label>
+                      <div class="input-group">
+                        <input type="file" class="form-control" id="articleCover" accept="image/*">
+                        <button type="button" class="btn btn-secondary" id="cropImageBtn" data-toggle="modal" data-target="#cropImageModal">Crop</button>
+                      </div>
+                      <div id="coverPreview" class="mt-2" style="display: none;">
+                        <img id="coverPreviewImg" src="" alt="Cover Preview" class="img-fluid">
+                        <button type="button" class="btn btn-danger btn-sm mt-1" id="removeCoverBtn">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary" id="saveArticleBtn">Save Article</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::Create Article Modal-->
+
+      <!--begin::Crop Image Modal-->
+      <div class="modal fade" id="cropImageModal" tabindex="-1" aria-labelledby="cropImageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="cropImageModalLabel">Crop Cover Image</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <img id="cropImage" src="" alt="Image to Crop" class="img-fluid">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-primary" id="applyCropBtn">Apply Crop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::Crop Image Modal-->
+
+      <!--begin::Preview Article Modal-->
+      <div class="modal fade" id="previewArticleModal" tabindex="-1" aria-labelledby="previewArticleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="previewArticleModalLabel">Article Preview</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <h1 id="previewTitle" class="mb-3"></h1>
+              <div id="previewCover" class="mb-3" style="display: none;">
+                <img id="previewCoverImg" src="" alt="Article Cover" class="img-fluid">
+              </div>
+              <div id="previewContent"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::Preview Article Modal-->
+    </div>
+    <!--end::App Wrapper-->
+
+    <Scripts path={path} />
+    <!-- Summernote JS -->
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs5.min.js"></script>
+    <!-- Cropper.js JS -->
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+    <!-- CMS Articles JS -->
+    <script src="/js/cms/articles.js" is:inline></script>
+  </body>
+</html>
