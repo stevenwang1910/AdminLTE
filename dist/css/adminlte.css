@@ -2122,7 +2122,6 @@ progress {
   line-height: 1.5;
   color: var(--bs-body-color);
   -webkit-appearance: none;
-  -moz-appearance: none;
   appearance: none;
   background-color: var(--bs-body-bg);
   background-clip: padding-box;
@@ -2157,10 +2156,6 @@ progress {
 .form-control::-webkit-datetime-edit {
   display: block;
   padding: 0;
-}
-.form-control::-moz-placeholder {
-  color: var(--bs-secondary-color);
-  opacity: 1;
 }
 .form-control::placeholder {
   color: var(--bs-secondary-color);
@@ -2279,7 +2274,6 @@ textarea.form-control-lg {
   line-height: 1.5;
   color: var(--bs-body-color);
   -webkit-appearance: none;
-  -moz-appearance: none;
   appearance: none;
   background-color: var(--bs-body-bg);
   background-image: var(--bs-form-select-bg-img), var(--bs-form-select-bg-icon, none);
@@ -2363,7 +2357,6 @@ textarea.form-control-lg {
   margin-top: 0.25em;
   vertical-align: top;
   -webkit-appearance: none;
-  -moz-appearance: none;
   appearance: none;
   background-color: var(--bs-form-check-bg);
   background-image: var(--bs-form-check-bg-image);
@@ -2471,7 +2464,6 @@ textarea.form-control-lg {
   height: 1.5rem;
   padding: 0;
   -webkit-appearance: none;
-  -moz-appearance: none;
   appearance: none;
   background-color: transparent;
 }
@@ -2522,7 +2514,6 @@ textarea.form-control-lg {
 .form-range::-moz-range-thumb {
   width: 1rem;
   height: 1rem;
-  -moz-appearance: none;
   appearance: none;
   background-color: #0d6efd;
   border: 0;
@@ -2597,16 +2588,9 @@ textarea.form-control-lg {
 .form-floating > .form-control-plaintext {
   padding: 1rem 0.75rem;
 }
-.form-floating > .form-control::-moz-placeholder, .form-floating > .form-control-plaintext::-moz-placeholder {
-  color: transparent;
-}
 .form-floating > .form-control::placeholder,
 .form-floating > .form-control-plaintext::placeholder {
   color: transparent;
-}
-.form-floating > .form-control:not(:-moz-placeholder), .form-floating > .form-control-plaintext:not(:-moz-placeholder) {
-  padding-top: 1.625rem;
-  padding-bottom: 0.625rem;
 }
 .form-floating > .form-control:focus, .form-floating > .form-control:not(:placeholder-shown),
 .form-floating > .form-control-plaintext:focus,
@@ -2624,9 +2608,6 @@ textarea.form-control-lg {
   padding-bottom: 0.625rem;
   padding-left: 0.75rem;
 }
-.form-floating > .form-control:not(:-moz-placeholder) ~ label {
-  transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
-}
 .form-floating > .form-control:focus ~ label,
 .form-floating > .form-control:not(:placeholder-shown) ~ label,
 .form-floating > .form-control-plaintext ~ label,
@@ -2635,15 +2616,6 @@ textarea.form-control-lg {
 }
 .form-floating > .form-control:-webkit-autofill ~ label {
   transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
-}
-.form-floating > textarea:not(:-moz-placeholder) ~ label::after {
-  position: absolute;
-  inset: 1rem 0.375rem;
-  z-index: -1;
-  height: 1.5em;
-  content: "";
-  background-color: var(--bs-body-bg);
-  border-radius: var(--bs-border-radius);
 }
 .form-floating > textarea:focus ~ label::after,
 .form-floating > textarea:not(:placeholder-shown) ~ label::after {
@@ -2965,7 +2937,6 @@ textarea.form-control-lg {
   vertical-align: middle;
   cursor: pointer;
   -webkit-user-select: none;
-  -moz-user-select: none;
   user-select: none;
   border: var(--bs-btn-border-width) solid var(--bs-btn-border-color);
   border-radius: var(--bs-btn-border-radius);
@@ -5366,7 +5337,6 @@ textarea.form-control-lg {
 .btn-close:disabled, .btn-close.disabled {
   pointer-events: none;
   -webkit-user-select: none;
-  -moz-user-select: none;
   user-select: none;
   opacity: var(--bs-btn-close-disabled-opacity);
 }
@@ -5422,7 +5392,6 @@ textarea.form-control-lg {
   --bs-toast-zindex: 1090;
   position: absolute;
   z-index: var(--bs-toast-zindex);
-  width: -moz-max-content;
   width: max-content;
   max-width: 100%;
   pointer-events: none;
@@ -9045,19 +9014,16 @@ textarea.form-control-lg {
 
 .user-select-all {
   -webkit-user-select: all !important;
-  -moz-user-select: all !important;
   user-select: all !important;
 }
 
 .user-select-auto {
   -webkit-user-select: auto !important;
-  -moz-user-select: auto !important;
   user-select: auto !important;
 }
 
 .user-select-none {
   -webkit-user-select: none !important;
-  -moz-user-select: none !important;
   user-select: none !important;
 }
 
@@ -13038,7 +13004,10 @@ textarea.form-control-lg {
   background-color: var(--lte-sidebar-submenu-bg);
 }
 .sidebar-wrapper .nav-header {
+  display: inline;
+  overflow: hidden;
   color: var(--lte-sidebar-header-color);
+  text-overflow: ellipsis;
   background-color: inherit;
 }
 .sidebar-wrapper a {
@@ -13107,8 +13076,16 @@ textarea.form-control-lg {
   margin: 0;
 }
 .sidebar-menu .nav-header {
+  position: relative;
+  width: 100%;
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
+  transition: width ease-in-out 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-menu .nav-header {
+    transition: none;
+  }
 }
 .sidebar-menu .nav-treeview {
   display: none;
@@ -13239,7 +13216,7 @@ textarea.form-control-lg {
   max-width: var(--lte-sidebar-width);
 }
 .sidebar-mini.sidebar-collapse .app-sidebar:hover .sidebar-menu .nav-header {
-  display: inline-block;
+  display: inline;
 }
 .sidebar-mini.sidebar-collapse .app-sidebar:hover .sidebar-menu .nav-link {
   width: auto;
@@ -15366,6 +15343,164 @@ html.maximized-card {
   width: 32px;
 }
 
+/**
+ * --------------------------------------------
+ * @file AdminLTE _file-upload.scss
+ * @description File upload and preview component styles for AdminLTE.
+ * @license MIT
+ * --------------------------------------------
+ */
+.file-upload {
+  border: 2px dashed #dee2e6;
+  border-radius: 0.25rem;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+}
+.file-upload:hover {
+  border-color: #007bff;
+  background-color: #e3f2fd;
+}
+.file-upload.dz-clickable {
+  cursor: pointer;
+}
+.file-upload.dz-started .dz-message {
+  display: none;
+}
+.file-upload .dz-message {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+.file-upload .dz-preview {
+  margin: 1rem 0;
+}
+
+.file-list {
+  margin-top: 2rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+.file-item:hover {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+.file-item.status-success {
+  border-color: #28a745;
+  background-color: #f0fff4;
+}
+.file-item.status-error {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+}
+.file-item.status-uploading {
+  border-color: #17a2b8;
+  background-color: #f8f9fa;
+}
+.file-item.status-cancelled {
+  border-color: #ffc107;
+  background-color: #fffbf0;
+}
+
+.file-preview {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  margin-right: 1rem;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.file-preview:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+.file-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  -o-object-fit: contain;
+  object-fit: contain;
+  border-radius: 0.25rem;
+}
+.file-preview i {
+  font-size: 3rem;
+}
+
+.file-info {
+  flex-grow: 1;
+  margin-right: 1rem;
+}
+.file-info .file-name {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+.file-info .file-size {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+.file-info .file-status {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+.file-info .file-upload-time {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+.file-progress {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.file-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.file-actions .btn {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .file-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .file-preview {
+    width: 100%;
+    height: 200px;
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+  .file-info {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+  .file-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+  .file-actions .btn {
+    width: auto;
+  }
+}
 /* ==========================================================================
    AdminLTE Accessibility Styles - WCAG 2.1 AA Compliance
    ========================================================================== */
@@ -15508,13 +15643,6 @@ html.maximized-card {
   box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
 }
 
-.invalid-feedback {
-  display: block;
-  width: 100%;
-  margin-top: 0.25rem;
-  font-size: 0.875em;
-  color: var(--bs-danger);
-}
 .invalid-feedback[role=alert] {
   font-weight: 600;
 }
