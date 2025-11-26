@@ -347,6 +347,12 @@
                       <p>Dashboard v3</p>
                     </a>
                   </li>
+                  <li class="nav-item">
+                    <a href="./index2.html#real-time-monitoring" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Real-time Monitoring</p>
+                    </a>
+                  </li>
                 </ul>
               </li>
               <li class="nav-item">
@@ -857,6 +863,121 @@
               <!-- /.col -->
             </div>
             <!-- /.row -->
+
+            <!-- Real-time Monitoring Dashboard -->
+            <div class="row mt-4">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h5 class="card-title">Real-time Operation Monitoring</h5>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <!-- Overview Stats -->
+                    <div class="row mb-4">
+                      <div class="col-md-3 col-sm-6">
+                        <div class="small-box bg-info">
+                          <div class="inner">
+                            <h3><span id="total-connections">0</span></h3>
+                            <p>Total Connections</p>
+                          </div>
+                          <div class="icon">
+                            <i class="bi bi-ethernet"></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 col-sm-6">
+                        <div class="small-box bg-success">
+                          <div class="inner">
+                            <h3><span id="active-users">0</span></h3>
+                            <p>Active Users</p>
+                          </div>
+                          <div class="icon">
+                            <i class="bi bi-people"></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 col-sm-6">
+                        <div class="small-box bg-warning">
+                          <div class="inner">
+                            <h3><span id="request-rate">0</span></h3>
+                            <p>Request/sec</p>
+                          </div>
+                          <div class="icon">
+                            <i class="bi bi-speedometer"></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 col-sm-6">
+                        <div class="small-box bg-danger">
+                          <div class="inner">
+                            <h3><span id="error-rate">0</span></h3>
+                            <p>Error Rate</p>
+                          </div>
+                          <div class="icon">
+                            <i class="bi bi-exclamation-triangle"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="card mb-4">
+                          <div class="card-header">
+                            <h6 class="card-title">System Performance (Last 30 Minutes)</h6>
+                          </div>
+                          <div class="card-body">
+                            <div id="performance-chart" class="chart-container"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="card mb-4">
+                          <div class="card-header">
+                            <h6 class="card-title">Server Load Distribution</h6>
+                          </div>
+                          <div class="card-body">
+                            <div id="server-load-chart" class="chart-container"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="card mb-4">
+                          <div class="card-header">
+                            <h6 class="card-title">Traffic Source Distribution</h6>
+                          </div>
+                          <div class="card-body">
+                            <div id="traffic-source-chart" class="chart-container"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="card mb-4">
+                          <div class="card-header">
+                            <h6 class="card-title">Response Time Distribution</h6>
+                          </div>
+                          <div class="card-body">
+                            <div id="response-time-chart" class="chart-container"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- End Real-time Monitoring Dashboard -->
 
             <!--begin::Row-->
             <div class="row">
@@ -2023,6 +2144,205 @@
 
       //-----------------
       // - END PIE CHART -
+      //-----------------
+
+      //-----------------
+      // - REAL-TIME MONITORING DASHBOARD -
+      //-----------------
+
+      // Initialize real-time monitoring charts
+      function initRealTimeMonitoring() {
+        // Performance Chart (Line Chart)
+        const performanceChartOptions = {
+          series: [
+            { name: 'CPU Usage (%)', data: Array(30).fill(0) },
+            { name: 'Memory Usage (%)', data: Array(30).fill(0) },
+            { name: 'Network Traffic (MB/s)', data: Array(30).fill(0) },
+          ],
+          chart: {
+            type: 'line',
+            height: 350,
+            animations: {
+              enabled: true,
+              easing: 'linear',
+              dynamicAnimation: {
+                speed: 1000,
+              },
+            },
+            toolbar: {
+              show: false,
+            },
+          },
+          stroke: {
+            curve: 'smooth',
+          },
+          colors: ['#0d6efd', '#20c997', '#ffc107'],
+          xaxis: {
+            labels: {
+              show: false,
+            },
+            axisBorder: {
+              show: false,
+            },
+          },
+          yaxis: {
+            min: 0,
+            max: 100,
+          },
+          legend: {
+            position: 'top',
+          },
+          tooltip: {
+            theme: 'dark',
+          },
+        };
+
+        const performanceChart = new ApexCharts(
+          document.querySelector('#performance-chart'),
+          performanceChartOptions,
+        );
+        performanceChart.render();
+
+        // Server Load Chart (Pie Chart)
+        const serverLoadChartOptions = {
+          series: [25, 30, 45],
+          chart: {
+            type: 'pie',
+            height: 250,
+          },
+          labels: ['Server 1', 'Server 2', 'Server 3'],
+          colors: ['#0d6efd', '#20c997', '#ffc107'],
+          legend: {
+            position: 'bottom',
+          },
+          tooltip: {
+            theme: 'dark',
+          },
+        };
+
+        const serverLoadChart = new ApexCharts(
+          document.querySelector('#server-load-chart'),
+          serverLoadChartOptions,
+        );
+        serverLoadChart.render();
+
+        // Traffic Source Chart (Bar Chart)
+        const trafficSourceChartOptions = {
+          series: [
+            {
+              name: 'Visits',
+              data: [600, 400, 200, 150, 50],
+            },
+          ],
+          chart: {
+            type: 'bar',
+            height: 250,
+          },
+          plotOptions: {
+            bar: {
+              horizontal: false,
+              columnWidth: '55%',
+            },
+          },
+          colors: ['#0d6efd'],
+          xaxis: {
+            categories: ['Direct', 'Referral', 'Search', 'Social', 'Other'],
+          },
+          legend: {
+            show: false,
+          },
+          tooltip: {
+            theme: 'dark',
+          },
+        };
+
+        const trafficSourceChart = new ApexCharts(
+          document.querySelector('#traffic-source-chart'),
+          trafficSourceChartOptions,
+        );
+        trafficSourceChart.render();
+
+        // Response Time Chart (Histogram)
+        const responseTimeChartOptions = {
+          series: [
+            {
+              name: 'Requests',
+              data: [150, 300, 250, 180, 120],
+            },
+          ],
+          chart: {
+            type: 'bar',
+            height: 250,
+          },
+          plotOptions: {
+            bar: {
+              horizontal: false,
+              columnWidth: '55%',
+            },
+          },
+          colors: ['#20c997'],
+          xaxis: {
+            categories: ['<100ms', '100-200ms', '200-500ms', '500ms-1s', '>1s'],
+          },
+          legend: {
+            show: false,
+          },
+          tooltip: {
+            theme: 'dark',
+          },
+        };
+
+        const responseTimeChart = new ApexCharts(
+          document.querySelector('#response-time-chart'),
+          responseTimeChartOptions,
+        );
+        responseTimeChart.render();
+
+        // Simulate real-time data updates
+        function updateRealTimeData() {
+          // Update overview stats
+          const totalConnections = Math.floor(Math.random() * 1000) + 500;
+          const activeUsers = Math.floor(Math.random() * 500) + 100;
+          const requestRate = (Math.random() * 20 + 5).toFixed(1);
+          const errorRate = (Math.random() * 2 + 0.1).toFixed(1);
+
+          document.getElementById('total-connections').textContent = totalConnections;
+          document.getElementById('active-users').textContent = activeUsers;
+          document.getElementById('request-rate').textContent = requestRate;
+          document.getElementById('error-rate').textContent = errorRate + '%';
+
+          // Update performance chart
+          const newCPU = Math.random() * 40 + 30;
+          const newMemory = Math.random() * 30 + 40;
+          const newNetwork = Math.random() * 15 + 5;
+
+          performanceChartOptions.series[0].data.shift();
+          performanceChartOptions.series[0].data.push(newCPU);
+          performanceChartOptions.series[1].data.shift();
+          performanceChartOptions.series[1].data.push(newMemory);
+          performanceChartOptions.series[2].data.shift();
+          performanceChartOptions.series[2].data.push(newNetwork);
+
+          performanceChart.updateSeries(performanceChartOptions.series);
+
+          // Update server load chart
+          const server1 = Math.random() * 20 + 20;
+          const server2 = Math.random() * 20 + 20;
+          const server3 = 100 - server1 - server2;
+
+          serverLoadChartOptions.series = [server1, server2, server3];
+          serverLoadChart.updateSeries(serverLoadChartOptions.series);
+        }
+
+        // Update data every second
+        setInterval(updateRealTimeData, 1000);
+      }
+
+      // Initialize real-time monitoring dashboard when page loads
+      document.addEventListener('DOMContentLoaded', initRealTimeMonitoring);
+
+      //-----------------
+      // - END REAL-TIME MONITORING DASHBOARD -
       //-----------------
     </script>
     <!--end::Script-->
