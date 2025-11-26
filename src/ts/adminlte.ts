@@ -6,6 +6,7 @@ import DirectChat from './direct-chat.js'
 import FullScreen from './fullscreen.js'
 import PushMenu from './push-menu.js'
 import { initAccessibility } from './accessibility.js'
+import ThemeManager from './theme-manager.js'
 
 /**
  * AdminLTE v4.0.0-rc5
@@ -48,6 +49,7 @@ export {
   CardWidget,
   Treeview,
   DirectChat,
+  ThemeManager,
   FullScreen,
   PushMenu,
   initAccessibility

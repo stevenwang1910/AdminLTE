@@ -138,13 +138,13 @@
      * Constants
      * ====================================================
      */
-    const DATA_KEY$4 = 'lte.card-widget';
-    const EVENT_KEY$4 = `.${DATA_KEY$4}`;
-    const EVENT_COLLAPSED$2 = `collapsed${EVENT_KEY$4}`;
-    const EVENT_EXPANDED$2 = `expanded${EVENT_KEY$4}`;
-    const EVENT_REMOVE = `remove${EVENT_KEY$4}`;
-    const EVENT_MAXIMIZED$1 = `maximized${EVENT_KEY$4}`;
-    const EVENT_MINIMIZED$1 = `minimized${EVENT_KEY$4}`;
+    const DATA_KEY$5 = 'lte.card-widget';
+    const EVENT_KEY$5 = `.${DATA_KEY$5}`;
+    const EVENT_COLLAPSED$2 = `collapsed${EVENT_KEY$5}`;
+    const EVENT_EXPANDED$2 = `expanded${EVENT_KEY$5}`;
+    const EVENT_REMOVE = `remove${EVENT_KEY$5}`;
+    const EVENT_MAXIMIZED$1 = `maximized${EVENT_KEY$5}`;
+    const EVENT_MINIMIZED$1 = `minimized${EVENT_KEY$5}`;
     const CLASS_NAME_CARD = 'card';
     const CLASS_NAME_COLLAPSED = 'collapsed-card';
     const CLASS_NAME_COLLAPSING = 'collapsing-card';
@@ -325,11 +325,11 @@
      * ------------------------------------------------------------------------
      */
     // const NAME = 'Treeview'
-    const DATA_KEY$3 = 'lte.treeview';
-    const EVENT_KEY$3 = `.${DATA_KEY$3}`;
-    const EVENT_EXPANDED$1 = `expanded${EVENT_KEY$3}`;
-    const EVENT_COLLAPSED$1 = `collapsed${EVENT_KEY$3}`;
-    const EVENT_LOAD_DATA_API = `load${EVENT_KEY$3}`;
+    const DATA_KEY$4 = 'lte.treeview';
+    const EVENT_KEY$4 = `.${DATA_KEY$4}`;
+    const EVENT_EXPANDED$1 = `expanded${EVENT_KEY$4}`;
+    const EVENT_COLLAPSED$1 = `collapsed${EVENT_KEY$4}`;
+    const EVENT_LOAD_DATA_API = `load${EVENT_KEY$4}`;
     const CLASS_NAME_MENU_OPEN$1 = 'menu-open';
     const SELECTOR_NAV_ITEM$1 = '.nav-item';
     const SELECTOR_NAV_LINK = '.nav-link';
@@ -410,7 +410,12 @@
                 const target = event.target;
                 const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
                 const targetLink = target.closest(SELECTOR_NAV_LINK);
+                const targetTreeviewMenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU);
                 const lteToggleElement = event.currentTarget;
+                // Avoid creating Treeview instances on non menu elements
+                if (!targetTreeviewMenu) {
+                    return;
+                }
                 if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
@@ -441,10 +446,10 @@
      * Constants
      * ====================================================
      */
-    const DATA_KEY$2 = 'lte.direct-chat';
-    const EVENT_KEY$2 = `.${DATA_KEY$2}`;
-    const EVENT_EXPANDED = `expanded${EVENT_KEY$2}`;
-    const EVENT_COLLAPSED = `collapsed${EVENT_KEY$2}`;
+    const DATA_KEY$3 = 'lte.direct-chat';
+    const EVENT_KEY$3 = `.${DATA_KEY$3}`;
+    const EVENT_EXPANDED = `expanded${EVENT_KEY$3}`;
+    const EVENT_COLLAPSED = `collapsed${EVENT_KEY$3}`;
     const SELECTOR_DATA_TOGGLE = '[data-lte-toggle="chat-pane"]';
     const SELECTOR_DIRECT_CHAT = '.direct-chat';
     const CLASS_NAME_DIRECT_CHAT_OPEN = 'direct-chat-contacts-open';
@@ -501,10 +506,10 @@
      * Constants
      * ============================================================================
      */
-    const DATA_KEY$1 = 'lte.fullscreen';
-    const EVENT_KEY$1 = `.${DATA_KEY$1}`;
-    const EVENT_MAXIMIZED = `maximized${EVENT_KEY$1}`;
-    const EVENT_MINIMIZED = `minimized${EVENT_KEY$1}`;
+    const DATA_KEY$2 = 'lte.fullscreen';
+    const EVENT_KEY$2 = `.${DATA_KEY$2}`;
+    const EVENT_MAXIMIZED = `maximized${EVENT_KEY$2}`;
+    const EVENT_MINIMIZED = `minimized${EVENT_KEY$2}`;
     const SELECTOR_FULLSCREEN_TOGGLE = '[data-lte-toggle="fullscreen"]';
     const SELECTOR_MAXIMIZE_ICON = '[data-lte-icon="maximize"]';
     const SELECTOR_MINIMIZE_ICON = '[data-lte-icon="minimize"]';
@@ -587,13 +592,13 @@
      * Constants
      * ------------------------------------------------------------------------
      */
-    const DATA_KEY = 'lte.push-menu';
-    const EVENT_KEY = `.${DATA_KEY}`;
-    const EVENT_OPEN = `open${EVENT_KEY}`;
-    const EVENT_COLLAPSE = `collapse${EVENT_KEY}`;
-    const CLASS_NAME_SIDEBAR_MINI = 'sidebar-mini';
-    const CLASS_NAME_SIDEBAR_COLLAPSE = 'sidebar-collapse';
-    const CLASS_NAME_SIDEBAR_OPEN = 'sidebar-open';
+    const DATA_KEY$1 = 'lte.push-menu';
+    const EVENT_KEY$1 = `.${DATA_KEY$1}`;
+    const EVENT_OPEN = `open${EVENT_KEY$1}`;
+    const EVENT_COLLAPSE = `collapse${EVENT_KEY$1}`;
+    const CLASS_NAME_SIDEBAR_MINI$1 = 'sidebar-mini';
+    const CLASS_NAME_SIDEBAR_COLLAPSE$1 = 'sidebar-collapse';
+    const CLASS_NAME_SIDEBAR_OPEN$1 = 'sidebar-open';
     const CLASS_NAME_SIDEBAR_EXPAND = 'sidebar-expand';
     const CLASS_NAME_SIDEBAR_OVERLAY = 'sidebar-overlay';
     const CLASS_NAME_MENU_OPEN = 'menu-open';
@@ -634,14 +639,14 @@
         }
         expand() {
             const event = new Event(EVENT_OPEN);
-            document.body.classList.remove(CLASS_NAME_SIDEBAR_COLLAPSE);
-            document.body.classList.add(CLASS_NAME_SIDEBAR_OPEN);
+            document.body.classList.remove(CLASS_NAME_SIDEBAR_COLLAPSE$1);
+            document.body.classList.add(CLASS_NAME_SIDEBAR_OPEN$1);
             this._element.dispatchEvent(event);
         }
         collapse() {
             const event = new Event(EVENT_COLLAPSE);
-            document.body.classList.remove(CLASS_NAME_SIDEBAR_OPEN);
-            document.body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE);
+            document.body.classList.remove(CLASS_NAME_SIDEBAR_OPEN$1);
+            document.body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE$1);
             this._element.dispatchEvent(event);
         }
         addSidebarBreakPoint() {
@@ -652,7 +657,7 @@
             this._config = { ...this._config, sidebarBreakpoint: Number(sidebarContent.replace(/[^\d.-]/g, '')) };
             // FIXED: Don't auto-collapse on mobile if sidebar is currently open
             // This prevents resize events (triggered by scrolling) from closing the sidebar
-            const isCurrentlyOpen = document.body.classList.contains(CLASS_NAME_SIDEBAR_OPEN);
+            const isCurrentlyOpen = document.body.classList.contains(CLASS_NAME_SIDEBAR_OPEN$1);
             if (window.innerWidth <= this._config.sidebarBreakpoint) {
                 // Only collapse if not currently open (prevents scroll-triggered closes)
                 if (!isCurrentlyOpen) {
@@ -660,16 +665,16 @@
                 }
             }
             else {
-                if (!document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI)) {
+                if (!document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI$1)) {
                     this.expand();
                 }
-                if (document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI) && document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE)) {
+                if (document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI$1) && document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE$1)) {
                     this.collapse();
                 }
             }
         }
         toggle() {
-            if (document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE)) {
+            if (document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE$1)) {
                 this.expand();
             }
             else {
@@ -1021,10 +1026,13 @@
                         label.append(indicator);
                     }
                 }
-                // Handle invalid states
-                htmlInput.addEventListener('invalid', () => {
-                    this.handleFormError(htmlInput);
-                });
+                // Handle invalid state unless the element explicitly opts out via the
+                // 'disable-adminlte-validations' class.
+                if (!htmlInput.classList.contains('disable-adminlte-validations')) {
+                    htmlInput.addEventListener('invalid', () => {
+                        this.handleFormError(htmlInput);
+                    });
+                }
             });
         }
         handleFormError(input) {
@@ -1035,7 +1043,11 @@
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
                 errorElement.setAttribute('role', 'alert');
-                input.parentNode?.insertBefore(errorElement, input.nextSibling);
+                // Always append the error element as the last child of the parent.
+                // This prevents breaking layouts where inputs use Bootstrap's
+                // `.input-group-text` decorators, ensuring the error stays below
+                // the entire input group.
+                input.parentNode?.append(errorElement);
             }
             errorElement.textContent = input.validationMessage;
             input.setAttribute('aria-describedby', errorId);
@@ -1148,6 +1160,192 @@
     };
 
     /**
+     * --------------------------------------------
+     * @file AdminLTE theme-manager.ts
+     * @description Theme manager for AdminLTE.
+     * @license MIT
+     * --------------------------------------------
+     */
+    /**
+     * ------------------------------------------------------------------------
+     * Constants
+     * ------------------------------------------------------------------------
+     */
+    const DATA_KEY = 'lte.theme-manager';
+    const EVENT_KEY = `.${DATA_KEY}`;
+    const EVENT_THEME_CHANGED = `themeChanged${EVENT_KEY}`;
+    const EVENT_LAYOUT_CHANGED = `layoutChanged${EVENT_KEY}`;
+    const EVENT_SIDEBAR_MODE_CHANGED = `sidebarModeChanged${EVENT_KEY}`;
+    const LOCAL_STORAGE_KEY = 'adminlte-theme-settings';
+    const CLASS_NAME_LAYOUT_FIXED = 'layout-fixed';
+    const CLASS_NAME_LAYOUT_FLUID = 'layout-fluid';
+    const CLASS_NAME_SIDEBAR_MINI = 'sidebar-mini';
+    const CLASS_NAME_SIDEBAR_COLLAPSE = 'sidebar-collapse';
+    const CLASS_NAME_SIDEBAR_OPEN = 'sidebar-open';
+    const SELECTOR_THEME_MANAGER = '.theme-manager';
+    const SELECTOR_THEME_SELECT = '[data-lte-theme]';
+    const SELECTOR_LAYOUT_TOGGLE = '[data-lte-layout]';
+    const SELECTOR_SIDEBAR_MODE_TOGGLE = '[data-lte-sidebar-mode]';
+    const SELECTOR_RESET_SETTINGS = '[data-lte-reset-settings]';
+    const DefaultSettings = {
+        layout: 'fixed',
+        sidebarMode: 'expanded'
+    };
+    /**
+     * Class Definition
+     * ====================================================
+     */
+    class ThemeManager {
+        _element;
+        _settings;
+        constructor(element) {
+            this._element = element;
+            this._settings = this.loadSettings();
+            this.applySettings();
+        }
+        /**
+         * Load settings from local storage
+         */
+        loadSettings() {
+            const savedSettings = localStorage.getItem(LOCAL_STORAGE_KEY);
+            return savedSettings ? JSON.parse(savedSettings) : DefaultSettings;
+        }
+        /**
+         * Save settings to local storage
+         */
+        saveSettings() {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(this._settings));
+        }
+        /**
+         * Apply all settings
+         */
+        applySettings() {
+            this.applyTheme();
+            this.applyLayout();
+            this.applySidebarMode();
+        }
+        /**
+         * Apply theme
+         */
+        applyTheme() {
+            if (this._settings.theme) {
+                document.body.dataset.theme = this._settings.theme;
+                const event = new Event(EVENT_THEME_CHANGED);
+                this._element.dispatchEvent(event);
+            }
+        }
+        /**
+         * Apply layout
+         */
+        applyLayout() {
+            const layout = this._settings.layout || DefaultSettings.layout;
+            if (layout === 'fixed') {
+                document.body.classList.add(CLASS_NAME_LAYOUT_FIXED);
+                document.body.classList.remove(CLASS_NAME_LAYOUT_FLUID);
+            }
+            else {
+                document.body.classList.add(CLASS_NAME_LAYOUT_FLUID);
+                document.body.classList.remove(CLASS_NAME_LAYOUT_FIXED);
+            }
+            const event = new Event(EVENT_LAYOUT_CHANGED);
+            this._element.dispatchEvent(event);
+        }
+        /**
+         * Apply sidebar mode
+         */
+        applySidebarMode() {
+            const sidebarMode = this._settings.sidebarMode || DefaultSettings.sidebarMode;
+            if (sidebarMode === 'expanded') {
+                document.body.classList.remove(CLASS_NAME_SIDEBAR_COLLAPSE);
+                document.body.classList.add(CLASS_NAME_SIDEBAR_OPEN);
+            }
+            else if (sidebarMode === 'collapsed') {
+                document.body.classList.remove(CLASS_NAME_SIDEBAR_OPEN);
+                document.body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE);
+            }
+            else if (sidebarMode === 'auto') {
+                document.body.classList.add(CLASS_NAME_SIDEBAR_MINI);
+            }
+            const event = new Event(EVENT_SIDEBAR_MODE_CHANGED);
+            this._element.dispatchEvent(event);
+        }
+        /**
+         * Update theme
+         */
+        updateTheme(theme) {
+            this._settings.theme = theme;
+            this.saveSettings();
+            this.applyTheme();
+        }
+        /**
+         * Update layout
+         */
+        updateLayout(layout) {
+            this._settings.layout = layout;
+            this.saveSettings();
+            this.applyLayout();
+        }
+        /**
+         * Update sidebar mode
+         */
+        updateSidebarMode(mode) {
+            this._settings.sidebarMode = mode;
+            this.saveSettings();
+            this.applySidebarMode();
+        }
+        /**
+         * Reset settings to default
+         */
+        resetSettings() {
+            this._settings = DefaultSettings;
+            this.saveSettings();
+            this.applySettings();
+        }
+    }
+    /**
+     * ------------------------------------------------------------------------
+     * Data Api implementation
+     * ------------------------------------------------------------------------
+     */
+    onDOMContentLoaded(() => {
+        const themeManagerElement = document.querySelector(SELECTOR_THEME_MANAGER);
+        if (themeManagerElement) {
+            const themeManager = new ThemeManager(themeManagerElement);
+            // Handle theme selection
+            const themeSelects = document.querySelectorAll(SELECTOR_THEME_SELECT);
+            themeSelects.forEach(select => {
+                select.addEventListener('change', (event) => {
+                    const target = event.target;
+                    themeManager.updateTheme(target.value);
+                });
+            });
+            // Handle layout toggle
+            const layoutToggles = document.querySelectorAll(SELECTOR_LAYOUT_TOGGLE);
+            layoutToggles.forEach(toggle => {
+                toggle.addEventListener('change', (event) => {
+                    const target = event.target;
+                    themeManager.updateLayout(target.checked ? 'fixed' : 'fluid');
+                });
+            });
+            // Handle sidebar mode toggle
+            const sidebarModeToggles = document.querySelectorAll(SELECTOR_SIDEBAR_MODE_TOGGLE);
+            sidebarModeToggles.forEach(toggle => {
+                toggle.addEventListener('change', (event) => {
+                    const target = event.target;
+                    if (target.checked) {
+                        themeManager.updateSidebarMode(target.value);
+                    }
+                });
+            });
+            // Handle reset settings
+            const resetButton = document.querySelector(SELECTOR_RESET_SETTINGS);
+            resetButton?.addEventListener('click', () => {
+                themeManager.resetSettings();
+            });
+        }
+    });
+
+    /**
      * AdminLTE v4.0.0-rc5
      * Author: Colorlib
      * Website: AdminLTE.io <https://adminlte.io>
@@ -1184,6 +1382,7 @@
     exports.FullScreen = FullScreen;
     exports.Layout = Layout;
     exports.PushMenu = PushMenu;
+    exports.ThemeManager = ThemeManager;
     exports.Treeview = Treeview;
     exports.initAccessibility = initAccessibility;
 
