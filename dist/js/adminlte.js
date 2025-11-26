@@ -331,8 +331,8 @@
     const EVENT_COLLAPSED$1 = `collapsed${EVENT_KEY$3}`;
     const EVENT_LOAD_DATA_API = `load${EVENT_KEY$3}`;
     const CLASS_NAME_MENU_OPEN$1 = 'menu-open';
-    const SELECTOR_NAV_ITEM$1 = '.nav-item';
-    const SELECTOR_NAV_LINK = '.nav-link';
+    const SELECTOR_NAV_ITEM$2 = '.nav-item';
+    const SELECTOR_NAV_LINK$1 = '.nav-link';
     const SELECTOR_TREEVIEW_MENU = '.nav-treeview';
     const SELECTOR_DATA_TOGGLE$1 = '[data-lte-toggle="treeview"]';
     const Default = {
@@ -353,7 +353,7 @@
         open() {
             const event = new Event(EVENT_EXPANDED$1);
             if (this._config.accordion) {
-                const openMenuList = this._element.parentElement?.querySelectorAll(`${SELECTOR_NAV_ITEM$1}.${CLASS_NAME_MENU_OPEN$1}`);
+                const openMenuList = this._element.parentElement?.querySelectorAll(`${SELECTOR_NAV_ITEM$2}.${CLASS_NAME_MENU_OPEN$1}`);
                 openMenuList?.forEach(openMenu => {
                     if (openMenu !== this._element.parentElement) {
                         openMenu.classList.remove(CLASS_NAME_MENU_OPEN$1);
@@ -395,7 +395,7 @@
      * ------------------------------------------------------------------------
      */
     onDOMContentLoaded(() => {
-        const openMenuItems = document.querySelectorAll(`${SELECTOR_NAV_ITEM$1}.${CLASS_NAME_MENU_OPEN$1}`);
+        const openMenuItems = document.querySelectorAll(`${SELECTOR_NAV_ITEM$2}.${CLASS_NAME_MENU_OPEN$1}`);
         openMenuItems.forEach(menuItem => {
             const childElement = menuItem.querySelector(SELECTOR_TREEVIEW_MENU);
             if (childElement) {
@@ -408,9 +408,14 @@
         button.forEach(btn => {
             btn.addEventListener('click', event => {
                 const target = event.target;
-                const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
-                const targetLink = target.closest(SELECTOR_NAV_LINK);
+                const targetItem = target.closest(SELECTOR_NAV_ITEM$2);
+                const targetLink = target.closest(SELECTOR_NAV_LINK$1);
+                const targetTreeviewMenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU);
                 const lteToggleElement = event.currentTarget;
+                // Avoid creating Treeview instances on non menu elements
+                if (!targetTreeviewMenu) {
+                    return;
+                }
                 if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
@@ -599,8 +604,8 @@
     const CLASS_NAME_MENU_OPEN = 'menu-open';
     const SELECTOR_APP_SIDEBAR = '.app-sidebar';
     const SELECTOR_SIDEBAR_MENU = '.sidebar-menu';
-    const SELECTOR_NAV_ITEM = '.nav-item';
-    const SELECTOR_NAV_TREEVIEW = '.nav-treeview';
+    const SELECTOR_NAV_ITEM$1 = '.nav-item';
+    const SELECTOR_NAV_TREEVIEW$1 = '.nav-treeview';
     const SELECTOR_APP_WRAPPER = '.app-wrapper';
     const SELECTOR_SIDEBAR_EXPAND = `[class*="${CLASS_NAME_SIDEBAR_EXPAND}"]`;
     const SELECTOR_SIDEBAR_TOGGLE = '[data-lte-toggle="sidebar"]';
@@ -619,13 +624,13 @@
             this._config = { ...Defaults, ...config };
         }
         menusClose() {
-            const navTreeview = document.querySelectorAll(SELECTOR_NAV_TREEVIEW);
+            const navTreeview = document.querySelectorAll(SELECTOR_NAV_TREEVIEW$1);
             navTreeview.forEach(navTree => {
                 navTree.style.removeProperty('display');
                 navTree.style.removeProperty('height');
             });
             const navSidebar = document.querySelector(SELECTOR_SIDEBAR_MENU);
-            const navItem = navSidebar?.querySelectorAll(SELECTOR_NAV_ITEM);
+            const navItem = navSidebar?.querySelectorAll(SELECTOR_NAV_ITEM$1);
             if (navItem) {
                 navItem.forEach(navI => {
                     navI.classList.remove(CLASS_NAME_MENU_OPEN);
@@ -1021,10 +1026,13 @@
                         label.append(indicator);
                     }
                 }
-                // Handle invalid states
-                htmlInput.addEventListener('invalid', () => {
-                    this.handleFormError(htmlInput);
-                });
+                // Handle invalid state unless the element explicitly opts out via the
+                // 'disable-adminlte-validations' class.
+                if (!htmlInput.classList.contains('disable-adminlte-validations')) {
+                    htmlInput.addEventListener('invalid', () => {
+                        this.handleFormError(htmlInput);
+                    });
+                }
             });
         }
         handleFormError(input) {
@@ -1035,7 +1043,11 @@
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
                 errorElement.setAttribute('role', 'alert');
-                input.parentNode?.insertBefore(errorElement, input.nextSibling);
+                // Always append the error element as the last child of the parent.
+                // This prevents breaking layouts where inputs use Bootstrap's
+                // `.input-group-text` decorators, ensuring the error stays below
+                // the entire input group.
+                input.parentNode?.append(errorElement);
             }
             errorElement.textContent = input.validationMessage;
             input.setAttribute('aria-describedby', errorId);
@@ -1148,6 +1160,190 @@
     };
 
     /**
+     * --------------------------------------------
+     * @file AdminLTE permission.ts
+     * @description Permission management system for AdminLTE.
+     * @license MIT
+     * --------------------------------------------
+     */
+    /**
+     * ------------------------------------------------------------------------
+     * Constants
+     * ------------------------------------------------------------------------
+     */
+    const CLASS_NAME_HIDDEN = 'd-none';
+    const SELECTOR_NAV_ITEM = '.nav-item';
+    const SELECTOR_NAV_LINK = '.nav-link';
+    const SELECTOR_NAV_TREEVIEW = '.nav-treeview';
+    const SELECTOR_PERMISSION_REQUIRED = '[data-permission-required]';
+    /**
+     * ------------------------------------------------------------------------
+     * Class Definition
+     * ------------------------------------------------------------------------
+     */
+    class PermissionManager {
+        permissions = [];
+        routes = [];
+        menus = [];
+        currentPath = '';
+        constructor() {
+            this.currentPath = globalThis.location.pathname;
+        }
+        /**
+         * Initialize the permission manager with user permissions
+         * @param userPermission - User permission data
+         */
+        init(userPermission) {
+            this.permissions = userPermission.permissions;
+            this.routes = userPermission.routes;
+            this.menus = userPermission.menus;
+            this.checkCurrentRouteAccess();
+            this.updateMenuVisibility();
+            this.updateElementVisibility();
+        }
+        /**
+         * Check if the user has permission to access a specific resource with a specific action
+         * @param action - Permission action
+         * @param resource - Permission resource
+         * @returns boolean - True if the user has permission, false otherwise
+         */
+        hasPermission(action, resource) {
+            return this.permissions.some(perm => perm.action === action && perm.resource === resource);
+        }
+        /**
+         * Check if the user has any of the specified permissions
+         * @param permissions - Array of permissions to check
+         * @returns boolean - True if the user has any of the permissions, false otherwise
+         */
+        hasAnyPermission(permissions) {
+            return permissions.some(perm => this.hasPermission(perm.action, perm.resource));
+        }
+        /**
+         * Check if the user has permission to access the current route
+         */
+        checkCurrentRouteAccess() {
+            const currentRoute = this.routes.find(route => route.path === this.currentPath);
+            if (currentRoute?.permissions) {
+                const hasAccess = this.hasAnyPermission(currentRoute.permissions);
+                if (!hasAccess) {
+                    this.handleUnauthorizedAccess();
+                }
+            }
+        }
+        /**
+         * Handle unauthorized access to a route
+         */
+        handleUnauthorizedAccess() {
+            // You can customize this behavior to show a 404 page, redirect to login, etc.
+            alert('You do not have permission to access this page.');
+            globalThis.location.href = '/';
+        }
+        /**
+         * Update menu visibility based on user permissions
+         */
+        updateMenuVisibility() {
+            const navItems = document.querySelectorAll(SELECTOR_NAV_ITEM);
+            navItems.forEach(item => {
+                const navLink = item.querySelector(SELECTOR_NAV_LINK);
+                const routePath = navLink?.getAttribute('href');
+                if (routePath) {
+                    const route = this.routes.find(r => r.path === routePath);
+                    if (route?.permissions) {
+                        const hasAccess = this.hasAnyPermission(route.permissions);
+                        item.classList.toggle(CLASS_NAME_HIDDEN, !hasAccess);
+                    }
+                }
+                // Check for nested menus
+                const treeview = item.querySelector(SELECTOR_NAV_TREEVIEW);
+                if (treeview) {
+                    const childItems = treeview.querySelectorAll(SELECTOR_NAV_ITEM);
+                    const hasVisibleChildren = Array.from(childItems).some(child => !child.classList.contains(CLASS_NAME_HIDDEN));
+                    if (!hasVisibleChildren) {
+                        item.classList.add(CLASS_NAME_HIDDEN);
+                    }
+                }
+            });
+        }
+        /**
+         * Update element visibility based on data-permission-required attribute
+         */
+        updateElementVisibility() {
+            const elements = document.querySelectorAll(SELECTOR_PERMISSION_REQUIRED);
+            elements.forEach(element => {
+                const permissionStr = element.getAttribute('data-permission-required');
+                if (permissionStr) {
+                    try {
+                        const permissions = JSON.parse(permissionStr);
+                        const hasAccess = this.hasAnyPermission(permissions);
+                        element.classList.toggle(CLASS_NAME_HIDDEN, !hasAccess);
+                    }
+                    catch (error) {
+                        console.error('Invalid permission format:', error);
+                    }
+                }
+            });
+        }
+        /**
+         * Update permissions dynamically without refreshing the page
+         * @param userPermission - New user permission data
+         */
+        updatePermissions(userPermission) {
+            this.init(userPermission);
+            this.updateMenuVisibility();
+            this.updateElementVisibility();
+        }
+        /**
+         * Get the current user permissions
+         * @returns UserPermission - Current user permissions
+         */
+        getCurrentPermissions() {
+            return {
+                user: { id: 0, username: '', email: '', fullName: '' },
+                roles: [],
+                permissions: this.permissions,
+                routes: this.routes,
+                menus: this.menus
+            };
+        }
+    }
+    /**
+     * ------------------------------------------------------------------------
+     * Data Api implementation
+     * ------------------------------------------------------------------------
+     */
+    let permissionManager = null;
+    onDOMContentLoaded(() => {
+        permissionManager = new PermissionManager();
+    });
+    /**
+     * ------------------------------------------------------------------------
+     * Export
+     * ------------------------------------------------------------------------
+     */
+    const initPermissions = (userPermission) => {
+        if (permissionManager) {
+            permissionManager.init(userPermission);
+        }
+    };
+    const updatePermissions = (userPermission) => {
+        if (permissionManager) {
+            permissionManager.updatePermissions(userPermission);
+        }
+    };
+    const hasPermission = (action, resource) => {
+        if (permissionManager) {
+            return permissionManager.hasPermission(action, resource);
+        }
+        return false;
+    };
+    const hasAnyPermission = (permissions) => {
+        if (permissionManager) {
+            return permissionManager.hasAnyPermission(permissions);
+        }
+        return false;
+    };
+
+    /**
      * AdminLTE v4.0.0-rc5
      * Author: Colorlib
      * Website: AdminLTE.io <https://adminlte.io>
@@ -1183,9 +1379,14 @@
     exports.DirectChat = DirectChat;
     exports.FullScreen = FullScreen;
     exports.Layout = Layout;
+    exports.PermissionManager = PermissionManager;
     exports.PushMenu = PushMenu;
     exports.Treeview = Treeview;
+    exports.hasAnyPermission = hasAnyPermission;
+    exports.hasPermission = hasPermission;
     exports.initAccessibility = initAccessibility;
+    exports.initPermissions = initPermissions;
+    exports.updatePermissions = updatePermissions;
 
 }));
 //# sourceMappingURL=adminlte.js.map

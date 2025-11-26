@@ -6,6 +6,7 @@ import DirectChat from './direct-chat.js'
 import FullScreen from './fullscreen.js'
 import PushMenu from './push-menu.js'
 import { initAccessibility } from './accessibility.js'
+import PermissionManager, { initPermissions, updatePermissions, hasPermission, hasAnyPermission } from './permission.js'
 
 /**
  * AdminLTE v4.0.0-rc5
@@ -50,5 +51,10 @@ export {
   DirectChat,
   FullScreen,
   PushMenu,
-  initAccessibility
+  initAccessibility,
+  initPermissions,
+  updatePermissions,
+  hasPermission,
+  hasAnyPermission,
+  PermissionManager
 }
