@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-astro-cid-5vbn4jyq>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Wizard | AdminLTE 4</title>
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css" integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q=" crossorigin="anonymous" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" crossorigin="anonymous">
+
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet" href="../../public/css/adminlte.css">
+
+    <!-- Custom CSS for Form Wizard -->
+    
+  <style>.wizard-steps[data-astro-cid-5vbn4jyq]{display:flex;justify-content:center;margin-bottom:2rem}.wizard-step[data-astro-cid-5vbn4jyq]{display:flex;flex-direction:column;align-items:center;margin:0 1rem;position:relative}.wizard-step-number[data-astro-cid-5vbn4jyq]{width:3rem;height:3rem;border-radius:50%;background-color:#e9ecef;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:2;margin-bottom:.5rem}.wizard-step[data-astro-cid-5vbn4jyq].active .wizard-step-number[data-astro-cid-5vbn4jyq]{background-color:#007bff;color:#fff}.wizard-step[data-astro-cid-5vbn4jyq].completed .wizard-step-number[data-astro-cid-5vbn4jyq]{background-color:#28a745;color:#fff}.wizard-step[data-astro-cid-5vbn4jyq]:not(:last-child):after{content:"";position:absolute;top:1.5rem;left:50%;width:4rem;height:2px;background-color:#e9ecef;transform:translate(-50%);z-index:1}.wizard-step[data-astro-cid-5vbn4jyq].completed:not(:last-child):after{background-color:#28a745}.wizard-step-label[data-astro-cid-5vbn4jyq]{text-align:center;font-size:.9rem}.wizard-content[data-astro-cid-5vbn4jyq]{max-width:800px;margin:0 auto}.wizard-step-content[data-astro-cid-5vbn4jyq]{display:none}.wizard-step-content[data-astro-cid-5vbn4jyq].active{display:block}.is-invalid[data-astro-cid-5vbn4jyq]{border-color:#dc3545}.invalid-feedback[data-astro-cid-5vbn4jyq]{display:block}.fade-in[data-astro-cid-5vbn4jyq]{animation:fadeIn .5s ease-in-out}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}
+</style></head>
+  <body class="hold-transition sidebar-mini" data-astro-cid-5vbn4jyq>
+    <div class="wrapper" data-astro-cid-5vbn4jyq>
+      <!-- Navbar -->
+      <nav class="main-header navbar navbar-expand navbar-white navbar-light" data-astro-cid-5vbn4jyq>
+        <ul class="navbar-nav" data-astro-cid-5vbn4jyq>
+          <li class="nav-item" data-astro-cid-5vbn4jyq>
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button" data-astro-cid-5vbn4jyq><i class="bi bi-list" data-astro-cid-5vbn4jyq></i></a>
+          </li>
+          <li class="nav-item d-none d-sm-inline-block" data-astro-cid-5vbn4jyq>
+            <a href="../../dist/index.html" class="nav-link" data-astro-cid-5vbn4jyq>Home</a>
+          </li>
+        </ul>
+      </nav>
+      <!-- /.navbar -->
+
+      <!-- Main Sidebar Container -->
+      <aside class="main-sidebar sidebar-dark-primary elevation-4" data-astro-cid-5vbn4jyq>
+        <a href="../../dist/index.html" class="brand-link" data-astro-cid-5vbn4jyq>
+          <img src="../../public/assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8" data-astro-cid-5vbn4jyq>
+          <span class="brand-text font-weight-light" data-astro-cid-5vbn4jyq>AdminLTE 4</span>
+        </a>
+
+        <!-- Sidebar -->
+        <div class="sidebar" data-astro-cid-5vbn4jyq>
+          <nav class="mt-2" data-astro-cid-5vbn4jyq>
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false" data-astro-cid-5vbn4jyq>
+              <li class="nav-item" data-astro-cid-5vbn4jyq>
+                <a href="../../dist/index.html" class="nav-link" data-astro-cid-5vbn4jyq>
+                  <i class="nav-icon bi bi-house-door-fill" data-astro-cid-5vbn4jyq></i>
+                  <p data-astro-cid-5vbn4jyq>Dashboard</p>
+                </a>
+              </li>
+              <li class="nav-item" data-astro-cid-5vbn4jyq>
+                <a href="#" class="nav-link" data-astro-cid-5vbn4jyq>
+                  <i class="nav-icon bi bi-pencil-square" data-astro-cid-5vbn4jyq></i>
+                  <p data-astro-cid-5vbn4jyq>
+                    Forms
+                    <i class="right bi bi-chevron-right" data-astro-cid-5vbn4jyq></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview" data-astro-cid-5vbn4jyq>
+                  <li class="nav-item" data-astro-cid-5vbn4jyq>
+                    <a href="../../dist/forms/general.html" class="nav-link" data-astro-cid-5vbn4jyq>
+                      <i class="nav-icon bi bi-circle" data-astro-cid-5vbn4jyq></i>
+                      <p data-astro-cid-5vbn4jyq>General Elements</p>
+                    </a>
+                  </li>
+                  <li class="nav-item" data-astro-cid-5vbn4jyq>
+                    <a href="#" class="nav-link active" data-astro-cid-5vbn4jyq>
+                      <i class="nav-icon bi bi-circle" data-astro-cid-5vbn4jyq></i>
+                      <p data-astro-cid-5vbn4jyq>Form Wizard</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Content Wrapper. Contains page content -->
+      <div class="content-wrapper" data-astro-cid-5vbn4jyq>
+        <!-- Content Header (Page header) -->
+        <section class="content-header" data-astro-cid-5vbn4jyq>
+          <div class="container-fluid" data-astro-cid-5vbn4jyq>
+            <div class="row mb-2" data-astro-cid-5vbn4jyq>
+              <div class="col-sm-6" data-astro-cid-5vbn4jyq>
+                <h1 data-astro-cid-5vbn4jyq>Form Wizard</h1>
+              </div>
+              <div class="col-sm-6" data-astro-cid-5vbn4jyq>
+                <ol class="breadcrumb float-sm-right" data-astro-cid-5vbn4jyq>
+                  <li class="breadcrumb-item" data-astro-cid-5vbn4jyq><a href="../../dist/index.html" data-astro-cid-5vbn4jyq>Home</a></li>
+                  <li class="breadcrumb-item active" data-astro-cid-5vbn4jyq>Form Wizard</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main content -->
+        <section class="content" data-astro-cid-5vbn4jyq>
+          <div class="container-fluid" data-astro-cid-5vbn4jyq>
+            <div class="card" data-astro-cid-5vbn4jyq>
+              <div class="card-header" data-astro-cid-5vbn4jyq>
+                <h3 class="card-title" data-astro-cid-5vbn4jyq>Multi-Step Form Wizard</h3>
+              </div>
+              <div class="card-body" data-astro-cid-5vbn4jyq>
+                <!-- Wizard progress steps -->
+                <div class="wizard-steps" data-astro-cid-5vbn4jyq>
+                  <div class="wizard-step active completed" data-step="1" data-astro-cid-5vbn4jyq>
+                    <div class="wizard-step-number" data-astro-cid-5vbn4jyq>1</div>
+                    <div class="wizard-step-label" data-astro-cid-5vbn4jyq>Personal Information</div>
+                  </div>
+                  <div class="wizard-step" data-step="2" data-astro-cid-5vbn4jyq>
+                    <div class="wizard-step-number" data-astro-cid-5vbn4jyq>2</div>
+                    <div class="wizard-step-label" data-astro-cid-5vbn4jyq>Contact Information</div>
+                  </div>
+                  <div class="wizard-step" data-step="3" data-astro-cid-5vbn4jyq>
+                    <div class="wizard-step-number" data-astro-cid-5vbn4jyq>3</div>
+                    <div class="wizard-step-label" data-astro-cid-5vbn4jyq>Review & Submit</div>
+                  </div>
+                </div>
+
+                <!-- Wizard content -->
+                <div class="wizard-content" data-astro-cid-5vbn4jyq>
+                  <form id="wizardForm" data-astro-cid-5vbn4jyq>
+                    <!-- Step 1: Personal Information -->
+                    <div class="wizard-step-content active fade-in" data-step="1" data-astro-cid-5vbn4jyq>
+                      <div class="row" data-astro-cid-5vbn4jyq>
+                        <div class="col-md-6" data-astro-cid-5vbn4jyq>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label for="firstName" data-astro-cid-5vbn4jyq>First Name</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" required data-astro-cid-5vbn4jyq>
+                            <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please enter your first name</div>
+                          </div>
+                        </div>
+                        <div class="col-md-6" data-astro-cid-5vbn4jyq>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label for="lastName" data-astro-cid-5vbn4jyq>Last Name</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" required data-astro-cid-5vbn4jyq>
+                            <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please enter your last name</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group" data-astro-cid-5vbn4jyq>
+                        <label for="email" data-astro-cid-5vbn4jyq>Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required data-astro-cid-5vbn4jyq>
+                        <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please enter a valid email address</div>
+                      </div>
+                      <div class="form-group" data-astro-cid-5vbn4jyq>
+                        <label for="phone" data-astro-cid-5vbn4jyq>Phone</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" required data-astro-cid-5vbn4jyq>
+                        <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please enter a valid phone number</div>
+                      </div>
+                    </div>
+
+                    <!-- Step 2: Contact Information -->
+                    <div class="wizard-step-content" data-step="2" data-astro-cid-5vbn4jyq>
+                      <div class="form-group" data-astro-cid-5vbn4jyq>
+                        <label for="address" data-astro-cid-5vbn4jyq>Address</label>
+                        <input type="text" class="form-control" id="address" name="address" required data-astro-cid-5vbn4jyq>
+                        <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please enter your address</div>
+                      </div>
+                      <div class="row" data-astro-cid-5vbn4jyq>
+                        <div class="col-md-6" data-astro-cid-5vbn4jyq>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label for="city" data-astro-cid-5vbn4jyq>City</label>
+                            <input type="text" class="form-control" id="city" name="city" required data-astro-cid-5vbn4jyq>
+                            <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please enter your city</div>
+                          </div>
+                        </div>
+                        <div class="col-md-4" data-astro-cid-5vbn4jyq>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label for="state" data-astro-cid-5vbn4jyq>State</label>
+                            <select class="form-control" id="state" name="state" required data-astro-cid-5vbn4jyq>
+                              <option value="" data-astro-cid-5vbn4jyq>Select State</option>
+                              <option value="AL" data-astro-cid-5vbn4jyq>Alabama</option>
+                              <option value="AK" data-astro-cid-5vbn4jyq>Alaska</option>
+                              <option value="AZ" data-astro-cid-5vbn4jyq>Arizona</option>
+                              <option value="AR" data-astro-cid-5vbn4jyq>Arkansas</option>
+                              <option value="CA" data-astro-cid-5vbn4jyq>California</option>
+                              <option value="CO" data-astro-cid-5vbn4jyq>Colorado</option>
+                              <option value="CT" data-astro-cid-5vbn4jyq>Connecticut</option>
+                              <option value="DE" data-astro-cid-5vbn4jyq>Delaware</option>
+                              <option value="FL" data-astro-cid-5vbn4jyq>Florida</option>
+                              <option value="GA" data-astro-cid-5vbn4jyq>Georgia</option>
+                            </select>
+                            <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please select your state</div>
+                          </div>
+                        </div>
+                        <div class="col-md-2" data-astro-cid-5vbn4jyq>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label for="zipCode" data-astro-cid-5vbn4jyq>Zip Code</label>
+                            <input type="text" class="form-control" id="zipCode" name="zipCode" required data-astro-cid-5vbn4jyq>
+                            <div class="invalid-feedback" data-astro-cid-5vbn4jyq>Please enter your zip code</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Step 3: Review & Submit -->
+                    <div class="wizard-step-content" data-step="3" data-astro-cid-5vbn4jyq>
+                      <div class="card" data-astro-cid-5vbn4jyq>
+                        <div class="card-header" data-astro-cid-5vbn4jyq>
+                          <h3 class="card-title" data-astro-cid-5vbn4jyq>Review Your Information</h3>
+                        </div>
+                        <div class="card-body" data-astro-cid-5vbn4jyq>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label data-astro-cid-5vbn4jyq>Full Name</label>
+                            <div id="reviewFullName" class="form-control-plaintext" data-astro-cid-5vbn4jyq></div>
+                          </div>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label data-astro-cid-5vbn4jyq>Email</label>
+                            <div id="reviewEmail" class="form-control-plaintext" data-astro-cid-5vbn4jyq></div>
+                          </div>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label data-astro-cid-5vbn4jyq>Phone</label>
+                            <div id="reviewPhone" class="form-control-plaintext" data-astro-cid-5vbn4jyq></div>
+                          </div>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label data-astro-cid-5vbn4jyq>Address</label>
+                            <div id="reviewAddress" class="form-control-plaintext" data-astro-cid-5vbn4jyq></div>
+                          </div>
+                          <div class="form-group" data-astro-cid-5vbn4jyq>
+                            <label data-astro-cid-5vbn4jyq>City, State, Zip Code</label>
+                            <div id="reviewCityStateZip" class="form-control-plaintext" data-astro-cid-5vbn4jyq></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Wizard navigation buttons -->
+                    <div class="d-flex justify-content-between mt-4" data-astro-cid-5vbn4jyq>
+                      <button type="button" id="prevBtn" class="btn btn-secondary" disabled data-astro-cid-5vbn4jyq>Previous</button>
+                      <button type="button" id="nextBtn" class="btn btn-primary" data-astro-cid-5vbn4jyq>Next</button>
+                      <button type="submit" id="submitBtn" class="btn btn-success" style="display: none;" data-astro-cid-5vbn4jyq>Submit</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Main Footer -->
+      <footer class="main-footer" data-astro-cid-5vbn4jyq>
+        <strong data-astro-cid-5vbn4jyq>Copyright &copy; 2024 <a href="https://adminlte.io" data-astro-cid-5vbn4jyq>AdminLTE.io</a>.</strong> All rights reserved.
+        <div class="float-right d-none d-sm-inline-block" data-astro-cid-5vbn4jyq>
+          <b data-astro-cid-5vbn4jyq>Version</b> 4.0.0
+        </div>
+      </footer>
+    </div>
+
+    <!-- Required JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js" crossorigin="anonymous"></script>
+
+    <!-- AdminLTE JS -->
+    <script type="module">document.addEventListener("DOMContentLoaded",function(){const a=document.getElementById("wizardForm"),u=document.querySelectorAll(".wizard-step"),v=document.querySelectorAll(".wizard-step-content"),m=document.getElementById("prevBtn"),d=document.getElementById("nextBtn"),n=document.getElementById("submitBtn");let i=1;const r=u.length;function c(t){v.forEach(e=>e.classList.remove("active")),document.querySelector(`.wizard-step-content[data-step="${t}"]`).classList.add("active"),u.forEach((e,l)=>{const s=l+1;e.classList.remove("active","completed"),s<t?e.classList.add("completed"):s===t&&e.classList.add("active")}),m.disabled=t===1,t===r?(d.style.display="none",n.style.display="inline-block",E()):(d.style.display="inline-block",n.style.display="none")}function y(t){const l=document.querySelector(`.wizard-step-content[data-step="${t}"]`).querySelectorAll("input[required], select[required], textarea[required]");let s=!0;return l.forEach(o=>{o.checkValidity()?o.classList.remove("is-invalid"):(o.classList.add("is-invalid"),s=!1)}),s}function E(){document.getElementById("reviewFullName").textContent=`${document.getElementById("firstName").value} ${document.getElementById("lastName").value}`,document.getElementById("reviewEmail").textContent=document.getElementById("email").value,document.getElementById("reviewPhone").textContent=document.getElementById("phone").value,document.getElementById("reviewAddress").textContent=document.getElementById("address").value,document.getElementById("reviewCityStateZip").textContent=`${document.getElementById("city").value}, ${document.getElementById("state").value} ${document.getElementById("zipCode").value}`}d.addEventListener("click",function(){y(i)&&(i++,c(i))}),m.addEventListener("click",function(){i--,c(i)}),a.addEventListener("submit",function(t){t.preventDefault(),y(r)&&(n.disabled=!0,n.innerHTML='<i class="bi bi-hourglass-split"></i> Submitting...',setTimeout(function(){n.disabled=!1,n.innerHTML='<i class="bi bi-check-circle"></i> Submitted!';const e=document.createElement("div");e.className="alert alert-success mt-4",e.innerHTML='<i class="bi bi-check-circle"></i> Form submitted successfully!',document.querySelector(".wizard-content").appendChild(e),setTimeout(function(){a.reset(),c(1),e.remove(),n.innerHTML="Submit"},3e3)},2e3))}),c(i)});</script>
+
+    <!-- Custom JS for Form Wizard -->
+    <script type="module" src="/_astro/wizard.astro_astro_type_script_index_1_lang.C_CWa0i5.js"></script>
+  </body>
+</html>
