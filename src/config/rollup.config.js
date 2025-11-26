@@ -14,8 +14,14 @@ export default {
     file: 'dist/js/adminlte.js',
     format: 'umd',
     banner,
-    name: 'adminlte'
+    name: 'adminlte',
+    globals: {
+      'i18next': 'i18next',
+      'i18next-http-backend': 'i18nextHttpBackend',
+      'i18next-browser-languagedetector': 'i18nextBrowserLanguageDetector'
+    }
   },
+  external: ['i18next', 'i18next-http-backend', 'i18next-browser-languagedetector'],
   plugins: [
     typescript({
       tsconfig: './tsconfig.json',

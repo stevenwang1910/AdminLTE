@@ -1,0 +1,37 @@
+{
+  "sidebar": {
+    "dashboard": "仪表盘",
+    "widgets": "小部件",
+    "charts": "图表",
+    "uiElements": "UI元素",
+    "forms": "表单",
+    "tables": "表格",
+    "calendar": "日历",
+    "gallery": "画廊",
+    "pages": "页面",
+    "examples": "示例",
+    "login": "登录",
+    "register": "注册",
+    "forgotPassword": "忘记密码",
+    "resetPassword": "重置密码",
+    "lockScreen": "锁屏",
+    "404": "404错误",
+    "500": "500错误",
+    "blank": "空白页面"
+  },
+  "buttons": {
+    "add": "添加",
+    "edit": "编辑",
+    "delete": "删除",
+    "save": "保存",
+    "cancel": "取消",
+    "submit": "提交",
+    "back": "返回",
+    "view": "查看",
+    "search": "搜索",
+    "export": "导出"
+  },
+  "labels": {
+    "language": "语言"
+  }
+}

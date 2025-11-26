@@ -4,10 +4,10 @@
  * Licensed under MIT (https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE)
  */
 (function (global, factory) {
-    typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
-    typeof define === 'function' && define.amd ? define(['exports'], factory) :
-    (global = typeof globalThis !== 'undefined' ? globalThis : global || self, factory(global.adminlte = {}));
-})(this, (function (exports) { 'use strict';
+    typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports, require('i18next'), require('i18next-http-backend'), require('i18next-browser-languagedetector')) :
+    typeof define === 'function' && define.amd ? define(['exports', 'i18next', 'i18next-http-backend', 'i18next-browser-languagedetector'], factory) :
+    (global = typeof globalThis !== 'undefined' ? globalThis : global || self, factory(global.adminlte = {}, global.i18next, global.i18nextHttpBackend, global.i18nextBrowserLanguageDetector));
+})(this, (function (exports, i18n, Backend, LanguageDetector) { 'use strict';
 
     const domContentLoadedCallbacks = [];
     const onDOMContentLoaded = (callback) => {
@@ -410,7 +410,12 @@
                 const target = event.target;
                 const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
                 const targetLink = target.closest(SELECTOR_NAV_LINK);
+                const targetTreeviewMenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU);
                 const lteToggleElement = event.currentTarget;
+                // Avoid creating Treeview instances on non menu elements
+                if (!targetTreeviewMenu) {
+                    return;
+                }
                 if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
@@ -1021,10 +1026,13 @@
                         label.append(indicator);
                     }
                 }
-                // Handle invalid states
-                htmlInput.addEventListener('invalid', () => {
-                    this.handleFormError(htmlInput);
-                });
+                // Handle invalid state unless the element explicitly opts out via the
+                // 'disable-adminlte-validations' class.
+                if (!htmlInput.classList.contains('disable-adminlte-validations')) {
+                    htmlInput.addEventListener('invalid', () => {
+                        this.handleFormError(htmlInput);
+                    });
+                }
             });
         }
         handleFormError(input) {
@@ -1035,7 +1043,11 @@
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
                 errorElement.setAttribute('role', 'alert');
-                input.parentNode?.insertBefore(errorElement, input.nextSibling);
+                // Always append the error element as the last child of the parent.
+                // This prevents breaking layouts where inputs use Bootstrap's
+                // `.input-group-text` decorators, ensuring the error stays below
+                // the entire input group.
+                input.parentNode?.append(errorElement);
             }
             errorElement.textContent = input.validationMessage;
             input.setAttribute('aria-describedby', errorId);
@@ -1147,6 +1159,25 @@
         return new AccessibilityManager(config);
     };
 
+    // Initialize i18n
+    i18n
+        // Load translation using http -> see /public/locales
+        .use(Backend)
+        // Detect user language
+        .use(LanguageDetector)
+        // Init i18next
+        .init({
+        fallbackLng: 'en',
+        debug: false,
+        interpolation: {
+            escapeValue: false // Not needed for React as it escapes by default
+        },
+        backend: {
+            // Path to load translations from
+            loadPath: '/locales/{{lng}}.json'
+        }
+    });
+
     /**
      * AdminLTE v4.0.0-rc5
      * Author: Colorlib
@@ -1154,6 +1185,16 @@
      * License: Open source - MIT <https://opensource.org/licenses/MIT>
      */
     onDOMContentLoaded(() => {
+        /**
+         * Initialize i18n
+         * -------------------------------
+         */
+        i18n.init().then(() => {
+            // Update all text elements
+            updateTextElements();
+            // Create language selector
+            createLanguageSelector();
+        });
         /**
          * Initialize AdminLTE Core Components
          * -------------------------------
@@ -1178,6 +1219,52 @@
             document.body.classList.add('app-loaded');
         }, 400);
     });
+    /**
+     * Update text elements with translations
+     * -------------------------------
+     */
+    function updateTextElements() {
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(element => {
+            const key = element.getAttribute('data-i18n');
+            if (key) {
+                element.textContent = i18n.t(key);
+            }
+        });
+    }
+    /**
+     * Create language selector
+     * -------------------------------
+     */
+    function createLanguageSelector() {
+        // Create language selector element
+        const selector = document.createElement('div');
+        selector.className = 'language-selector';
+        selector.innerHTML = `
+    <label for="language-select" class="form-label me-2">${i18n.t('labels.language')}</label>
+    <select id="language-select" class="form-select form-select-sm">
+      <option value="en" ${i18n.language === 'en' ? 'selected' : ''}>English</option>
+      <option value="zh" ${i18n.language === 'zh' ? 'selected' : ''}>中文</option>
+    </select>
+  `;
+        // Add to navbar right menu
+        const navbarRight = document.querySelector('.navbar-nav.ms-auto');
+        if (navbarRight) {
+            navbarRight.append(selector);
+        }
+        // Add event listener for language change
+        const select = document.getElementById('language-select');
+        if (select) {
+            select.addEventListener('change', (e) => {
+                const lng = e.target.value;
+                i18n.changeLanguage(lng).then(() => {
+                    updateTextElements();
+                    // Update selector label
+                    selector.querySelector('label').textContent = i18n.t('labels.language');
+                });
+            });
+        }
+    }
 
     exports.CardWidget = CardWidget;
     exports.DirectChat = DirectChat;

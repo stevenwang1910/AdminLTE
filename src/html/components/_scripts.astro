@@ -10,7 +10,16 @@ const adminlteJsUrl = deploymentPath + "js/adminlte.js";
 
 <!--begin::Third Party Plugin(OverlayScrollbars)-->
 <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js" crossorigin="anonymous"></script>
-<!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+<!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::i18n Dependencies-->
+<script src="https://cdn.jsdelivr.net/npm/i18next@23.14.0/dist/umd/i18next.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@3.0.2/i18nextHttpBackend.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/i18next-browser-languagedetector@8.2.0/i18nextBrowserLanguageDetector.min.js" crossorigin="anonymous"></script>
+<script>
+  // Assign CDN modules to the correct global variables expected by adminlte.js
+  globalThis.Backend = globalThis.i18nextHttpBackend;
+  globalThis.LanguageDetector = globalThis.i18nextBrowserLanguageDetector;
+</script>
+<!--end::i18n Dependencies--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous"></script>
 <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
