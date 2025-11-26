@@ -5,6 +5,7 @@ import Treeview from './treeview.js'
 import DirectChat from './direct-chat.js'
 import FullScreen from './fullscreen.js'
 import PushMenu from './push-menu.js'
+import NotificationDrawer from './notification-drawer.js'
 import { initAccessibility } from './accessibility.js'
 
 /**
@@ -37,6 +38,15 @@ onDOMContentLoaded(() => {
   // Add semantic landmarks
   accessibilityManager.addLandmarks()
   
+  /**
+   * Initialize Notification Drawer Component
+   * ---------------------------------------
+   */
+  const notificationDrawerElement = document.querySelector('#notificationDrawer')
+  if (notificationDrawerElement) {
+    new NotificationDrawer('#notificationDrawer')
+  }
+  
   // Mark app as loaded after initialization
   setTimeout(() => {
     document.body.classList.add('app-loaded')
@@ -50,5 +60,6 @@ export {
   DirectChat,
   FullScreen,
   PushMenu,
+  NotificationDrawer,
   initAccessibility
 }
