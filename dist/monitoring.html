@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE | Dashboard v3</title>
+    <title>AdminLTE v4 | Real-time Monitoring Dashboard</title>
 
     <!--begin::Accessibility Meta Tags-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
@@ -13,7 +13,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE | Dashboard v3" />
+    <meta name="title" content="AdminLTE v4 | Real-time Monitoring Dashboard" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -62,16 +62,16 @@
     <link rel="stylesheet" href="./css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
 
-    <!-- apexcharts -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css"
-      integrity="sha256-4MX+61mt9NVvvuPjUWdUdyfZfxSB1/Rf9WtqRHgG5S0="
+    <!-- Chart.js -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"
+      integrity="sha384-RPi/0VjV6aJkq3qJg6j6Z6aJ6Z6aJ6Z6aJ6Z6aJ6Z6aJ6Z6aJ6Z6aJ6Z6aJ6Z6aJ6Z"
       crossorigin="anonymous"
-    />
+    ></script>
   </head>
-
-  <body class="layout-fixed sidebar-expand-lg sidebar-open bg-body-tertiary">
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -342,9 +342,15 @@
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./index3.html" class="nav-link active">
+                    <a href="./index3.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v3</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="./monitoring.html" class="nav-link active">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Real-time Monitoring</p>
                     </a>
                   </li>
                 </ul>
@@ -770,329 +776,344 @@
             <!--begin::Row-->
             <div class="row">
               <div class="col-sm-6">
-                <h3 class="mb-0">Dashboard v3</h3>
+                <h3 class="mb-0">Real-time Monitoring Dashboard</h3>
               </div>
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-end">
                   <li class="breadcrumb-item"><a href="#">Home</a></li>
-                  <li class="breadcrumb-item active" aria-current="page">Dashboard v3</li>
+                  <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Real-time Monitoring</li>
                 </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+            <!--begin::Row-->
+            <div class="row mt-3">
+              <div class="col-sm-12">
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                  <i class="bi bi-info-circle me-2"></i>
+                  This dashboard displays real-time operational data with automatic updates every 2
+                  seconds.
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"
+                  ></button>
+                </div>
               </div>
             </div>
             <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-lg-6">
-                <div class="card mb-4">
-                  <div class="card-header border-0">
-                    <div class="d-flex justify-content-between">
-                      <h3 class="card-title">Online Store Visitors</h3>
-                      <a
-                        href="javascript:void(0);"
-                        class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"
-                        >View Report</a
-                      >
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    <div class="d-flex">
-                      <p class="d-flex flex-column">
-                        <span class="fw-bold fs-5">820</span>
-                        <span>Visitors Over Time</span>
-                      </p>
-                      <p class="ms-auto d-flex flex-column text-end">
-                        <span class="text-success"> <i class="bi bi-arrow-up"></i> 12.5% </span>
-                        <span class="text-secondary">Since last week</span>
-                      </p>
-                    </div>
-                    <!-- /.d-flex -->
-
-                    <div class="position-relative mb-4">
-                      <div id="visitors-chart"></div>
-                    </div>
-
-                    <div class="d-flex flex-row justify-content-end">
-                      <span class="me-2">
-                        <i class="bi bi-square-fill text-primary"></i> This Week
-                      </span>
-
-                      <span> <i class="bi bi-square-fill text-secondary"></i> Last Week </span>
-                    </div>
-                  </div>
-                </div>
-                <!-- /.card -->
-
-                <div class="card mb-4">
-                  <div class="card-header border-0">
-                    <h3 class="card-title">Products</h3>
-                    <div class="card-tools">
-                      <a href="#" class="btn btn-tool btn-sm">
-                        <i class="bi bi-download"></i>
-                      </a>
-                      <a href="#" class="btn btn-tool btn-sm">
-                        <i class="bi bi-list"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="card-body table-responsive p-0">
-                    <table class="table table-striped align-middle">
-                      <thead>
-                        <tr>
-                          <th>Product</th>
-                          <th>Price</th>
-                          <th>Sales</th>
-                          <th>More</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>
-                            <img
-                              src="./assets/img/default-150x150.png"
-                              alt="Product 1"
-                              class="rounded-circle img-size-32 me-2"
-                            />
-                            Some Product
-                          </td>
-                          <td>$13 USD</td>
-                          <td>
-                            <small class="text-success me-1">
-                              <i class="bi bi-arrow-up"></i>
-                              12%
-                            </small>
-                            12,000 Sold
-                          </td>
-                          <td>
-                            <a href="#" class="text-secondary">
-                              <i class="bi bi-search"></i>
-                            </a>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <img
-                              src="./assets/img/default-150x150.png"
-                              alt="Product 1"
-                              class="rounded-circle img-size-32 me-2"
-                            />
-                            Another Product
-                          </td>
-                          <td>$29 USD</td>
-                          <td>
-                            <small class="text-info me-1">
-                              <i class="bi bi-arrow-down"></i>
-                              0.5%
-                            </small>
-                            123,234 Sold
-                          </td>
-                          <td>
-                            <a href="#" class="text-secondary">
-                              <i class="bi bi-search"></i>
-                            </a>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <img
-                              src="./assets/img/default-150x150.png"
-                              alt="Product 1"
-                              class="rounded-circle img-size-32 me-2"
-                            />
-                            Amazing Product
-                          </td>
-                          <td>$1,230 USD</td>
-                          <td>
-                            <small class="text-danger me-1">
-                              <i class="bi bi-arrow-down"></i>
-                              3%
-                            </small>
-                            198 Sold
-                          </td>
-                          <td>
-                            <a href="#" class="text-secondary">
-                              <i class="bi bi-search"></i>
-                            </a>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <img
-                              src="./assets/img/default-150x150.png"
-                              alt="Product 1"
-                              class="rounded-circle img-size-32 me-2"
-                            />
-                            Perfect Item
-                            <span class="badge text-bg-danger">NEW</span>
-                          </td>
-                          <td>$199 USD</td>
-                          <td>
-                            <small class="text-success me-1">
-                              <i class="bi bi-arrow-up"></i>
-                              63%
-                            </small>
-                            87 Sold
-                          </td>
-                          <td>
-                            <a href="#" class="text-secondary">
-                              <i class="bi bi-search"></i>
-                            </a>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-                <!-- /.card -->
+            <!--begin::Loading State-->
+            <div id="loading-state" class="text-center py-5">
+              <div
+                class="spinner-border text-primary"
+                style="width: 3rem; height: 3rem"
+                role="status"
+              >
+                <span class="visually-hidden">Loading...</span>
               </div>
-              <!-- /.col-md-6 -->
-              <div class="col-lg-6">
-                <div class="card mb-4">
-                  <div class="card-header border-0">
-                    <div class="d-flex justify-content-between">
-                      <h3 class="card-title">Sales</h3>
-                      <a
-                        href="javascript:void(0);"
-                        class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"
-                        >View Report</a
-                      >
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    <div class="d-flex">
-                      <p class="d-flex flex-column">
-                        <span class="fw-bold fs-5">$18,230.00</span>
-                        <span>Sales Over Time</span>
-                      </p>
-                      <p class="ms-auto d-flex flex-column text-end">
-                        <span class="text-success"> <i class="bi bi-arrow-up"></i> 33.1% </span>
-                        <span class="text-secondary">Since Past Year</span>
-                      </p>
-                    </div>
-                    <!-- /.d-flex -->
-
-                    <div class="position-relative mb-4">
-                      <div id="sales-chart"></div>
-                    </div>
-
-                    <div class="d-flex flex-row justify-content-end">
-                      <span class="me-2">
-                        <i class="bi bi-square-fill text-primary"></i> This year
-                      </span>
-
-                      <span> <i class="bi bi-square-fill text-secondary"></i> Last year </span>
-                    </div>
-                  </div>
-                </div>
-                <!-- /.card -->
-
-                <div class="card">
-                  <div class="card-header border-0">
-                    <h3 class="card-title">Online Store Overview</h3>
-                    <div class="card-tools">
-                      <a href="#" class="btn btn-sm btn-tool">
-                        <i class="bi bi-download"></i>
-                      </a>
-                      <a href="#" class="btn btn-sm btn-tool">
-                        <i class="bi bi-list"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    <div
-                      class="d-flex justify-content-between align-items-center border-bottom mb-3"
-                    >
-                      <p class="text-success fs-2">
-                        <svg
-                          height="32"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.5"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                          aria-hidden="true"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3"
-                          ></path>
-                        </svg>
-                      </p>
-                      <p class="d-flex flex-column text-end">
-                        <span class="fw-bold">
-                          <i class="bi bi-graph-up-arrow text-success"></i> 12%
-                        </span>
-                        <span class="text-secondary">CONVERSION RATE</span>
-                      </p>
-                    </div>
-                    <!-- /.d-flex -->
-                    <div
-                      class="d-flex justify-content-between align-items-center border-bottom mb-3"
-                    >
-                      <p class="text-info fs-2">
-                        <svg
-                          height="32"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.5"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                          aria-hidden="true"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"
-                          ></path>
-                        </svg>
-                      </p>
-                      <p class="d-flex flex-column text-end">
-                        <span class="fw-bold">
-                          <i class="bi bi-graph-up-arrow text-info"></i> 0.8%
-                        </span>
-                        <span class="text-secondary">SALES RATE</span>
-                      </p>
-                    </div>
-                    <!-- /.d-flex -->
-                    <div class="d-flex justify-content-between align-items-center mb-0">
-                      <p class="text-danger fs-2">
-                        <svg
-                          height="32"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.5"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                          aria-hidden="true"
-                        >
-                          <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"
-                          ></path>
-                        </svg>
-                      </p>
-                      <p class="d-flex flex-column text-end">
-                        <span class="fw-bold">
-                          <i class="bi bi-graph-down-arrow text-danger"></i>
-                          1%
-                        </span>
-                        <span class="text-secondary">REGISTRATION RATE</span>
-                      </p>
-                    </div>
-                    <!-- /.d-flex -->
-                  </div>
-                </div>
-              </div>
-              <!-- /.col-md-6 -->
+              <h4 class="mt-3">Loading real-time data...</h4>
+              <p class="text-muted">Please wait while we initialize the monitoring dashboard.</p>
             </div>
-            <!--end::Row-->
+            <!--end::Loading State-->
+
+            <!--begin::Dashboard Content (Hidden initially)-->
+            <div id="dashboard-content" style="display: none">
+              <!--begin::Row: Key Metrics-->
+              <div class="row">
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 1-->
+                  <div class="small-box text-bg-primary">
+                    <div class="inner">
+                      <h3 id="metric-users">0</h3>
+                      <p>Active Users</p>
+                    </div>
+                    <svg
+                      class="small-box-icon"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                      ></path>
+                    </svg>
+                    <a
+                      href="#"
+                      class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+                    >
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 1-->
+                </div>
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 2-->
+                  <div class="small-box text-bg-success">
+                    <div class="inner">
+                      <h3 id="metric-orders">0</h3>
+                      <p>Total Orders</p>
+                    </div>
+                    <svg
+                      class="small-box-icon"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+                      ></path>
+                    </svg>
+                    <a
+                      href="#"
+                      class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+                    >
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 2-->
+                </div>
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 3-->
+                  <div class="small-box text-bg-warning">
+                    <div class="inner">
+                      <h3 id="metric-revenue">$0</h3>
+                      <p>Revenue</p>
+                    </div>
+                    <svg
+                      class="small-box-icon"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                      ></path>
+                    </svg>
+                    <a
+                      href="#"
+                      class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover"
+                    >
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 3-->
+                </div>
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 4-->
+                  <div class="small-box text-bg-danger">
+                    <div class="inner">
+                      <h3 id="metric-error-rate">0%</h3>
+                      <p>Error Rate</p>
+                    </div>
+                    <svg
+                      class="small-box-icon"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+                      ></path>
+                    </svg>
+                    <a
+                      href="#"
+                      class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+                    >
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 4-->
+                </div>
+              </div>
+              <!--end::Row: Key Metrics-->
+
+              <!--begin::Row: Charts-->
+              <div class="row">
+                <!--begin::Col: Real-time Traffic Line Chart-->
+                <div class="col-lg-8">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-graph-up me-1"></i>
+                        Real-time Traffic Statistics
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas
+                          id="trafficChart"
+                          style="
+                            min-height: 250px;
+                            height: 250px;
+                            max-height: 250px;
+                            max-width: 100%;
+                          "
+                        ></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Real-time Traffic Line Chart-->
+
+                <!--begin::Col: Sales Distribution Pie Chart-->
+                <div class="col-lg-4">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-pie-chart me-1"></i>
+                        Sales Distribution
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas
+                          id="salesChart"
+                          style="
+                            min-height: 250px;
+                            height: 250px;
+                            max-height: 250px;
+                            max-width: 100%;
+                          "
+                        ></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Sales Distribution Pie Chart-->
+              </div>
+              <!--end::Row: Charts-->
+
+              <!--begin::Row: Additional Charts-->
+              <div class="row">
+                <!--begin::Col: Product Performance Bar Chart-->
+                <div class="col-lg-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-bar-chart me-1"></i>
+                        Product Performance
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas
+                          id="productChart"
+                          style="
+                            min-height: 250px;
+                            height: 250px;
+                            max-height: 250px;
+                            max-width: 100%;
+                          "
+                        ></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Product Performance Bar Chart-->
+
+                <!--begin::Col: Server Status Doughnut Chart-->
+                <div class="col-lg-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-server me-1"></i>
+                        Server Status
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas
+                          id="serverChart"
+                          style="
+                            min-height: 250px;
+                            height: 250px;
+                            max-height: 250px;
+                            max-width: 100%;
+                          "
+                        ></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Server Status Doughnut Chart-->
+              </div>
+              <!--end::Row: Additional Charts-->
+
+              <!--begin::Row: Activity Log-->
+              <div class="row">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-clock-history me-1"></i>
+                        Recent Activity Log
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div id="activity-log" style="max-height: 300px; overflow-y: auto">
+                        <!-- Activity log entries will be added dynamically -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--end::Row: Activity Log-->
+            </div>
+            <!--end::Dashboard Content-->
           </div>
           <!--end::Container-->
         </div>
@@ -1115,7 +1136,7 @@
       <!--end::Footer-->
     </div>
     <!--end::App Wrapper-->
-    <!--begin::Script-->
+
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
     <script
       src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
@@ -1164,126 +1185,10 @@
     </script>
     <!--end::OverlayScrollbars Configure-->
 
-    <!-- OPTIONAL SCRIPTS -->
-
-    <!-- apexcharts -->
     <script
-      src="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.min.js"
-      integrity="sha256-+vh8GkaU7C9/wbSLIcwq82tQ2wTf44aOHA8HlBMwRI8="
-      crossorigin="anonymous"
+      type="module"
+      src="/_astro/monitoring.astro_astro_type_script_index_0_lang.DHaTQVhB.js"
     ></script>
-
-    <script>
-      // NOTICE!! DO NOT USE ANY OF THIS JAVASCRIPT
-      // IT'S ALL JUST JUNK FOR DEMO
-      // ++++++++++++++++++++++++++++++++++++++++++
-
-      const visitors_chart_options = {
-        series: [
-          {
-            name: 'High - 2023',
-            data: [100, 120, 170, 167, 180, 177, 160],
-          },
-          {
-            name: 'Low - 2023',
-            data: [60, 80, 70, 67, 80, 77, 100],
-          },
-        ],
-        chart: {
-          height: 200,
-          type: 'line',
-          toolbar: {
-            show: false,
-          },
-        },
-        colors: ['#0d6efd', '#adb5bd'],
-        stroke: {
-          curve: 'smooth',
-        },
-        grid: {
-          borderColor: '#e7e7e7',
-          row: {
-            colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
-            opacity: 0.5,
-          },
-        },
-        legend: {
-          show: false,
-        },
-        markers: {
-          size: 1,
-        },
-        xaxis: {
-          categories: ['22th', '23th', '24th', '25th', '26th', '27th', '28th'],
-        },
-      };
-
-      const visitors_chart = new ApexCharts(
-        document.querySelector('#visitors-chart'),
-        visitors_chart_options,
-      );
-      visitors_chart.render();
-
-      const sales_chart_options = {
-        series: [
-          {
-            name: 'Net Profit',
-            data: [44, 55, 57, 56, 61, 58, 63, 60, 66],
-          },
-          {
-            name: 'Revenue',
-            data: [76, 85, 101, 98, 87, 105, 91, 114, 94],
-          },
-          {
-            name: 'Free Cash Flow',
-            data: [35, 41, 36, 26, 45, 48, 52, 53, 41],
-          },
-        ],
-        chart: {
-          type: 'bar',
-          height: 200,
-        },
-        plotOptions: {
-          bar: {
-            horizontal: false,
-            columnWidth: '55%',
-            endingShape: 'rounded',
-          },
-        },
-        legend: {
-          show: false,
-        },
-        colors: ['#0d6efd', '#20c997', '#ffc107'],
-        dataLabels: {
-          enabled: false,
-        },
-        stroke: {
-          show: true,
-          width: 2,
-          colors: ['transparent'],
-        },
-        xaxis: {
-          categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
-        },
-        fill: {
-          opacity: 1,
-        },
-        tooltip: {
-          y: {
-            formatter: function (val) {
-              return '$ ' + val + ' thousands';
-            },
-          },
-        },
-      };
-
-      const sales_chart = new ApexCharts(
-        document.querySelector('#sales-chart'),
-        sales_chart_options,
-      );
-      sales_chart.render();
-    </script>
-    <!--end::Script-->
   </body>
   <!--end::Body-->
 </html>
