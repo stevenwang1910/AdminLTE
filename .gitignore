@@ -1,5 +1,6 @@
 # generated types
 .astro/
+autogit.py
 
 # unwanted types
 **/env.d.ts
