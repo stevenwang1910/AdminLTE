@@ -95,7 +95,6 @@ AdminLTE has been enhanced with comprehensive accessibility features to meet **W
   <a href="#navigation" class="skip-link">Skip to navigation</a>
 </div>
 ```
-
 ### **ARIA Live Regions**
 ```html
 <!-- Automatically created for status announcements -->
