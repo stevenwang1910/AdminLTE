@@ -1,0 +1,37 @@
+{
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "widgets": "Widgets",
+    "charts": "Charts",
+    "uiElements": "UI Elements",
+    "forms": "Forms",
+    "tables": "Tables",
+    "calendar": "Calendar",
+    "gallery": "Gallery",
+    "pages": "Pages",
+    "examples": "Examples",
+    "login": "Login",
+    "register": "Register",
+    "forgotPassword": "Forgot Password",
+    "resetPassword": "Reset Password",
+    "lockScreen": "Lock Screen",
+    "404": "404 Error",
+    "500": "500 Error",
+    "blank": "Blank Page"
+  },
+  "buttons": {
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "back": "Back",
+    "view": "View",
+    "search": "Search",
+    "export": "Export"
+  },
+  "labels": {
+    "language": "Language"
+  }
+}

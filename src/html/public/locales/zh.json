@@ -1,0 +1,69 @@
+{
+  "sidebar": {
+    "dashboard": "仪表盘",
+    "dashboardV1": "仪表盘 v1",
+    "dashboardV2": "仪表盘 v2",
+    "dashboardV3": "仪表盘 v3",
+    "themeGenerate": "主题生成",
+    "widgets": "小部件",
+    "smallBox": "小盒子",
+    "infoBox": "信息盒子",
+    "cards": "卡片",
+    "layout": "布局选项",
+    "defaultSidebar": "默认侧边栏",
+    "fixedSidebar": "固定侧边栏",
+    "fixedHeader": "固定顶部栏",
+    "fixedFooter": "固定底部栏",
+    "fixedComplete": "固定完整布局",
+    "layoutCustomArea": "布局 + 自定义区域",
+    "sidebarMini": "迷你侧边栏",
+    "collapsedSidebar": "迷你侧边栏 + 折叠",
+    "logoSwitch": "迷你侧边栏 + 徽标切换",
+    "layoutRtl": "RTL 布局",
+    "uiElements": "UI 元素",
+    "general": "常规",
+    "icons": "图标",
+    "timeline": "时间线",
+    "forms": "表单",
+    "generalElements": "常规元素",
+    "tables": "表格",
+    "simpleTables": "简单表格",
+    "examples": "示例",
+    "auth": "身份验证",
+    "version1": "版本 1",
+    "version2": "版本 2",
+    "login": "登录",
+    "register": "注册",
+    "lockscreen": "锁屏",
+    "calendar": "日历",
+    "gallery": "画廊",
+    "pages": "页面",
+    "forgotPassword": "忘记密码",
+    "resetPassword": "重置密码",
+    "404": "404 错误",
+    "500": "500 错误",
+    "blank": "空白页面"
+  },
+  "topbar": {
+    "home": "首页",
+    "contact": "联系我们"
+  },
+  "buttons": {
+    "add": "添加",
+    "edit": "编辑",
+    "delete": "删除",
+    "save": "保存",
+    "cancel": "取消",
+    "submit": "提交",
+    "back": "返回",
+    "view": "查看",
+    "search": "搜索",
+    "export": "导出"
+  },
+  "labels": {
+    "language": "语言"
+  },
+  "navHeader": {
+    "examples": "示例"
+  }
+}

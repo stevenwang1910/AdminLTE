@@ -48,7 +48,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "dashboard" && "active"]}
           >
             <i class="nav-icon bi bi-speedometer"></i>
-            <p>
+            <p data-i18n="sidebar.dashboard">
               Dashboard
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -60,7 +60,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "index" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Dashboard v1</p>
+                <p data-i18n="sidebar.dashboardV1">Dashboard v1</p>
               </a>
             </li>
             <li class="nav-item">
@@ -69,7 +69,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "index2" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Dashboard v2</p>
+                <p data-i18n="sidebar.dashboardV2">Dashboard v2</p>
               </a>
             </li>
             <li class="nav-item">
@@ -78,7 +78,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "index3" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Dashboard v3</p>
+                <p data-i18n="sidebar.dashboardV3">Dashboard v3</p>
               </a>
             </li>
           </ul>
@@ -89,7 +89,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", page === "theme-generate" && "active"]}
           >
             <i class="nav-icon bi bi-palette"></i>
-            <p>Theme Generate</p>
+            <p data-i18n="sidebar.themeGenerate">Theme Generate</p>
           </a>
         </li>
         <li class:list={["nav-item", mainPage === "widgets" && "menu-open"]}>
@@ -98,7 +98,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "widgets" && "active"]}
           >
             <i class="nav-icon bi bi-box-seam-fill"></i>
-            <p>
+            <p data-i18n="sidebar.widgets">
               Widgets
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -110,7 +110,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "small-box" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Small Box</p>
+                <p data-i18n="sidebar.smallBox">Small Box</p>
               </a>
             </li>
             <li class="nav-item">
@@ -119,7 +119,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "info-box" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>info Box</p>
+                <p data-i18n="sidebar.infoBox">info Box</p>
               </a>
             </li>
             <li class="nav-item">
@@ -128,7 +128,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "cards" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Cards</p>
+                <p data-i18n="sidebar.cards">Cards</p>
               </a>
             </li>
           </ul>
@@ -139,7 +139,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "layout" && "active"]}
           >
             <i class="nav-icon bi bi-clipboard-fill"></i>
-            <p>
+            <p data-i18n="sidebar.layoutOptions">
               Layout Options
               <span class="nav-badge badge text-bg-secondary me-3"
               >6</span
@@ -157,7 +157,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 ]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Default Sidebar</p>
+                <p data-i18n="sidebar.defaultSidebar">Default Sidebar</p>
               </a>
             </li>
             <li class="nav-item">
@@ -166,7 +166,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "fixed-sidebar" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Fixed Sidebar</p>
+                <p data-i18n="sidebar.fixedSidebar">Fixed Sidebar</p>
               </a>
             </li>
             <li class="nav-item">
@@ -175,7 +175,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "fixed-header" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Fixed Header</p>
+                <p data-i18n="sidebar.fixedHeader">Fixed Header</p>
               </a>
             </li>
             <li class="nav-item">
@@ -184,7 +184,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "fixed-footer" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Fixed Footer</p>
+                <p data-i18n="sidebar.fixedFooter">Fixed Footer</p>
               </a>
             </li>
             <li class="nav-item">
@@ -193,7 +193,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "fixed-complete" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Fixed Complete</p>
+                <p data-i18n="sidebar.fixedComplete">Fixed Complete</p>
               </a>
             </li>
             <li class="nav-item">
@@ -202,7 +202,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "layout-custom-area" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Layout <small>+ Custom Area </small></p>
+                <p data-i18n="sidebar.layoutCustomArea">Layout <small>+ Custom Area </small></p>
               </a>
             </li>
             <li class="nav-item">
@@ -211,7 +211,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "sidebar-mini" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Sidebar Mini</p>
+                <p data-i18n="sidebar.sidebarMini">Sidebar Mini</p>
               </a>
             </li>
             <li class="nav-item">
@@ -223,7 +223,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 ]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Sidebar Mini <small>+ Collapsed</small></p>
+                <p data-i18n="sidebar.sidebarMiniCollapsed">Sidebar Mini <small>+ Collapsed</small></p>
               </a>
             </li>
             <li class="nav-item">
@@ -232,7 +232,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "logo-switch" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                <p data-i18n="sidebar.sidebarMiniLogoSwitch">Sidebar Mini <small>+ Logo Switch</small></p>
               </a>
             </li>
             <li class="nav-item">
@@ -241,7 +241,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "layout-rtl" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Layout RTL</p>
+                <p data-i18n="sidebar.layoutRtl">Layout RTL</p>
               </a>
             </li>
           </ul>
@@ -254,7 +254,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "ui-elements" && "active"]}
           >
             <i class="nav-icon bi bi-tree-fill"></i>
-            <p>
+            <p data-i18n="sidebar.uiElements">
               UI Elements
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -266,7 +266,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "general" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>General</p>
+                <p data-i18n="sidebar.general">General</p>
               </a>
             </li>
             <li class="nav-item">
@@ -275,7 +275,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "icons" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Icons</p>
+                <p data-i18n="sidebar.icons">Icons</p>
               </a>
             </li>
             <li class="nav-item">
@@ -284,7 +284,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "timeline" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Timeline</p>
+                <p data-i18n="sidebar.timeline">Timeline</p>
               </a>
             </li>
           </ul>
@@ -295,7 +295,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "forms" && "active"]}
           >
             <i class="nav-icon bi bi-pencil-square"></i>
-            <p>
+            <p data-i18n="sidebar.forms">
               Forms
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -307,7 +307,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "general" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>General Elements</p>
+                <p data-i18n="sidebar.generalElements">General Elements</p>
               </a>
             </li>
           </ul>
@@ -318,7 +318,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", mainPage === "tables" && "active"]}
           >
             <i class="nav-icon bi bi-table"></i>
-            <p>
+            <p data-i18n="sidebar.tables">
               Tables
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -330,17 +330,17 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 class:list={["nav-link", page === "simple" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Simple Tables</p>
+                <p data-i18n="sidebar.simpleTables">Simple Tables</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <li class="nav-header">EXAMPLES</li>
+        <li class="nav-header" data-i18n="sidebar.examples">EXAMPLES</li>
         <li class="nav-item">
           <a href="#" class="nav-link">
             <i class="nav-icon bi bi-box-arrow-in-right"></i>
-            <p>
+            <p data-i18n="sidebar.auth">
               Auth
               <i class="nav-arrow bi bi-chevron-right"></i>
             </p>
@@ -349,7 +349,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             <li class="nav-item">
               <a href="#" class="nav-link">
                 <i class="nav-icon bi bi-box-arrow-in-right"></i>
-                <p>
+                <p data-i18n="sidebar.version1">
                   Version 1
                   <i class="nav-arrow bi bi-chevron-right"></i>
                 </p>
@@ -358,13 +358,13 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 <li class="nav-item">
                   <a href={htmlPath + "/examples/login.html"} class="nav-link">
                     <i class="nav-icon bi bi-circle"></i>
-                    <p>Login</p>
+                    <p data-i18n="sidebar.login">Login</p>
                   </a>
                 </li>
                 <li class="nav-item">
                   <a href={htmlPath + "/examples/register.html"} class="nav-link">
                     <i class="nav-icon bi bi-circle"></i>
-                    <p>Register</p>
+                    <p data-i18n="sidebar.register">Register</p>
                   </a>
                 </li>
               </ul>
@@ -372,7 +372,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             <li class="nav-item">
               <a href="#" class="nav-link">
                 <i class="nav-icon bi bi-box-arrow-in-right"></i>
-                <p>
+                <p data-i18n="sidebar.version2">
                   Version 2
                   <i class="nav-arrow bi bi-chevron-right"></i>
                 </p>
@@ -381,13 +381,13 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 <li class="nav-item">
                   <a href={htmlPath + "/examples/login-v2.html"} class="nav-link">
                     <i class="nav-icon bi bi-circle"></i>
-                    <p>Login</p>
+                    <p data-i18n="sidebar.login">Login</p>
                   </a>
                 </li>
                 <li class="nav-item">
                   <a href={htmlPath + "/examples/register-v2.html"} class="nav-link">
                     <i class="nav-icon bi bi-circle"></i>
-                    <p>Register</p>
+                    <p data-i18n="sidebar.register">Register</p>
                   </a>
                 </li>
               </ul>
@@ -395,20 +395,20 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             <li class="nav-item">
               <a href={htmlPath + "/examples/lockscreen.html"} class="nav-link">
                 <i class="nav-icon bi bi-circle"></i>
-                <p>Lockscreen</p>
+                <p data-i18n="sidebar.lockscreen">Lockscreen</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <li class="nav-header">DOCUMENTATIONS</li>
+        <li class="nav-header" data-i18n="sidebar.documentations">DOCUMENTATIONS</li>
         <li class="nav-item">
           <a
             href={htmlPath + "/docs/introduction.html"}
             class:list={["nav-link", page === "introduction" && "active"]}
           >
             <i class="nav-icon bi bi-download"></i>
-            <p>Installation</p>
+            <p data-i18n="sidebar.installation">Installation</p>
           </a>
         </li>
         <li class="nav-item">
@@ -417,7 +417,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", page === "layout" && "active"]}
           >
             <i class="nav-icon bi bi-grip-horizontal"></i>
-            <p>Layout</p>
+            <p data-i18n="sidebar.layout">Layout</p>
           </a>
         </li>
         <li class="nav-item">
@@ -426,7 +426,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             class:list={["nav-link", page === "color-mode" && "active"]}
           >
             <i class="nav-icon bi bi-star-half"></i>
-            <p>Color Mode</p>
+            <p data-i18n="sidebar.colorMode">Color Mode</p>
           </a>
         </li>
         <li class:list={["nav-item", mainPage === "components" && "menu-open"]}>
