@@ -12978,7 +12978,10 @@ textarea.form-control-lg {
   background-color: var(--lte-sidebar-submenu-bg);
 }
 .sidebar-wrapper .nav-header {
+  display: inline;
+  overflow: hidden;
   color: var(--lte-sidebar-header-color);
+  text-overflow: ellipsis;
   background-color: inherit;
 }
 .sidebar-wrapper a {
@@ -13047,8 +13050,16 @@ textarea.form-control-lg {
   margin: 0;
 }
 .sidebar-menu .nav-header {
+  position: relative;
+  width: 100%;
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
+  transition: width ease-in-out 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-menu .nav-header {
+    transition: none;
+  }
 }
 .sidebar-menu .nav-treeview {
   display: none;
@@ -13179,7 +13190,7 @@ textarea.form-control-lg {
   max-width: var(--lte-sidebar-width);
 }
 .sidebar-mini.sidebar-collapse .app-sidebar:hover .sidebar-menu .nav-header {
-  display: inline-block;
+  display: inline;
 }
 .sidebar-mini.sidebar-collapse .app-sidebar:hover .sidebar-menu .nav-link {
   width: auto;
@@ -15448,13 +15459,6 @@ html.maximized-card {
   box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
 }
 
-.invalid-feedback {
-  display: block;
-  width: 100%;
-  margin-top: 0.25rem;
-  font-size: 0.875em;
-  color: var(--bs-danger);
-}
 .invalid-feedback[role=alert] {
   font-weight: 600;
 }
