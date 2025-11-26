@@ -10,7 +10,7 @@
 })(this, (function (exports) { 'use strict';
 
     const domContentLoadedCallbacks = [];
-    const onDOMContentLoaded = (callback) => {
+    const onDOMContentLoaded$1 = (callback) => {
         if (document.readyState === 'loading') {
             // add listener on the first call when the document is in loading state
             if (!domContentLoadedCallbacks.length) {
@@ -119,7 +119,7 @@
             });
         }
     }
-    onDOMContentLoaded(() => {
+    onDOMContentLoaded$1(() => {
         const data = new Layout(document.body);
         data.holdTransition();
         setTimeout(() => {
@@ -282,7 +282,7 @@
      * Data Api implementation
      * ====================================================
      */
-    onDOMContentLoaded(() => {
+    onDOMContentLoaded$1(() => {
         const collapseBtn = document.querySelectorAll(SELECTOR_DATA_COLLAPSE);
         collapseBtn.forEach(btn => {
             btn.addEventListener('click', event => {
@@ -394,7 +394,7 @@
      * Data Api implementation
      * ------------------------------------------------------------------------
      */
-    onDOMContentLoaded(() => {
+    onDOMContentLoaded$1(() => {
         const openMenuItems = document.querySelectorAll(`${SELECTOR_NAV_ITEM$1}.${CLASS_NAME_MENU_OPEN$1}`);
         openMenuItems.forEach(menuItem => {
             const childElement = menuItem.querySelector(SELECTOR_TREEVIEW_MENU);
@@ -410,7 +410,12 @@
                 const target = event.target;
                 const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
                 const targetLink = target.closest(SELECTOR_NAV_LINK);
+                const targetTreeviewMenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU);
                 const lteToggleElement = event.currentTarget;
+                // Avoid creating Treeview instances on non menu elements
+                if (!targetTreeviewMenu) {
+                    return;
+                }
                 if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
@@ -475,7 +480,7 @@
      * Data Api implementation
      * ====================================================
      */
-    onDOMContentLoaded(() => {
+    onDOMContentLoaded$1(() => {
         const button = document.querySelectorAll(SELECTOR_DATA_TOGGLE);
         button.forEach(btn => {
             btn.addEventListener('click', event => {
@@ -560,7 +565,7 @@
      * Data Api implementation
      * ============================================================================
      */
-    onDOMContentLoaded(() => {
+    onDOMContentLoaded$1(() => {
         const buttons = document.querySelectorAll(SELECTOR_FULLSCREEN_TOGGLE);
         buttons.forEach(btn => {
             btn.addEventListener('click', event => {
@@ -685,7 +690,7 @@
      * Data Api implementation
      * ------------------------------------------------------------------------
      */
-    onDOMContentLoaded(() => {
+    onDOMContentLoaded$1(() => {
         const sidebar = document?.querySelector(SELECTOR_APP_SIDEBAR);
         if (sidebar) {
             const data = new PushMenu(sidebar, Defaults);
@@ -735,6 +740,267 @@
                 }
             });
         });
+    });
+
+    /**
+     * --------------------------------------------
+     * @file AdminLTE theme-manager.ts
+     * @description Theme and settings manager for AdminLTE.
+     * @license MIT
+     * --------------------------------------------
+     */
+    /**
+     * ------------------------------------------------------------------------
+     * Constants
+     * ------------------------------------------------------------------------
+     */
+    const STORAGE_KEY = 'adminlte-settings';
+    const CLASS_NAME_THEME_LIGHT = 'theme-light';
+    const CLASS_NAME_THEME_DARK = 'theme-dark';
+    const CLASS_NAME_LAYOUT_FIXED = 'layout-fixed';
+    const CLASS_NAME_LAYOUT_FLUID = 'layout-fluid';
+    const CLASS_NAME_SIDEBAR_EXPANDED = 'sidebar-expanded';
+    const CLASS_NAME_SIDEBAR_COLLAPSED = 'sidebar-collapsed';
+    const CLASS_NAME_SIDEBAR_AUTO = 'sidebar-auto';
+    /**
+     * Class Definition
+     * ====================================================
+     */
+    class ThemeManager {
+        _element;
+        _settings;
+        _panel = null;
+        constructor(element) {
+            this._element = element;
+            this._settings = this._loadSettings();
+            // Apply settings immediately to avoid flash of default style
+            this._applySettings();
+            // Initialize the rest of the theme manager after DOM content is loaded
+            document.addEventListener('DOMContentLoaded', () => {
+                this._createPanel();
+                this._bindEvents();
+            });
+        }
+        /**
+         * Initialize theme manager
+         */
+        _init() {
+            this._applySettings();
+            this._createPanel();
+            this._bindEvents();
+        }
+        /**
+         * Load settings from localStorage
+         */
+        _loadSettings() {
+            const defaultSettings = {
+                theme: 'light',
+                layout: 'fixed',
+                sidebar: 'expanded',
+                fontSize: 16
+            };
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    return { ...defaultSettings, ...JSON.parse(stored) };
+                }
+            }
+            catch (error) {
+                console.error('Failed to load settings from localStorage:', error);
+            }
+            return defaultSettings;
+        }
+        /**
+         * Save settings to localStorage
+         */
+        _saveSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(this._settings));
+            }
+            catch (error) {
+                console.error('Failed to save settings to localStorage:', error);
+            }
+        }
+        /**
+         * Apply settings to the DOM
+         */
+        _applySettings() {
+            // Apply theme
+            this._element.classList.remove(CLASS_NAME_THEME_LIGHT, CLASS_NAME_THEME_DARK);
+            this._element.classList.add(this._settings.theme === 'light' ? CLASS_NAME_THEME_LIGHT : CLASS_NAME_THEME_DARK);
+            // Apply layout
+            this._element.classList.remove(CLASS_NAME_LAYOUT_FIXED, CLASS_NAME_LAYOUT_FLUID);
+            this._element.classList.add(this._settings.layout === 'fixed' ? CLASS_NAME_LAYOUT_FIXED : CLASS_NAME_LAYOUT_FLUID);
+            // Apply sidebar mode
+            this._element.classList.remove(CLASS_NAME_SIDEBAR_EXPANDED, CLASS_NAME_SIDEBAR_COLLAPSED, CLASS_NAME_SIDEBAR_AUTO);
+            this._element.classList.add(this._settings.sidebar === 'expanded' ? CLASS_NAME_SIDEBAR_EXPANDED :
+                this._settings.sidebar === 'collapsed' ? CLASS_NAME_SIDEBAR_COLLAPSED :
+                    CLASS_NAME_SIDEBAR_AUTO);
+            // Apply font size
+            document.documentElement.style.fontSize = `${this._settings.fontSize}px`;
+        }
+        /**
+         * Create settings panel
+         */
+        _createPanel() {
+            const panelHTML = `
+      <div class="theme-settings-panel" id="themeSettingsPanel">
+        <div class="theme-settings-header">
+          <h5>Settings</h5>
+          <button class="theme-settings-close" id="themeSettingsClose">×</button>
+        </div>
+        <div class="theme-settings-content">
+          <!-- Theme Selector -->
+          <div class="setting-item">
+            <label for="themeSelector">Theme</label>
+            <select id="themeSelector" class="form-control">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+
+          <!-- Layout Selector -->
+          <div class="setting-item">
+            <label for="layoutSelector">Layout</label>
+            <select id="layoutSelector" class="form-control">
+              <option value="fixed">Fixed</option>
+              <option value="fluid">Fluid</option>
+            </select>
+          </div>
+
+          <!-- Sidebar Mode Selector -->
+          <div class="setting-item">
+            <label for="sidebarSelector">Sidebar Mode</label>
+            <select id="sidebarSelector" class="form-control">
+              <option value="expanded">Expanded</option>
+              <option value="collapsed">Collapsed</option>
+              <option value="auto">Auto</option>
+            </select>
+          </div>
+
+          <!-- Font Size Slider -->
+          <div class="setting-item">
+            <label for="fontSizeSlider">Font Size: <span id="fontSizeValue">${this._settings.fontSize}px</span></label>
+            <input type="range" id="fontSizeSlider" class="form-range" min="12" max="24" value="${this._settings.fontSize}">
+          </div>
+        </div>
+      </div>
+      <button class="theme-settings-toggle" id="themeSettingsToggle">⚙️</button>
+    `;
+            this._element.insertAdjacentHTML('beforeend', panelHTML);
+            this._panel = document.getElementById('themeSettingsPanel');
+            document.getElementById('themeSelector').value = this._settings.theme;
+            document.getElementById('layoutSelector').value = this._settings.layout;
+            document.getElementById('sidebarSelector').value = this._settings.sidebar;
+            document.getElementById('fontSizeSlider').value = this._settings.fontSize.toString();
+        }
+        /**
+         * Bind events
+         */
+        _bindEvents() {
+            // Toggle panel
+            const toggleBtn = document.getElementById('themeSettingsToggle');
+            const closeBtn = document.getElementById('themeSettingsClose');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    this._panel?.classList.toggle('open');
+                });
+            }
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    this._panel?.classList.remove('open');
+                });
+            }
+            // Theme change
+            const themeSelector = document.getElementById('themeSelector');
+            if (themeSelector) {
+                themeSelector.addEventListener('change', (e) => {
+                    this._settings.theme = e.target.value;
+                    this._applySettings();
+                    this._saveSettings();
+                });
+            }
+            // Layout change
+            const layoutSelector = document.getElementById('layoutSelector');
+            if (layoutSelector) {
+                layoutSelector.addEventListener('change', (e) => {
+                    this._settings.layout = e.target.value;
+                    this._applySettings();
+                    this._saveSettings();
+                });
+            }
+            // Sidebar mode change
+            const sidebarSelector = document.getElementById('sidebarSelector');
+            if (sidebarSelector) {
+                sidebarSelector.addEventListener('change', (e) => {
+                    this._settings.sidebar = e.target.value;
+                    this._applySettings();
+                    this._saveSettings();
+                });
+            }
+            // Font size change
+            const fontSizeSlider = document.getElementById('fontSizeSlider');
+            const fontSizeValue = document.getElementById('fontSizeValue');
+            if (fontSizeSlider && fontSizeValue) {
+                fontSizeSlider.addEventListener('input', (e) => {
+                    const value = parseInt(e.target.value);
+                    this._settings.fontSize = value;
+                    fontSizeValue.textContent = `${value}px`;
+                    this._applySettings();
+                    this._saveSettings();
+                });
+            }
+            // Close panel when clicking outside
+            document.addEventListener('click', (e) => {
+                if (this._panel && !this._panel.contains(e.target) && !toggleBtn?.contains(e.target)) {
+                    this._panel.classList.remove('open');
+                }
+            });
+        }
+        /**
+         * Get current settings
+         */
+        getSettings() {
+            return { ...this._settings };
+        }
+        /**
+         * Set theme
+         */
+        setTheme(theme) {
+            this._settings.theme = theme;
+            this._applySettings();
+            this._saveSettings();
+        }
+        /**
+         * Set layout mode
+         */
+        setLayoutMode(mode) {
+            this._settings.layout = mode;
+            this._applySettings();
+            this._saveSettings();
+        }
+        /**
+         * Set sidebar mode
+         */
+        setSidebarMode(mode) {
+            this._settings.sidebar = mode;
+            this._applySettings();
+            this._saveSettings();
+        }
+        /**
+         * Set font size
+         */
+        setFontSize(size) {
+            this._settings.fontSize = size;
+            this._applySettings();
+            this._saveSettings();
+        }
+    }
+    /**
+     * Initialize theme manager on DOM content loaded
+     */
+    onDOMContentLoaded(() => {
+        new ThemeManager(document.body);
     });
 
     /**
@@ -1021,10 +1287,13 @@
                         label.append(indicator);
                     }
                 }
-                // Handle invalid states
-                htmlInput.addEventListener('invalid', () => {
-                    this.handleFormError(htmlInput);
-                });
+                // Handle invalid state unless the element explicitly opts out via the
+                // 'disable-adminlte-validations' class.
+                if (!htmlInput.classList.contains('disable-adminlte-validations')) {
+                    htmlInput.addEventListener('invalid', () => {
+                        this.handleFormError(htmlInput);
+                    });
+                }
             });
         }
         handleFormError(input) {
@@ -1035,7 +1304,11 @@
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
                 errorElement.setAttribute('role', 'alert');
-                input.parentNode?.insertBefore(errorElement, input.nextSibling);
+                // Always append the error element as the last child of the parent.
+                // This prevents breaking layouts where inputs use Bootstrap's
+                // `.input-group-text` decorators, ensuring the error stays below
+                // the entire input group.
+                input.parentNode?.append(errorElement);
             }
             errorElement.textContent = input.validationMessage;
             input.setAttribute('aria-describedby', errorId);
@@ -1153,7 +1426,9 @@
      * Website: AdminLTE.io <https://adminlte.io>
      * License: Open source - MIT <https://opensource.org/licenses/MIT>
      */
-    onDOMContentLoaded(() => {
+    // Initialize Theme Manager immediately to avoid flash of default style
+    new ThemeManager(document.body);
+    onDOMContentLoaded$1(() => {
         /**
          * Initialize AdminLTE Core Components
          * -------------------------------
@@ -1184,6 +1459,7 @@
     exports.FullScreen = FullScreen;
     exports.Layout = Layout;
     exports.PushMenu = PushMenu;
+    exports.ThemeManager = ThemeManager;
     exports.Treeview = Treeview;
     exports.initAccessibility = initAccessibility;
 

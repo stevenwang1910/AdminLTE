@@ -5,6 +5,7 @@ import Treeview from './treeview.js'
 import DirectChat from './direct-chat.js'
 import FullScreen from './fullscreen.js'
 import PushMenu from './push-menu.js'
+import ThemeManager from './theme-manager.js'
 import { initAccessibility } from './accessibility.js'
 
 /**
@@ -13,6 +14,9 @@ import { initAccessibility } from './accessibility.js'
  * Website: AdminLTE.io <https://adminlte.io>
  * License: Open source - MIT <https://opensource.org/licenses/MIT>
  */
+
+// Initialize Theme Manager immediately to avoid flash of default style
+const themeManager = new ThemeManager(document.body)
 
 onDOMContentLoaded(() => {
   /**
@@ -50,5 +54,6 @@ export {
   DirectChat,
   FullScreen,
   PushMenu,
+  ThemeManager,
   initAccessibility
 }
