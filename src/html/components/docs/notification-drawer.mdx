@@ -1,0 +1,335 @@
+# 通知抽屉组件
+
+## 概述
+
+通知抽屉组件是一个功能完善、持久化的通知管理系统，无缝集成到 AdminLTE 导航栏中。它提供了通知展示、标记已读、分类筛选、数据持久化等核心功能。
+
+## 功能特性
+
+### 核心功能
+- ✅ 通知展示：以列表形式清晰展示通知，包含标题、内容摘要、时间戳和分类标签
+- ✅ 标记已读：支持单个通知标记已读和全部标记已读功能
+- ✅ 分类筛选：支持按通知类型（系统通知、业务提醒、任务更新等）进行分类筛选
+- ✅ 数据持久化：使用 localStorage 实现客户端通知数据存储
+- ✅ 响应式设计：在不同屏幕尺寸下均能正常显示和操作
+
+### 增强功能
+- ✅ 通知删除：支持单个删除和批量删除
+- ✅ 滚动加载：优化大量通知数据的渲染性能
+- ✅ 视觉区分：已读/未读通知有明显的视觉区分
+- ✅ 通知设置：支持自定义通知显示数量、自动清理过期通知等
+- ✅ 事件处理：支持通知点击跳转和自定义事件处理
+
+## 数据结构
+
+### 通知对象
+```typescript
+interface Notification {
+  id: string;                    // 唯一标识符
+  title: string;                 // 通知标题
+  content: string;               // 通知内容
+  timestamp: number;             // 通知时间戳
+  isRead: boolean;               // 是否已读
+  category: 'system' | 'business' | 'task' | 'other'; // 分类
+  icon?: string;                 // 自定义图标
+  url?: string;                  // 点击跳转链接
+  createdAt?: number;            // 创建时间
+  updatedAt?: number;            // 更新时间
+}
+```
+
+### 通知设置
+```typescript
+interface NotificationSettings {
+  maxItems: number;              // 最大通知数量
+  autoCleanupDays: number;       // 自动清理天数
+  showUnreadOnly: boolean;       // 是否只显示未读
+  categories: Array<'system' | 'business' | 'task' | 'other'>; // 显示的分类
+}
+```
+
+## API 接口
+
+### 添加通知
+```typescript
+import notificationDrawer from 'adminlte/notification-drawer';
+
+// 添加系统通知
+const systemNotification = notificationDrawer.addNotification({
+  title: '系统维护通知',
+  content: '系统将于今晚22:00-24:00进行维护，请提前保存数据。',
+  category: 'system',
+  icon: 'bi bi-shield',
+  url: '/maintenance'
+});
+
+// 添加业务提醒
+const businessNotification = notificationDrawer.addNotification({
+  title: '订单提醒',
+  content: '您有一个新的订单需要处理，订单号：ORD-2023-001',
+  category: 'business',
+  icon: 'bi bi-cart',
+  url: '/orders/ORD-2023-001'
+});
+
+// 添加任务更新
+const taskNotification = notificationDrawer.addNotification({
+  title: '任务完成',
+  content: '您分配的任务"网站重构"已完成，请查看详情。',
+  category: 'task',
+  icon: 'bi bi-check-circle',
+  url: '/tasks/123'
+});
+```
+
+### 标记已读
+```typescript
+// 标记单个通知已读
+notificationDrawer.markAsRead('notification_1234567890_abc123def');
+
+// 标记所有通知已读
+notificationDrawer.markAllAsRead();
+```
+
+### 删除通知
+```typescript
+// 删除单个通知
+notificationDrawer.deleteNotification('notification_1234567890_abc123def');
+
+// 批量删除通知
+notificationDrawer.deleteMultiple(['id1', 'id2', 'id3']);
+
+// 清空所有通知
+notificationDrawer.clearAll();
+```
+
+### 更新通知
+```typescript
+notificationDrawer.updateNotification('notification_1234567890_abc123def', {
+  title: '更新后的标题',
+  content: '更新后的内容',
+  isRead: true
+});
+```
+
+### 获取通知
+```typescript
+// 获取所有通知
+const allNotifications = notificationDrawer.getAllNotifications();
+
+// 获取通知数量
+const totalCount = notificationDrawer.getNotificationCount();
+const unreadCount = notificationDrawer.getNotificationCount('unread');
+```
+
+### 设置管理
+```typescript
+// 获取当前设置
+const settings = notificationDrawer.getSettings();
+
+// 更新设置
+notificationDrawer.updateSettings({
+  maxItems: 200,
+  autoCleanupDays: 60,
+  showUnreadOnly: false,
+  categories: ['system', 'business', 'task']
+});
+```
+
+## 事件处理
+
+### 通知点击事件
+通知抽屉组件会自动处理通知点击事件，默认行为是标记通知为已读并跳转到指定的 URL。如果需要自定义点击事件，可以通过以下方式实现：
+
+```javascript
+document.addEventListener('click', (e) => {
+  const notificationItem = e.target.closest('.notification-item');
+  if (notificationItem) {
+    e.preventDefault();
+    const notificationId = notificationItem.getAttribute('data-id');
+    // 自定义处理逻辑
+    console.log('Notification clicked:', notificationId);
+  }
+});
+```
+
+## 样式定制
+
+### 自定义通知样式
+可以通过覆盖 CSS 变量来定制通知抽屉的样式：
+
+```css
+.notification-drawer {
+  --bs-notification-unread-bg: rgba(var(--bs-primary-rgb), 0.05);
+  --bs-notification-hover-bg: var(--bs-dropdown-link-hover-bg);
+  --bs-notification-border-color: var(--bs-dropdown-divider-bg);
+}
+```
+
+### 自定义分类样式
+可以通过修改 SCSS 文件中的 `CATEGORY_CONFIG` 对象来定制不同分类的样式：
+
+```scss
+$category-config: (
+  system: (
+    label: '系统通知',
+    icon: 'bi bi-bell',
+    color: 'text-bg-danger'
+  ),
+  business: (
+    label: '业务提醒',
+    icon: 'bi bi-briefcase',
+    color: 'text-bg-warning'
+  ),
+  task: (
+    label: '任务更新',
+    icon: 'bi bi-check-circle',
+    color: 'text-bg-success'
+  ),
+  custom: (
+    label: '自定义分类',
+    icon: 'bi bi-star',
+    color: 'text-bg-primary'
+  )
+);
+```
+
+## 集成指南
+
+### 1. 安装组件
+通知抽屉组件已经集成到 AdminLTE 中，无需额外安装。
+
+### 2. 初始化组件
+组件会自动在页面加载时初始化，无需手动调用。
+
+### 3. 使用组件
+可以通过全局的 `notificationDrawer` 对象访问所有 API 接口：
+
+```javascript
+// 在浏览器环境中
+window.notificationDrawer.addNotification({
+  title: '欢迎使用通知抽屉',
+  content: '这是一个功能完善的通知管理系统。',
+  category: 'system'
+});
+```
+
+### 4. 自定义配置
+可以在组件初始化前修改默认配置：
+
+```javascript
+// 需要在组件初始化前执行
+localStorage.setItem('adminlte_notification_settings', JSON.stringify({
+  maxItems: 150,
+  autoCleanupDays: 45,
+  showUnreadOnly: false,
+  categories: ['system', 'business', 'task', 'other']
+}));
+```
+
+## 最佳实践
+
+### 1. 通知内容设计
+- 保持标题简洁明了
+- 内容摘要控制在 100 字符以内
+- 提供明确的分类标签
+- 为重要通知提供跳转链接
+
+### 2. 性能优化
+- 合理设置最大通知数量
+- 启用自动清理功能
+- 避免同时显示过多通知
+- 使用滚动加载优化大量数据
+
+### 3. 用户体验
+- 及时更新通知状态
+- 提供明确的视觉反馈
+- 支持键盘导航
+- 保持响应式设计
+
+## 常见问题
+
+### Q: 通知数据会永久保存吗？
+A: 通知数据保存在 localStorage 中，除非用户手动清除浏览器数据或超过自动清理时间，否则会一直保存。
+
+### Q: 如何迁移到真实 API 数据源？
+A: 可以通过修改 `notification-drawer.ts` 文件中的数据加载和保存方法，将 localStorage 替换为 API 调用。
+
+### Q: 支持哪些浏览器？
+A: 支持所有现代浏览器，包括 Chrome、Firefox、Safari、Edge 等。
+
+### Q: 如何自定义通知图标？
+A: 在添加通知时，可以通过 `icon` 参数指定自定义图标，支持 Bootstrap Icons 类名。
+
+## 示例代码
+
+### 完整使用示例
+```javascript
+// 初始化通知抽屉
+import notificationDrawer from 'adminlte/notification-drawer';
+
+// 添加示例通知
+function addSampleNotifications() {
+  // 系统通知
+  notificationDrawer.addNotification({
+    title: '系统维护通知',
+    content: '系统将于今晚22:00-24:00进行维护，请提前保存数据。',
+    category: 'system',
+    icon: 'bi bi-shield',
+    url: '/maintenance'
+  });
+
+  // 业务提醒
+  notificationDrawer.addNotification({
+    title: '订单提醒',
+    content: '您有一个新的订单需要处理，订单号：ORD-2023-001',
+    category: 'business',
+    icon: 'bi bi-cart',
+    url: '/orders/ORD-2023-001'
+  });
+
+  // 任务更新
+  notificationDrawer.addNotification({
+    title: '任务完成',
+    content: '您分配的任务"网站重构"已完成，请查看详情。',
+    category: 'task',
+    icon: 'bi bi-check-circle',
+    url: '/tasks/123'
+  });
+
+  // 其他通知
+  notificationDrawer.addNotification({
+    title: '新消息',
+    content: '您收到一条新的站内消息，请及时查看。',
+    category: 'other',
+    icon: 'bi bi-envelope',
+    url: '/messages'
+  });
+}
+
+// 页面加载完成后添加示例通知
+document.addEventListener('DOMContentLoaded', () => {
+  addSampleNotifications();
+});
+
+// 监听通知点击事件
+document.addEventListener('click', (e) => {
+  const notificationItem = e.target.closest('.notification-item');
+  if (notificationItem) {
+    const notificationId = notificationItem.getAttribute('data-id');
+    console.log('Notification clicked:', notificationId);
+  }
+});
+```
+
+## 技术支持
+
+如果您在使用通知抽屉组件时遇到问题，请查看以下资源：
+
+- [AdminLTE 官方文档](https://adminlte.io/docs/)
+- [GitHub 仓库](https://github.com/ColorlibHQ/AdminLTE)
+- [Issue 跟踪](https://github.com/ColorlibHQ/AdminLTE/issues)
+
+## 许可证
+
+通知抽屉组件是 AdminLTE 的一部分，遵循 MIT 许可证。

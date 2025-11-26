@@ -1,0 +1,218 @@
+// Notification Drawer Styles
+// --------------------------
+
+// Notification dropdown menu
+.notification-drawer {
+  width: 100%;
+  max-width: 400px;
+}
+
+// Notification list container
+.notification-list {
+  max-height: 400px;
+  padding: 0;
+  overflow-y: auto;
+}
+
+// Notification item
+.notification-item {
+  position: relative;
+  padding: 1rem;
+  border-bottom: 1px solid var(--bs-dropdown-divider-bg);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: var(--bs-dropdown-link-hover-bg);
+    transform: translateX(2px);
+  }
+
+  // Unread notification styling
+  &.unread {
+    font-weight: 500;
+    background-color: rgba(var(--bs-primary-rgb), .05);
+
+    &::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3px;
+      content: "";
+      background-color: var(--bs-primary);
+    }
+  }
+}
+
+// Notification title
+.notification-title {
+  margin-bottom: .25rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+// Notification content
+.notification-content {
+  margin-bottom: .5rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+
+// Notification time
+.notification-time {
+  font-size: .75rem;
+  color: var(--bs-secondary-color);
+}
+
+// Notification meta
+.notification-meta {
+  font-size: .75rem;
+}
+
+// Notification actions
+.notification-actions {
+  display: flex;
+  gap: .25rem;
+}
+
+// Notification filters
+.notification-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding: .75rem 1rem;
+  background-color: var(--bs-dropdown-bg);
+  border-bottom: 1px solid var(--bs-dropdown-divider-bg);
+}
+
+// Notification filter button
+.notification-filter {
+  padding: .25rem .75rem;
+  font-size: .75rem;
+  color: var(--bs-body-color);
+  background-color: transparent;
+  border: 1px solid var(--bs-border-color);
+
+  &:hover {
+    background-color: var(--bs-dropdown-link-hover-bg);
+    border-color: var(--bs-primary);
+  }
+
+  &.active {
+    color: var(--bs-primary-bg-subtle);
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+  }
+}
+
+// Notification badge
+.notification-badge {
+  animation: pulse 2s infinite;
+}
+
+// Notification header
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1rem;
+  background-color: var(--bs-dropdown-bg);
+  border-bottom: 1px solid var(--bs-dropdown-divider-bg);
+}
+
+// Notification footer
+.notification-footer {
+  padding: .75rem 1rem;
+  text-align: center;
+  background-color: var(--bs-dropdown-bg);
+  border-top: 1px solid var(--bs-dropdown-divider-bg);
+}
+
+// Notification empty state
+.notification-empty {
+  padding: 2rem 1rem;
+  color: var(--bs-secondary-color);
+  text-align: center;
+}
+
+// Animation for unread badge
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Responsive design
+@media (max-width: 576px) {
+  .notification-drawer {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .notification-list {
+    max-height: 300px;
+  }
+
+  .notification-filters {
+    justify-content: center;
+  }
+}
+
+// Dark mode support
+[data-bs-theme="dark"] {
+  .notification-item.unread {
+    background-color: rgba(var(--bs-primary-rgb), .15);
+  }
+
+  .notification-filter {
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color-dark);
+
+    &:hover {
+      background-color: var(--bs-dropdown-link-hover-bg);
+      border-color: var(--bs-primary);
+    }
+
+    &.active {
+      color: var(--bs-primary-bg-subtle);
+      background-color: var(--bs-primary);
+      border-color: var(--bs-primary);
+    }
+  }
+}
+
+// Compact mode support
+.compact-mode {
+  .notification-drawer {
+    max-width: 350px;
+  }
+
+  .notification-list {
+    max-height: 350px;
+  }
+
+  .notification-item {
+    padding: .75rem;
+  }
+
+  .notification-title {
+    font-size: .8125rem;
+  }
+
+  .notification-content {
+    font-size: .75rem;
+  }
+
+  .notification-time {
+    font-size: .7rem;
+  }
+}

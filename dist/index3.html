@@ -198,27 +198,33 @@
             <li class="nav-item dropdown">
               <a class="nav-link" data-bs-toggle="dropdown" href="#">
                 <i class="bi bi-bell-fill"></i>
-                <span class="navbar-badge badge text-bg-warning">15</span>
+                <span class="navbar-badge notification-badge badge text-bg-warning">0</span>
               </a>
-              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <span class="dropdown-item dropdown-header">15 Notifications</span>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-envelope me-2"></i> 4 new messages
-                  <span class="float-end text-secondary fs-7">3 mins</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-people-fill me-2"></i> 8 friend requests
-                  <span class="float-end text-secondary fs-7">12 hours</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
-                  <span class="float-end text-secondary fs-7">2 days</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
+              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end notification-drawer">
+                <!-- Notification Header -->
+                <div class="notification-header">
+                  <h6 class="dropdown-header mb-0">通知中心</h6>
+                  <button class="btn btn-xs btn-outline-primary mark-all-read">
+                    <i class="bi bi-check-all me-1"></i> 全部已读
+                  </button>
+                </div>
+
+                <!-- Notification Filters -->
+                <div class="notification-filters">
+                  <button class="notification-filter active" data-filter="all">全部</button>
+                  <button class="notification-filter" data-filter="unread">未读</button>
+                  <button class="notification-filter" data-filter="system">系统</button>
+                  <button class="notification-filter" data-filter="business">业务</button>
+                  <button class="notification-filter" data-filter="task">任务</button>
+                </div>
+
+                <!-- Notification List -->
+                <div class="notification-list"></div>
+
+                <!-- Notification Footer -->
+                <div class="notification-footer">
+                  <a href="#" class="dropdown-item dropdown-footer">查看全部通知</a>
+                </div>
               </div>
             </li>
             <!--end::Notifications Dropdown Menu-->
