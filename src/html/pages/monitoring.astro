@@ -1,0 +1,802 @@
+---
+import Head from "@components/_head.astro"
+import Footer from "@components/dashboard/_footer.astro"
+import Topbar from "@components/dashboard/_topbar.astro"
+import Sidenav from "@components/dashboard/_sidenav.astro"
+import Scripts from "@components/_scripts.astro"
+
+const title = "AdminLTE v4 | Real-time Monitoring Dashboard"
+
+const mainPage = "dashboard"
+const page = "monitoring"
+
+// Smart path resolution: calculate relative path based on directory depth
+const pathname = Astro.url.pathname;
+const pathSegments = pathname.split('/').filter(segment => segment !== '');
+const path = pathSegments.length > 0 ? '../'.repeat(pathSegments.length - 1) : './';
+
+---
+
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <Head title={title} path={path} />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Real-time Monitoring Dashboard</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="#">Home</a></li>
+                  <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">
+                    Real-time Monitoring
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+            <!--begin::Row-->
+            <div class="row mt-3">
+              <div class="col-sm-12">
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                  <i class="bi bi-info-circle me-2"></i>
+                  This dashboard displays real-time operational data with automatic updates every 2 seconds.
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Loading State-->
+            <div id="loading-state" class="text-center py-5">
+              <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <h4 class="mt-3">Loading real-time data...</h4>
+              <p class="text-muted">Please wait while we initialize the monitoring dashboard.</p>
+            </div>
+            <!--end::Loading State-->
+
+            <!--begin::Dashboard Content (Hidden initially)-->
+            <div id="dashboard-content" style="display: none;">
+              <!--begin::Row: Key Metrics-->
+              <div class="row">
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 1-->
+                  <div class="small-box text-bg-primary">
+                    <div class="inner">
+                      <h3 id="metric-users">0</h3>
+                      <p>Active Users</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <a href="#" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 1-->
+                </div>
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 2-->
+                  <div class="small-box text-bg-success">
+                    <div class="inner">
+                      <h3 id="metric-orders">0</h3>
+                      <p>Total Orders</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                    <a href="#" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 2-->
+                </div>
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 3-->
+                  <div class="small-box text-bg-warning">
+                    <div class="inner">
+                      <h3 id="metric-revenue">$0</h3>
+                      <p>Revenue</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+                    </svg>
+                    <a href="#" class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover">
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 3-->
+                </div>
+                <div class="col-lg-3 col-6">
+                  <!--begin::Small Box Widget 4-->
+                  <div class="small-box text-bg-danger">
+                    <div class="inner">
+                      <h3 id="metric-error-rate">0%</h3>
+                      <p>Error Rate</p>
+                    </div>
+                    <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+                    </svg>
+                    <a href="#" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+                      View Details <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                  <!--end::Small Box Widget 4-->
+                </div>
+              </div>
+              <!--end::Row: Key Metrics-->
+
+              <!--begin::Row: Charts-->
+              <div class="row">
+                <!--begin::Col: Real-time Traffic Line Chart-->
+                <div class="col-lg-8">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-graph-up me-1"></i>
+                        Real-time Traffic Statistics
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas id="trafficChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Real-time Traffic Line Chart-->
+
+                <!--begin::Col: Sales Distribution Pie Chart-->
+                <div class="col-lg-4">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-pie-chart me-1"></i>
+                        Sales Distribution
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas id="salesChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Sales Distribution Pie Chart-->
+              </div>
+              <!--end::Row: Charts-->
+
+              <!--begin::Row: Additional Charts-->
+              <div class="row">
+                <!--begin::Col: Product Performance Bar Chart-->
+                <div class="col-lg-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-bar-chart me-1"></i>
+                        Product Performance
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas id="productChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Product Performance Bar Chart-->
+
+                <!--begin::Col: Server Status Doughnut Chart-->
+                <div class="col-lg-6">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-server me-1"></i>
+                        Server Status
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart">
+                        <canvas id="serverChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Col: Server Status Doughnut Chart-->
+              </div>
+              <!--end::Row: Additional Charts-->
+
+              <!--begin::Row: Activity Log-->
+              <div class="row">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        <i class="bi bi-clock-history me-1"></i>
+                        Recent Activity Log
+                      </h3>
+                      <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <i class="bi bi-dash"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="remove">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div id="activity-log" style="max-height: 300px; overflow-y: auto;">
+                        <!-- Activity log entries will be added dynamically -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--end::Row: Activity Log-->
+            </div>
+            <!--end::Dashboard Content-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <Footer path={path} />
+    </div>
+    <!--end::App Wrapper-->
+
+    <Scripts path={path} />
+
+    <script>
+      // Real-time Monitoring Dashboard JavaScript
+
+      // Chart.js Global Configuration
+      Chart.defaults.font.family = 'Source Sans Pro';
+      Chart.defaults.color = '#495057';
+      Chart.defaults.plugins.legend.labels.padding = 15;
+      Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+      // Chart instances
+      let trafficChart, salesChart, productChart, serverChart;
+
+      // Data storage for charts
+      const chartData = {
+        traffic: {
+          labels: [],
+          datasets: [
+            {
+              label: 'Visitors',
+              data: [],
+              borderColor: '#007bff',
+              backgroundColor: 'rgba(0, 123, 255, 0.1)',
+              borderWidth: 2,
+              tension: 0.4,
+              fill: true
+            },
+            {
+              label: 'Page Views',
+              data: [],
+              borderColor: '#28a745',
+              backgroundColor: 'rgba(40, 167, 69, 0.1)',
+              borderWidth: 2,
+              tension: 0.4,
+              fill: true
+            }
+          ]
+        },
+        sales: {
+          labels: ['Electronics', 'Clothing', 'Home & Garden', 'Books', 'Sports'],
+          datasets: [
+            {
+              data: [300, 200, 150, 100, 50],
+              backgroundColor: [
+                '#007bff',
+                '#28a745',
+                '#ffc107',
+                '#dc3545',
+                '#6f42c1'
+              ],
+              borderWidth: 0
+            }
+          ]
+        },
+        products: {
+          labels: ['Product A', 'Product B', 'Product C', 'Product D', 'Product E'],
+          datasets: [
+            {
+              label: 'Sales',
+              data: [120, 190, 150, 175, 200],
+              backgroundColor: [
+                'rgba(0, 123, 255, 0.8)',
+                'rgba(28, 167, 69, 0.8)',
+                'rgba(255, 193, 7, 0.8)',
+                'rgba(220, 53, 69, 0.8)',
+                'rgba(111, 66, 193, 0.8)'
+              ],
+              borderColor: [
+                '#007bff',
+                '#28a745',
+                '#ffc107',
+                '#dc3545',
+                '#6f42c1'
+              ],
+              borderWidth: 1
+            }
+          ]
+        },
+        servers: {
+          labels: ['Online', 'Maintenance', 'Offline'],
+          datasets: [
+            {
+              data: [85, 10, 5],
+              backgroundColor: [
+                '#28a745',
+                '#ffc107',
+                '#dc3545'
+              ],
+              borderWidth: 0
+            }
+          ]
+        }
+      };
+
+      // Initialize all charts
+      function initCharts() {
+        // Traffic Line Chart
+        const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+        trafficChart = new Chart(trafficCtx, {
+          type: 'line',
+          data: chartData.traffic,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top'
+              },
+              tooltip: {
+                mode: 'index',
+                intersect: false
+              }
+            },
+            scales: {
+              x: {
+                display: true,
+                title: {
+                  display: true,
+                  text: 'Time'
+                }
+              },
+              y: {
+                display: true,
+                title: {
+                  display: true,
+                  text: 'Count'
+                },
+                beginAtZero: true
+              }
+            },
+            interaction: {
+              mode: 'nearest',
+              axis: 'x',
+              intersect: false
+            }
+          }
+        });
+
+        // Sales Pie Chart
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        salesChart = new Chart(salesCtx, {
+          type: 'pie',
+          data: chartData.sales,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const label = context.label || '';
+                    const value = context.parsed || 0;
+                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                    const percentage = ((value / total) * 100).toFixed(1);
+                    return `${label}: ${value} (${percentage}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+
+        // Product Performance Bar Chart
+        const productCtx = document.getElementById('productChart').getContext('2d');
+        productChart = new Chart(productCtx, {
+          type: 'bar',
+          data: chartData.products,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return `Sales: ${context.parsed.y}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                display: true,
+                title: {
+                  display: true,
+                  text: 'Products'
+                }
+              },
+              y: {
+                display: true,
+                title: {
+                  display: true,
+                  text: 'Units Sold'
+                },
+                beginAtZero: true
+              }
+            }
+          }
+        });
+
+        // Server Status Doughnut Chart
+        const serverCtx = document.getElementById('serverChart').getContext('2d');
+        serverChart = new Chart(serverCtx, {
+          type: 'doughnut',
+          data: chartData.servers,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const label = context.label || '';
+                    const value = context.parsed || 0;
+                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                    const percentage = ((value / total) * 100).toFixed(1);
+                    return `${label}: ${percentage}%`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // Update key metrics
+      function updateMetrics(data) {
+        document.getElementById('metric-users').textContent = data.users;
+        document.getElementById('metric-orders').textContent = data.orders;
+        document.getElementById('metric-revenue').textContent = `$${data.revenue.toLocaleString()}`;
+        document.getElementById('metric-error-rate').textContent = `${data.errorRate.toFixed(2)}%`;
+      }
+
+      // Update traffic chart with new data point
+      function updateTrafficChart(timestamp, visitors, pageViews) {
+        const maxDataPoints = 20;
+
+        // Add new data
+        chartData.traffic.labels.push(timestamp);
+        chartData.traffic.datasets[0].data.push(visitors);
+        chartData.traffic.datasets[1].data.push(pageViews);
+
+        // Keep only last N data points
+        if (chartData.traffic.labels.length > maxDataPoints) {
+          chartData.traffic.labels.shift();
+          chartData.traffic.datasets[0].data.shift();
+          chartData.traffic.datasets[1].data.shift();
+        }
+
+        trafficChart.update('none'); // Update without animation for smoother real-time updates
+      }
+
+      // Update sales chart (simulate dynamic changes)
+      function updateSalesChart() {
+        const variation = 0.1; // 10% variation
+        chartData.sales.datasets[0].data = chartData.sales.datasets[0].data.map(value => {
+          const change = value * variation * (Math.random() - 0.5);
+          return Math.max(0, Math.round(value + change));
+        });
+        salesChart.update();
+      }
+
+      // Update product chart (simulate dynamic changes)
+      function updateProductChart() {
+        const variation = 0.15; // 15% variation
+        chartData.products.datasets[0].data = chartData.products.datasets[0].data.map(value => {
+          const change = value * variation * (Math.random() - 0.5);
+          return Math.max(0, Math.round(value + change));
+        });
+        productChart.update();
+      }
+
+      // Update server status chart (simulate dynamic changes)
+      function updateServerChart() {
+        const totalServers = 100;
+        const online = Math.round(80 + Math.random() * 15);
+        const maintenance = Math.round(5 + Math.random() * 10);
+        const offline = totalServers - online - maintenance;
+
+        chartData.servers.datasets[0].data = [online, maintenance, offline];
+        serverChart.update();
+      }
+
+      // Add activity log entry
+      function addActivityLog(message, type = 'info') {
+        const logContainer = document.getElementById('activity-log');
+        const timestamp = new Date().toLocaleTimeString();
+        const icon = {
+          info: 'bi-info-circle text-info',
+          success: 'bi-check-circle text-success',
+          warning: 'bi-exclamation-triangle text-warning',
+          danger: 'bi-x-circle text-danger'
+        }[type] || 'bi-info-circle text-info';
+
+        const logEntry = document.createElement('div');
+        logEntry.className = 'd-flex align-items-center mb-2 p-2 bg-light rounded';
+        logEntry.innerHTML = `
+          <i class="bi ${icon} me-2"></i>
+          <span class="text-muted me-2">${timestamp}</span>
+          <span>${message}</span>
+        `;
+
+        // Add to top of log
+        logContainer.insertBefore(logEntry, logContainer.firstChild);
+
+        // Keep only last 20 entries
+        while (logContainer.children.length > 20) {
+          logContainer.lastChild.remove();
+        }
+      }
+
+      // Simulate WebSocket for real-time data updates
+      class MockWebSocket {
+        constructor(url) {
+          this.url = url;
+          this.readyState = 0;
+          this.intervalId = null;
+          this.eventListeners = {
+            open: [],
+            message: [],
+            error: [],
+            close: []
+          };
+
+          // Simulate connection delay
+          setTimeout(() => {
+            this.readyState = 1;
+            this.dispatchEvent({ type: 'open' });
+            this.startSendingData();
+          }, 1000);
+        }
+
+        addEventListener(event, callback) {
+          if (this.eventListeners[event]) {
+            this.eventListeners[event].push(callback);
+          }
+        }
+
+        removeEventListener(event, callback) {
+          if (this.eventListeners[event]) {
+            this.eventListeners[event] = this.eventListeners[event].filter(cb => cb !== callback);
+          }
+        }
+
+        dispatchEvent(event) {
+          if (this.eventListeners[event.type]) {
+            this.eventListeners[event.type].forEach(callback => callback(event));
+          }
+        }
+
+        startSendingData() {
+          // Send data every 2 seconds
+          this.intervalId = setInterval(() => {
+            if (this.readyState === 1) {
+              const data = this.generateMockData();
+              this.dispatchEvent({ type: 'message', data: JSON.stringify(data) });
+            }
+          }, 2000);
+        }
+
+        generateMockData() {
+          const now = new Date();
+          const timestamp = now.toLocaleTimeString();
+
+          return {
+            timestamp: timestamp,
+            users: Math.round(500 + Math.random() * 300),
+            orders: Math.round(100 + Math.random() * 50),
+            revenue: Math.round(1500 + Math.random() * 1000),
+            errorRate: Math.random() * 5,
+            visitors: Math.round(200 + Math.random() * 100),
+            pageViews: Math.round(300 + Math.random() * 150),
+            activity: this.generateRandomActivity()
+          };
+        }
+
+        generateRandomActivity() {
+          const activities = [
+            { message: 'New user registered', type: 'success' },
+            { message: 'Order placed successfully', type: 'success' },
+            { message: 'Payment processed', type: 'info' },
+            { message: 'Product inventory updated', type: 'info' },
+            { message: 'Server performance check', type: 'warning' },
+            { message: 'Database backup completed', type: 'success' },
+            { message: 'API request failed', type: 'danger' },
+            { message: 'Cache cleared', type: 'info' }
+          ];
+          return activities[Math.floor(Math.random() * activities.length)];
+        }
+
+        close() {
+          this.readyState = 3;
+          if (this.intervalId) {
+            clearInterval(this.intervalId);
+          }
+          if (this.onclose) {
+            this.onclose();
+          }
+        }
+      }
+
+      // Initialize dashboard
+      function initDashboard() {
+        try {
+          // Initialize charts
+          initCharts();
+
+          // Hide loading state and show dashboard
+          document.getElementById('loading-state').style.display = 'none';
+          document.getElementById('dashboard-content').style.display = 'block';
+
+          // Simulate WebSocket connection
+          const ws = new MockWebSocket('ws://localhost:8080/monitoring');
+
+          ws.addEventListener('open', function() {
+            console.log('WebSocket connection established');
+            addActivityLog('Real-time monitoring started', 'success');
+          });
+
+          ws.addEventListener('message', function(event) {
+            try {
+              const data = JSON.parse(event.data);
+
+              // Update metrics
+              updateMetrics(data);
+
+              // Update charts
+              updateTrafficChart(data.timestamp, data.visitors, data.pageViews);
+
+              // Update other charts periodically (not every update to avoid too much animation)
+              if (Math.random() > 0.7) {
+                updateSalesChart();
+              }
+              if (Math.random() > 0.8) {
+                updateProductChart();
+              }
+              if (Math.random() > 0.9) {
+                updateServerChart();
+              }
+
+              // Add activity log
+              if (data.activity) {
+                addActivityLog(data.activity.message, data.activity.type);
+              }
+            } catch (error) {
+              console.error('Error processing WebSocket message:', error);
+              addActivityLog('Error processing data update', 'danger');
+            }
+          });
+
+          ws.addEventListener('error', function(error) {
+            console.error('WebSocket error:', error);
+            addActivityLog('Connection error occurred', 'danger');
+          });
+
+          ws.addEventListener('close', function() {
+            console.log('WebSocket connection closed');
+            addActivityLog('Monitoring connection closed', 'warning');
+          });
+
+          // Handle page unload
+          window.addEventListener('beforeunload', function() {
+            ws.close();
+          });
+
+        } catch (error) {
+          console.error('Error initializing dashboard:', error);
+          document.getElementById('loading-state').innerHTML = `
+            <div class="alert alert-danger" role="alert">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              Failed to initialize dashboard. Please refresh the page.
+            </div>
+          `;
+        }
+      }
+
+      // Initialize dashboard when DOM is ready
+      document.addEventListener('DOMContentLoaded', function() {
+        // Wait a bit for page to fully load
+        setTimeout(initDashboard, 500);
+      });
+    </script>
+  </body>
+  <!--end::Body-->
+</html>
