@@ -1,0 +1,516 @@
+---
+import Head from "@components/_head.astro"
+import Footer from "@components/dashboard/_footer.astro"
+import Topbar from "@components/dashboard/_topbar.astro"
+import Sidenav from "@components/dashboard/_sidenav.astro"
+import Scripts from "@components/_scripts.astro"
+
+const title = "AdminLTE v4 | Real-time Monitoring Dashboard"
+const path = "../../dist"
+const mainPage = "dashboard"
+const page = "monitoring";
+
+// Smart path resolution: calculate relative path based on directory depth
+const pathname = Astro.url.pathname;
+const pathSegments = pathname.split('/').filter(segment => segment !== '');
+const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0;
+const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
+---
+
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <Head title={title} path={path} />
+
+    <!-- apexcharts -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css"
+      integrity="sha256-4MX+61mt9NVvvuPjUWdUdyfZfxSB1/Rf9WtqRHgG5S0="
+      crossorigin="anonymous"
+    />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Real-time Monitoring Dashboard</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="#">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">
+                    Monitoring
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <!--begin::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 1-->
+                <div class="small-box text-bg-primary">
+                  <div class="inner">
+                    <h3 id="total-users">0</h3>
+                    <p>Total Users</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 1-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 2-->
+                <div class="small-box text-bg-success">
+                  <div class="inner">
+                    <h3 id="active-users">0</h3>
+                    <p>Active Users</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 2-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 3-->
+                <div class="small-box text-bg-warning">
+                  <div class="inner">
+                    <h3 id="new-orders">0</h3>
+                    <p>New Orders</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 3-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-lg-3 col-6">
+                <!--begin::Small Box Widget 4-->
+                <div class="small-box text-bg-danger">
+                  <div class="inner">
+                    <h3 id="revenue">$0</h3>
+                    <p>Revenue</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 2v10h8V7.414L13.586 10H10a1 1 0 01-1-1V6H6z" clip-rule="evenodd"></path>
+                    <path d="M18 18a2 2 0 100 4 2 2 0 000-4z"></path>
+                  </svg>
+                </div>
+                <!--end::Small Box Widget 4-->
+              </div>
+              <!--end::Col-->
+            </div>
+            <!--end::Row-->
+
+            <!--begin::Row-->
+            <div class="row">
+              <!--begin::Col-->
+              <div class="col-12 col-lg-8">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Real-time User Activity</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--begin::Card Body-->
+                  <div class="card-body">
+                    <div id="activity-chart"></div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 col-lg-4">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Traffic Sources</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--begin::Card Body-->
+                  <div class="card-body">
+                    <div id="traffic-chart"></div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+            </div>
+            <!--end::Row-->
+
+            <!--begin::Row-->
+            <div class="row">
+              <!--begin::Col-->
+              <div class="col-12 col-lg-6">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Sales Performance</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--begin::Card Body-->
+                  <div class="card-body">
+                    <div id="sales-chart"></div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 col-lg-6">
+                <!--begin::Card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Product Categories</h3>
+                    <div class="card-tools">
+                      <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="bi bi-minus"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-card-widget="remove">
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <!--begin::Card Body-->
+                  <div class="card-body">
+                    <div id="categories-chart"></div>
+                  </div>
+                  <!--end::Card Body-->
+                </div>
+                <!--end::Card-->
+              </div>
+              <!--end::Col-->
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <Footer path={path} />
+    </div>
+    <!--end::App Wrapper-->
+    <Scripts path={path} />
+
+    <!-- apexcharts -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.min.js"
+      integrity="sha256-+vh8GkaU7C9/wbSLIcwq82tQ2wTf44aOHA8HlBMwRI8="
+      crossorigin="anonymous"
+    ></script>
+
+    <!--begin::Custom Script-->
+    <script>
+      // Initialize charts
+      let activityChart, trafficChart, salesChart, categoriesChart;
+
+      // Initial data
+      const initialTimeData = Array.from({ length: 20 }, (_, i) => {
+        const time = new Date();
+        time.setMinutes(time.getMinutes() - (20 - i - 1));
+        return time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      });
+
+      const initialActivityData = Array.from({ length: 20 }, () => Math.floor(Math.random() * 50) + 10);
+      const initialSalesData = Array.from({ length: 7 }, () => Math.floor(Math.random() * 1000) + 500);
+
+      // Activity Chart (Line Chart)
+      const activityChartOptions = {
+        series: [{
+          name: 'Active Users',
+          data: initialActivityData
+        }],
+        chart: {
+          height: 350,
+          type: 'line',
+          animations: {
+            enabled: true,
+            easing: 'linear',
+            dynamicAnimation: {
+              speed: 1000
+            }
+          },
+          toolbar: {
+            show: false
+          },
+          zoom: {
+            enabled: false
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'smooth',
+          width: 3
+        },
+        xaxis: {
+          categories: initialTimeData,
+          labels: {
+            rotate: -45,
+            rotateAlways: true
+          }
+        },
+        yaxis: {
+          min: 0,
+          max: 100
+        },
+        grid: {
+          borderColor: '#f1f1f1'
+        },
+        theme: {
+          mode: document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+        }
+      };
+
+      // Traffic Chart (Pie Chart)
+      const trafficChartOptions = {
+        series: [44, 55, 13, 33],
+        chart: {
+          width: '100%',
+          type: 'pie',
+          height: 300,
+          animations: {
+            enabled: false
+          },
+          redrawOnParentResize: false,
+          redrawOnWindowResize: true
+        },
+        labels: ['Direct', 'Referral', 'Social', 'Organic'],
+        responsive: [{
+          breakpoint: 768,
+          options: {
+            chart: {
+              width: '100%',
+              height: 250
+            },
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }],
+        theme: {
+          mode: document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+        }
+      };
+
+      // Sales Chart (Bar Chart)
+      const salesChartOptions = {
+        series: [{
+          name: 'Sales',
+          data: initialSalesData
+        }],
+        chart: {
+          height: 350,
+          type: 'bar',
+        },
+        plotOptions: {
+          bar: {
+            borderRadius: 4,
+            horizontal: false,
+            columnWidth: '55%',
+          },
+        },
+        dataLabels: {
+          enabled: false
+        },
+        xaxis: {
+          categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        },
+        yaxis: {
+          min: 0,
+          max: 2000
+        },
+        grid: {
+          borderColor: '#f1f1f1'
+        },
+        theme: {
+          mode: document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+        }
+      };
+
+      // Categories Chart (Donut Chart)
+      const categoriesChartOptions = {
+        series: [30, 25, 20, 15, 10],
+        chart: {
+          width: '100%',
+          type: 'donut',
+          height: 300,
+          animations: {
+            enabled: false
+          },
+          redrawOnParentResize: false,
+          redrawOnWindowResize: true
+        },
+        labels: ['Electronics', 'Clothing', 'Home & Garden', 'Books', 'Sports'],
+        responsive: [{
+          breakpoint: 768,
+          options: {
+            chart: {
+              width: '100%',
+              height: 250
+            },
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }],
+        theme: {
+          mode: document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+        }
+      };
+
+      // Initialize charts when page loads
+      document.addEventListener('DOMContentLoaded', function() {
+        activityChart = new ApexCharts(document.querySelector('#activity-chart'), activityChartOptions);
+        trafficChart = new ApexCharts(document.querySelector('#traffic-chart'), trafficChartOptions);
+        salesChart = new ApexCharts(document.querySelector('#sales-chart'), salesChartOptions);
+        categoriesChart = new ApexCharts(document.querySelector('#categories-chart'), categoriesChartOptions);
+
+        activityChart.render();
+        trafficChart.render();
+        salesChart.render();
+        categoriesChart.render();
+
+        // Start WebSocket simulation
+        startWebSocketSimulation();
+      });
+
+      // WebSocket simulation function
+      function startWebSocketSimulation() {
+        // Simulate real-time data updates every 2 seconds
+        setInterval(() => {
+          // Update activity chart
+          const newTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          const newActivityValue = Math.floor(Math.random() * 50) + 10;
+
+          activityChart.updateSeries([{
+            data: [...activityChartOptions.series[0].data.slice(1), newActivityValue]
+          }]);
+
+          activityChartOptions.xaxis.categories = [...activityChartOptions.xaxis.categories.slice(1), newTime];
+          activityChart.updateOptions({
+            xaxis: {
+              categories: activityChartOptions.xaxis.categories
+            }
+          });
+
+          // Update traffic chart (randomly change one segment)
+          const trafficIndex = Math.floor(Math.random() * trafficChartOptions.series.length);
+          const trafficChange = Math.floor(Math.random() * 10) - 5;
+          trafficChartOptions.series[trafficIndex] = Math.max(0, trafficChartOptions.series[trafficIndex] + trafficChange);
+          // Normalize the data to ensure total is 100%
+          const totalTraffic = trafficChartOptions.series.reduce((a, b) => a + b, 0);
+          const normalizedTraffic = trafficChartOptions.series.map(value => Math.round((value / totalTraffic) * 100));
+          // Update only the series data without full re-render
+          trafficChart.updateSeries(normalizedTraffic);
+
+          // Update sales chart (randomly change one day)
+          const salesIndex = Math.floor(Math.random() * salesChartOptions.series[0].data.length);
+          const salesChange = Math.floor(Math.random() * 200) - 100;
+          salesChartOptions.series[0].data[salesIndex] = Math.max(0, salesChartOptions.series[0].data[salesIndex] + salesChange);
+          salesChart.updateSeries(salesChartOptions.series);
+
+          // Update categories chart (randomly change one category)
+          const categoryIndex = Math.floor(Math.random() * categoriesChartOptions.series.length);
+          const categoryChange = Math.floor(Math.random() * 5) - 2;
+          categoriesChartOptions.series[categoryIndex] = Math.max(0, categoriesChartOptions.series[categoryIndex] + categoryChange);
+          // Normalize the data to ensure total is 100%
+          const totalCategories = categoriesChartOptions.series.reduce((a, b) => a + b, 0);
+          const normalizedCategories = categoriesChartOptions.series.map(value => Math.round((value / totalCategories) * 100));
+          // Update only the series data without full re-render
+          categoriesChart.updateSeries(normalizedCategories);
+
+          // Update small boxes
+          document.getElementById('total-users').textContent = Math.floor(Math.random() * 10000) + 50000;
+          document.getElementById('active-users').textContent = Math.floor(Math.random() * 500) + 100;
+          document.getElementById('new-orders').textContent = Math.floor(Math.random() * 50) + 10;
+          document.getElementById('revenue').textContent = '$' + (Math.floor(Math.random() * 5000) + 10000).toLocaleString();
+        }, 2000);
+      }
+    </script>
+    <!--end::Custom Script-->
+  </body>
+  <!--end::Body-->
+</html>
