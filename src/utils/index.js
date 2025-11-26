@@ -1,6 +1,9 @@
 function convertPathToHtml(path) {
   let count = 0
   let htmlPath = ''
+  if (!path) {
+    return './';
+  }
   while (path.startsWith('../')) {
     count++
     path = path.slice(3)
