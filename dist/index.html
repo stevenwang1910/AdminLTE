@@ -204,30 +204,81 @@
             <!--end::Messages Dropdown Menu-->
 
             <!--begin::Notifications Dropdown Menu-->
-            <li class="nav-item dropdown">
+            <li class="nav-item dropdown notification-drawer" id="notificationDrawer">
               <a class="nav-link" data-bs-toggle="dropdown" href="#">
                 <i class="bi bi-bell-fill"></i>
-                <span class="navbar-badge badge text-bg-warning">15</span>
+                <span class="navbar-badge badge text-bg-warning">0</span>
               </a>
-              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <span class="dropdown-item dropdown-header">15 Notifications</span>
+              <div
+                class="dropdown-menu dropdown-menu-lg dropdown-menu-end"
+                style="max-height: 400px; overflow-y: auto"
+              >
+                <!-- Dropdown Header -->
+                <div class="dropdown-header d-flex justify-content-between align-items-center">
+                  <h6 class="dropdown-item-title mb-0">Notifications</h6>
+                  <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-primary mark-all-as-read">
+                      Mark all as read
+                    </button>
+                    <button class="btn btn-outline-danger delete-read-notifications">
+                      Delete read
+                    </button>
+                  </div>
+                </div>
                 <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-envelope me-2"></i> 4 new messages
-                  <span class="float-end text-secondary fs-7">3 mins</span>
-                </a>
+
+                <!-- Category Filters -->
+                <div class="dropdown-header">
+                  <div class="btn-group btn-group-sm w-100">
+                    <button
+                      class="btn btn-outline-secondary notification-category-filter"
+                      data-category="all"
+                    >
+                      All
+                    </button>
+                    <button
+                      class="btn btn-outline-primary notification-category-filter"
+                      data-category="system"
+                    >
+                      System
+                    </button>
+                    <button
+                      class="btn btn-outline-success notification-category-filter"
+                      data-category="business"
+                    >
+                      Business
+                    </button>
+                    <button
+                      class="btn btn-outline-warning notification-category-filter"
+                      data-category="task"
+                    >
+                      Task
+                    </button>
+                  </div>
+                </div>
                 <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-people-fill me-2"></i> 8 friend requests
-                  <span class="float-end text-secondary fs-7">12 hours</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
-                  <span class="float-end text-secondary fs-7">2 days</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
+
+                <!-- Notifications Container -->
+                <div class="notifications-container">
+                  <!-- Notifications will be dynamically rendered here -->
+                </div>
+
+                <!-- Load More Button -->
+                <button
+                  class="dropdown-item load-more-notifications text-center"
+                  style="display: none"
+                >
+                  Load More Notifications
+                </button>
+
+                <!-- Empty State -->
+                <div
+                  class="dropdown-item text-center text-muted"
+                  id="emptyNotifications"
+                  style="display: none"
+                >
+                  No notifications available
+                </div>
               </div>
             </li>
             <!--end::Notifications Dropdown Menu-->
@@ -1496,7 +1547,158 @@
       const sparkline3 = new ApexCharts(document.querySelector('#sparkline-3'), option_sparkline3);
       sparkline3.render();
     </script>
-    <!--end::Script-->
+    <!--begin::Test Notifications Script-->
+    <script>
+      // 只在第一次打开页面时执行测试脚本
+      if (!localStorage.getItem('adminlte_test_notifications_executed')) {
+        // 确保AdminLTE和NotificationDrawer已加载
+        setTimeout(() => {
+          if (typeof AdminLTE !== 'undefined' && typeof AdminLTE.NotificationDrawer !== 'undefined') {
+            const notificationDrawer = new AdminLTE.NotificationDrawer('#notificationDrawer');
+            
+            // 测试数据：不同类型和状态的通知
+            const testNotifications = [
+              {
+                id: 'notif-1',
+                title: '系统维护通知',
+                content: '系统将于今晚22:00-24:00进行例行维护，期间可能会影响部分功能的使用，请提前做好准备。',
+                timestamp: Date.now() - 3600000, // 1小时前
+                isRead: false,
+                category: 'system',
+                link: '#'
+              },
+              {
+                id: 'notif-2',
+                title: '新订单提醒',
+                content: '您有一个新的订单 #2023-00123，客户已支付，请及时处理。',
+                timestamp: Date.now() - 7200000, // 2小时前
+                isRead: false,
+                category: 'business',
+                link: '#'
+              },
+              {
+                id: 'notif-3',
+                title: '任务完成提醒',
+                content: '您分配的任务 "网站首页优化" 已由张三完成，请查看详情。',
+                timestamp: Date.now() - 10800000, // 3小时前
+                isRead: true,
+                category: 'task',
+                link: '#'
+              },
+              {
+                id: 'notif-4',
+                title: '安全警告',
+                content: '检测到您的账户在异地登录，如非本人操作请及时修改密码。',
+                timestamp: Date.now() - 14400000, // 4小时前
+                isRead: false,
+                category: 'system',
+                link: '#'
+              },
+              {
+                id: 'notif-5',
+                title: '数据备份完成',
+                content: '系统数据备份已完成，备份文件大小为 1.2GB，存储在服务器 /backup/2023-05-20 目录下。',
+                timestamp: Date.now() - 18000000, // 5小时前
+                isRead: true,
+                category: 'system',
+                link: '#'
+              },
+              {
+                id: 'notif-6',
+                title: '客户反馈',
+                content: '客户李四对您的服务提出了新的反馈，请及时查看并回复。',
+                timestamp: Date.now() - 21600000, // 6小时前
+                isRead: false,
+                category: 'business',
+                link: '#'
+              },
+              {
+                id: 'notif-7',
+                title: '新任务分配',
+                content: '管理员分配了新任务 "移动端适配优化" 给您，请在3天内完成。',
+                timestamp: Date.now() - 25200000, // 7小时前
+                isRead: false,
+                category: 'task',
+                link: '#'
+              },
+              {
+                id: 'notif-8',
+                title: '库存预警',
+                content: '产品 "无线耳机" 的库存已低于阈值（当前库存：12），请及时补货。',
+                timestamp: Date.now() - 28800000, // 8小时前
+                isRead: true,
+                category: 'business',
+                link: '#'
+              },
+              {
+                id: 'notif-9',
+                title: '版本更新',
+                content: 'AdminLTE 4.0.0 版本已发布，包含多项新功能和性能优化，请及时更新。',
+                timestamp: Date.now() - 32400000, // 9小时前
+                isRead: false,
+                category: 'system',
+                link: '#'
+              },
+              {
+                id: 'notif-10',
+                title: '会议提醒',
+                content: '明天上午10:00将召开每周项目进度会议，请准时参加。',
+                timestamp: Date.now() - 36000000, // 10小时前
+                isRead: true,
+                category: 'task',
+                link: '#'
+              },
+              {
+                id: 'notif-11',
+                title: '销售额统计',
+                content: '今日销售额已达到 50,000 元，完成了今日目标的 120%，继续加油！',
+                timestamp: Date.now() - 39600000, // 11小时前
+                isRead: false,
+                category: 'business',
+                link: '#'
+              },
+              {
+                id: 'notif-12',
+                title: '服务器负载警告',
+                content: '服务器 CPU 负载已连续 10 分钟超过 80%，请检查是否有异常进程。',
+                timestamp: Date.now() - 43200000, // 12小时前
+                isRead: false,
+                category: 'system',
+                link: '#'
+              }
+            ];
+            
+            // 添加测试通知到localStorage
+            testNotifications.forEach(notification => {
+              notificationDrawer.addNotification(notification);
+            });
+            
+            // 刷新通知抽屉显示
+            notificationDrawer.renderNotifications();
+            
+            console.log('已添加 12 条测试通知到通知抽屉组件。');
+            console.log('测试通知包含：');
+            console.log('- 系统通知：4条（2条未读）');
+            console.log('- 业务通知：4条（3条未读）');
+            console.log('- 任务通知：4条（1条未读）');
+            console.log('总计：12条通知，6条未读。');
+            console.log('您可以测试以下功能：');
+            console.log('1. 查看通知列表和未读计数');
+            console.log('2. 标记通知为已读/未读');
+            console.log('3. 删除通知');
+            console.log('4. 按类型筛选通知');
+            console.log('5. 批量操作（全部标为已读、删除已读通知）');
+            console.log('6. 加载更多通知（如果有超过10条的情况）');
+            
+            // 设置标志，表示测试脚本已执行
+            localStorage.setItem('adminlte_test_notifications_executed', 'true');
+          } else {
+            console.error('AdminLTE或NotificationDrawer组件未加载，请确保在正确的页面上执行此脚本。');
+          }
+        }, 1000); // 延迟1秒执行，确保组件完全加载
+      }
+    </script>
+    <!--end::Test Notifications Script-->
   </body>
   <!--end::Body-->
 </html>
