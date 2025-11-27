@@ -92,6 +92,47 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             <p>Theme Generate</p>
           </a>
         </li>
+        <li class:list={["nav-item", mainPage === "cms" && "menu-open"]}>
+          <a
+            href="#"
+            class:list={["nav-link", mainPage === "cms" && "active"]}
+          >
+            <i class="nav-icon bi bi-file-earmark-text-fill"></i>
+            <p>
+              CMS
+              <i class="nav-arrow bi bi-chevron-right"></i>
+            </p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/cms/articles.html"}
+                class:list={["nav-link", page === "articles" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Articles</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/cms/categories.html"}
+                class:list={["nav-link", page === "categories" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Categories</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/cms/tags.html"}
+                class:list={["nav-link", page === "tags" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Tags</p>
+              </a>
+            </li>
+          </ul>
+        </li>
         <li class:list={["nav-item", mainPage === "widgets" && "menu-open"]}>
           <a
             href="#"
