@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdminLTE Permission System Example</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <!-- Tempusdominus Bootstrap 4 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.39.0/css/tempusdominus-bootstrap-4.min.css">
+  <!-- iCheck -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/icheck-bootstrap/3.0.1/icheck-bootstrap.min.css">
+  <!-- JQVMap -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqvmap/1.5.1/jqvmap.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="css/adminlte.min.css">
+  <!-- overlayScrollbars -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/2.3.0/css/OverlayScrollbars.min.css">
+  <!-- Daterange picker -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.1.0/daterangepicker.css">
+  <!-- summernote -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs4.min.css">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <!-- Preloader -->
+  <div class="preloader flex-column justify-content-center align-items-center">
+    <img class="animation__shake" src="dist/assets/img/AdminLTELogo.png" alt="AdminLTELogo" height="60" width="60">
+  </div>
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="index3.html" class="nav-link">Home</a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="#" class="nav-link">Contact</a>
+      </li>
+    </ul>
+
+    <!-- Right navbar links -->
+    <ul class="navbar-nav ml-auto">
+      <!-- Navbar Search -->
+      <li class="nav-item">
+        <a class="nav-link" data-widget="navbar-search" href="#" role="button">
+          <i class="fas fa-search"></i>
+        </a>
+        <div class="navbar-search-block">
+          <form class="form-inline">
+            <div class="input-group input-group-sm">
+              <input class="form-control form-control-navbar" type="search" placeholder="Search" aria-label="Search">
+              <div class="input-group-append">
+                <button class="btn btn-navbar" type="submit">
+                  <i class="fas fa-search"></i>
+                </button>
+                <button class="btn btn-navbar" type="button" data-widget="navbar-search">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </li>
+
+      <!-- Messages Dropdown Menu -->
+      <li class="nav-item dropdown">
+        <a class="nav-link" data-toggle="dropdown" href="#">
+          <i class="far fa-comments"></i>
+          <span class="badge badge-danger navbar-badge">3</span>
+        </a>
+        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+          <a href="#" class="dropdown-item">
+            <!-- Message Start -->
+            <div class="media">
+              <img src="dist/assets/img/user1-128x128.jpg" alt="User Avatar" class="img-size-50 mr-3 img-circle">
+              <div class="media-body">
+                <h3 class="dropdown-item-title">
+                  Brad Diesel
+                  <span class="float-right text-sm text-danger"><i class="fas fa-star"></i></span>
+                </h3>
+                <p class="text-sm">Call me whenever you can...</p>
+                <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> 4 Hours Ago</p>
+              </div>
+            </div>
+            <!-- Message End -->
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item">
+            <!-- Message Start -->
+            <div class="media">
+              <img src="dist/assets/img/user8-128x128.jpg" alt="User Avatar" class="img-size-50 mr-3 img-circle">
+              <div class="media-body">
+                <h3 class="dropdown-item-title">
+                  John Pierce
+                  <span class="float-right text-sm text-muted"><i class="fas fa-star"></i></span>
+                </h3>
+                <p class="text-sm">I got your message bro</p>
+                <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> 4 Hours Ago</p>
+              </div>
+            </div>
+            <!-- Message End -->
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item">
+            <!-- Message Start -->
+            <div class="media">
+              <img src="dist/assets/img/user3-128x128.jpg" alt="User Avatar" class="img-size-50 mr-3 img-circle">
+              <div class="media-body">
+                <h3 class="dropdown-item-title">
+                  Nora Silvester
+                  <span class="float-right text-sm text-warning"><i class="fas fa-star"></i></span>
+                </h3>
+                <p class="text-sm">The subject goes here</p>
+                <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> 4 Hours Ago</p>
+              </div>
+            </div>
+            <!-- Message End -->
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
+        </div>
+      </li>
+      <!-- Notifications Dropdown Menu -->
+      <li class="nav-item dropdown">
+        <a class="nav-link" data-toggle="dropdown" href="#">
+          <i class="far fa-bell"></i>
+          <span class="badge badge-warning navbar-badge">15</span>
+        </a>
+        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+          <span class="dropdown-item dropdown-header">15 Notifications</span>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item">
+            <i class="fas fa-envelope mr-2"></i> 4 new messages
+            <span class="float-right text-muted text-sm">3 mins</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item">
+            <i class="fas fa-users mr-2"></i> 8 friend requests
+            <span class="float-right text-muted text-sm">12 hours</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item">
+            <i class="fas fa-file mr-2"></i> 3 new reports
+            <span class="float-right text-muted text-sm">2 days</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+          <i class="fas fa-expand-arrows-alt"></i>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-widget="control-sidebar" data-slide="true" href="#" role="button">
+          <i class="fas fa-th-large"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="index3.html" class="brand-link">
+      <img src="dist/assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+      <span class="brand-text font-weight-light">AdminLTE 4</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel (optional) -->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+          <img src="dist/assets/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
+        </div>
+        <div class="info">
+          <a href="#" class="d-block">Alexander Pierce</a>
+        </div>
+      </div>
+
+      <!-- SidebarSearch Form -->
+      <div class="form-inline">
+        <div class="input-group" data-widget="sidebar-search">
+          <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+          <div class="input-group-append">
+            <button class="btn btn-sidebar">
+              <i class="fas fa-search fa-fw"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item menu-open" data-permission-key="dashboard">
+            <a href="#" class="nav-link active">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>
+                Dashboard
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item" data-permission-key="dashboard_v1">
+                <a href="index.html" class="nav-link active">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Dashboard v1</p>
+                </a>
+              </li>
+              <li class="nav-item" data-permission-key="dashboard_v2">
+                <a href="index2.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Dashboard v2</p>
+                </a>
+              </li>
+              <li class="nav-item" data-permission-key="dashboard_v3">
+                <a href="index3.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Dashboard v3</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          
+          <li class="nav-item" data-permission-key="ui">
+            <a href="#" class="nav-link">
+              <i class="nav-icon fas fa-copy"></i>
+              <p>
+                UI Elements
+                <i class="fas fa-angle-left right"></i>
+                <span class="badge badge-info right">6</span>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item" data-permission-key="ui_general">
+                <a href="UI/general.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>General</p>
+                </a>
+              </li>
+              <li class="nav-item" data-permission-key="ui_icons">
+                <a href="UI/icons.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Icons</p>
+                </a>
+              </li>
+              <li class="nav-item" data-permission-key="ui_timeline">
+                <a href="UI/timeline.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Timeline</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          
+          <li class="nav-item" data-permission-key="forms">
+            <a href="#" class="nav-link">
+              <i class="nav-icon fas fa-edit"></i>
+              <p>
+                Forms
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item" data-permission-key="forms_general">
+                <a href="forms/general.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>General Forms</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          
+          <li class="nav-item" data-permission-key="examples">
+            <a href="#" class="nav-link">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                Examples
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item" data-permission-key="example_login">
+                <a href="examples/login.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Login</p>
+                </a>
+              </li>
+              <li class="nav-item" data-permission-key="example_register">
+                <a href="examples/register.html" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Register</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Permission System Demo</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Permission Demo</li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- Small boxes (Stat box) -->
+        <div class="row">
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3>150</h3>
+
+                <p>New Orders</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-bag"></i>
+              </div>
+              <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-success">
+              <div class="inner">
+                <h3>53<sup style="font-size: 20px">%</sup></h3>
+
+                <p>Bounce Rate</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+              </div>
+              <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-warning">
+              <div class="inner">
+                <h3>44</h3>
+
+                <p>User Registrations</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-person-add"></i>
+              </div>
+              <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-danger">
+              <div class="inner">
+                <h3>65</h3>
+
+                <p>Unique Visitors</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-pie-graph"></i>
+              </div>
+              <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <!-- ./col -->
+        </div>
+        <!-- /.row -->
+        
+        <!-- Permission Demo Section -->
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Permission Control Demo</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <div class="row mb-3">
+                  <div class="col-md-12">
+                    <button id="btn-load-admin" class="btn btn-primary mr-2">Load Admin Permissions</button>
+                    <button id="btn-load-user" class="btn btn-secondary mr-2">Load User Permissions</button>
+                    <button id="btn-load-guest" class="btn btn-warning mr-2">Load Guest Permissions</button>
+                    <button id="btn-clear" class="btn btn-danger">Clear Permissions</button>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card card-primary" data-permission-key="section_settings">
+                      <div class="card-header">
+                        <h3 class="card-title">Admin Settings</h3>
+                      </div>
+                      <div class="card-body">
+                        <p>This section is only visible to administrators</p>
+                        <button data-permission-key="btn_create_user" class="btn btn-success mr-2">Create New User</button>
+                        <button data-permission-key="btn_edit_user" data-permission-action="edit" class="btn btn-primary mr-2">Edit User</button>
+                        <button data-permission-key="btn_delete_user" data-permission-action="delete" class="btn btn-danger">Delete User</button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <div class="card card-info">
+                      <div class="card-header">
+                        <h3 class="card-title">User Information</h3>
+                      </div>
+                      <div class="card-body">
+                        <div id="user-info">
+                          <p>No user permissions loaded yet.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+  <footer class="main-footer">
+    <strong>Copyright &copy; 2014-2025 <a href="https://adminlte.io">AdminLTE.io</a>.</strong>
+    All rights reserved.
+    <div class="float-right d-none d-sm-inline-block">
+      <b>Version</b> 4.0.0
+    </div>
+  </footer>
+
+  <!-- Control Sidebar -->
+  <aside class="control-sidebar control-sidebar-dark">
+    <!-- Control sidebar content goes here -->
+  </aside>
+  <!-- /.control-sidebar -->
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<!-- jQuery UI 1.11.4 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+<script>
+  $.widget.bridge('uibutton', $.ui.button)
+</script>
+<!-- Bootstrap 4 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<!-- ChartJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.3.0/chart.umd.min.js"></script>
+<!-- Sparkline -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-sparklines/2.1.2/jquery.sparkline.min.js"></script>
+<!-- JQVMap -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqvmap/1.5.1/jquery.vmap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqvmap/1.5.1/maps/jquery.vmap.usa.js"></script>
+<!-- jQuery Knob Chart -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-knob/1.2.11/jquery.knob.min.js"></script>
+<!-- daterangepicker -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.1.0/daterangepicker.js"></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.39.0/js/tempusdominus-bootstrap-4.min.js"></script>
+<!-- Summernote -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs4.min.js"></script>
+<!-- overlayScrollbars -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/2.3.0/js/OverlayScrollbars.min.js"></script>
+<!-- AdminLTE App -->
+<script src="js/adminlte.js"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-rc5/js/demo.js"></script>
+<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-rc5/js/pages/dashboard.js"></script>
+
+<script>
+// 权限配置示例
+const adminPermissions = {
+  user: {
+    id: '1',
+    username: 'admin',
+    avatar: 'dist/assets/img/user1-128x128.jpg'
+  },
+  roles: [
+    {
+      id: 'role_admin',
+      name: 'Administrator',
+      description: 'Full system access',
+      priority: 100
+    }
+  ],
+  routes: [
+    { path: '/permission-example.html', name: 'Permission Demo', actions: ['*'] },
+    { path: '/', name: 'Dashboard', actions: ['*'] },
+    { path: '/index.html', name: 'Dashboard v1', actions: ['*'] },
+    { path: '/index2.html', name: 'Dashboard v2', actions: ['*'] },
+    { path: '/index3.html', name: 'Dashboard v3', actions: ['*'] },
+    { path: '/UI/*', name: 'UI Elements', actions: ['*'] },
+    { path: '/forms/*', name: 'Forms', actions: ['*'] },
+    { path: '/examples/*', name: 'Examples', actions: ['*'] }
+  ],
+  menus: [
+    {
+      key: 'dashboard',
+      text: 'Dashboard',
+      visible: true,
+      actions: ['*'],
+      children: [
+        { key: 'dashboard_v1', text: 'Dashboard v1', visible: true, actions: ['view'] },
+        { key: 'dashboard_v2', text: 'Dashboard v2', visible: true, actions: ['view'] },
+        { key: 'dashboard_v3', text: 'Dashboard v3', visible: true, actions: ['view'] }
+      ]
+    },
+    {
+      key: 'ui',
+      text: 'UI Elements',
+      visible: true,
+      actions: ['*'],
+      children: [
+        { key: 'ui_general', text: 'General', visible: true, actions: ['view'] },
+        { key: 'ui_icons', text: 'Icons', visible: true, actions: ['view'] },
+        { key: 'ui_timeline', text: 'Timeline', visible: true, actions: ['view'] }
+      ]
+    },
+    {
+      key: 'forms',
+      text: 'Forms',
+      visible: true,
+      actions: ['*'],
+      children: [
+        { key: 'forms_general', text: 'General Forms', visible: true, actions: ['view'] }
+      ]
+    },
+    {
+      key: 'examples',
+      text: 'Examples',
+      visible: true,
+      actions: ['*'],
+      children: [
+        { key: 'example_login', text: 'Login', visible: true, actions: ['view'] },
+        { key: 'example_register', text: 'Register', visible: true, actions: ['view'] }
+      ]
+    }
+  ],
+  elements: [
+    { key: 'btn_create_user', visible: true, enabled: true },
+    { key: 'btn_edit_user', visible: true, enabled: true },
+    { key: 'btn_delete_user', visible: true, enabled: true },
+    { key: 'section_settings', visible: true, enabled: true }
+  ]
+};
+
+const userPermissions = {
+  user: {
+    id: '2',
+    username: 'user',
+    avatar: 'dist/assets/img/user2-160x160.jpg'
+  },
+  roles: [
+    {
+      id: 'role_user',
+      name: 'User',
+      description: 'Limited system access',
+      priority: 50
+    }
+  ],
+  routes: [
+    { path: '/permission-example.html', name: 'Permission Demo', actions: ['view'] },
+    { path: '/', name: 'Dashboard', actions: ['view'] },
+    { path: '/index.html', name: 'Dashboard v1', actions: ['view'] }
+  ],
+  menus: [
+    {
+      key: 'dashboard',
+      text: 'Dashboard',
+      visible: true,
+      actions: ['view'],
+      children: [
+        { key: 'dashboard_v1', text: 'Dashboard v1', visible: true, actions: ['view'] },
+        { key: 'dashboard_v2', text: 'Dashboard v2', visible: false, actions: ['view'] },
+        { key: 'dashboard_v3', text: 'Dashboard v3', visible: false, actions: ['view'] }
+      ]
+    },
+    {
+      key: 'ui',
+      text: 'UI Elements',
+      visible: true,
+      actions: ['view'],
+      children: [
+        { key: 'ui_general', text: 'General', visible: true, actions: ['view'] },
+        { key: 'ui_icons', text: 'Icons', visible: false, actions: ['view'] },
+        { key: 'ui_timeline', text: 'Timeline', visible: false, actions: ['view'] }
+      ]
+    }
+  ],
+  elements: [
+    { key: 'btn_create_user', visible: false, enabled: false },
+    { key: 'btn_edit_user', visible: true, enabled: true },
+    { key: 'btn_delete_user', visible: false, enabled: false },
+    { key: 'section_settings', visible: true, enabled: true }
+  ]
+};
+
+const guestPermissions = {
+  user: {
+    id: '3',
+    username: 'guest'
+  },
+  roles: [
+    {
+      id: 'role_guest',
+      name: 'Guest',
+      description: 'Read-only access',
+      priority: 10
+    }
+  ],
+  routes: [
+    { path: '/permission-example.html', name: 'Permission Demo', actions: ['view'] }
+  ],
+  menus: [],
+  elements: [
+    { key: 'btn_create_user', visible: false, enabled: false },
+    { key: 'btn_edit_user', visible: false, enabled: false },
+    { key: 'btn_delete_user', visible: false, enabled: false },
+    { key: 'section_settings', visible: false, enabled: false }
+  ]
+};
+
+function updateUserInfo(permissions) {
+  const userInfo = document.getElementById('user-info');
+  if (permissions && permissions.user) {
+    userInfo.innerHTML = `
+      <div class="media">
+        ${permissions.user.avatar ? `<img src="${permissions.user.avatar}" alt="User Avatar" class="img-size-50 mr-3 img-circle">` : ''}
+        <div class="media-body">
+          <h4>${permissions.user.username}</h4>
+          <p>User ID: ${permissions.user.id}</p>
+          <p>
+            Roles: ${permissions.roles.map(r => r.name).join(', ')}
+          </p>
+        </div>
+      </div>
+    `;
+  } else {
+    userInfo.innerHTML = '<p>No user permissions loaded yet.</p>';
+  }
+}
+
+// 按钮事件监听
+document.getElementById('btn-load-admin').addEventListener('click', function() {
+  adminlte.Permission.loadPermissions(adminPermissions);
+  updateUserInfo(adminPermissions);
+});
+
+document.getElementById('btn-load-user').addEventListener('click', function() {
+  adminlte.Permission.loadPermissions(userPermissions);
+  updateUserInfo(userPermissions);
+});
+
+document.getElementById('btn-load-guest').addEventListener('click', function() {
+  adminlte.Permission.loadPermissions(guestPermissions);
+  updateUserInfo(guestPermissions);
+});
+
+document.getElementById('btn-clear').addEventListener('click', function() {
+  window.location.reload();
+});
+
+// 监听权限更新事件
+document.addEventListener('lte.permission.permissionUpdated', function() {
+  console.log('Permissions updated successfully!');
+});
+</script>
+</body>
+</html>

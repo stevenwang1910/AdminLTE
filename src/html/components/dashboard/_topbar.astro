@@ -166,6 +166,24 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
       </li>
       <!--end::Fullscreen Toggle-->
 
+      <!--begin::Account Switcher Dropdown-->
+      <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle me-1"></i>
+          <span class="d-none d-md-inline" id="current-user-name">Select Account</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+          <li class="dropdown-header">Switch Account</li>
+          <div class="dropdown-divider"></div>
+          <li><a href="#" class="dropdown-item" onclick="loadAdminPermissions()"><i class="bi bi-shield-check me-2"></i> Administrator</a></li>
+          <li><a href="#" class="dropdown-item" onclick="loadUserPermissions()"><i class="bi bi-person me-2"></i> Regular User</a></li>
+          <li><a href="#" class="dropdown-item" onclick="loadGuestPermissions()"><i class="bi bi-person-vcard me-2"></i> Guest</a></li>
+          <div class="dropdown-divider"></div>
+          <li><a href="#" class="dropdown-item" onclick="resetPermissions()"><i class="bi bi-arrow-counterclockwise me-2"></i> Reset</a></li>
+        </ul>
+      </li>
+      <!--end::Account Switcher Dropdown-->
+
       <!--begin::User Menu Dropdown-->
       <li class="nav-item dropdown user-menu">
         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
@@ -173,8 +191,9 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             src={deploymentPath + "assets/img/user2-160x160.jpg"}
             class="user-image rounded-circle shadow"
             alt="User Image"
+            id="current-user-avatar"
           />
-          <span class="d-none d-md-inline">Alexander Pierce</span>
+          <span class="d-none d-md-inline" id="current-user-role">Not logged in</span>
         </a>
         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
           <!--begin::User Image-->
