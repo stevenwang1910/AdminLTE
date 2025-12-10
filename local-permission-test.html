@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Permission System Test</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin-bottom: 2rem;
+      color: #007bff;
+      text-align: center;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #btn-load-admin { background-color: #28a745; }
+    #btn-load-user { background-color: #17a2b8; }
+    #btn-load-guest { background-color: #ffc107; color: #333; }
+    #btn-reload { background-color: #dc3545; }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      color: #333;
+      margin: 0;
+    }
+
+    .permission-hidden {
+      display: none !important;
+    }
+
+    .permission-disabled {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .nav {
+      list-style: none;
+      max-width: 400px;
+    }
+
+    .nav-item {
+      margin-bottom: 8px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 10px 15px;
+      background-color: #f8f9fa;
+      color: #333;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .nav-link:hover {
+      background-color: #e9ecef;
+    }
+
+    .nav-link.active {
+      background-color: #007bff;
+      color: white;
+    }
+
+    pre {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 4px;
+      overflow-x: auto;
+      border: 1px solid #eee;
+    }
+
+    .user-info-card {
+      background-color: #e3f2fd;
+      border-left: 4px solid #2196f3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AdminLTE Permission System Test</h1>
+    
+    <div class="button-group">
+      <button id="btn-load-admin">Load Admin Permissions</button>
+      <button id="btn-load-user">Load User Permissions</button>
+      <button id="btn-load-guest">Load Guest Permissions</button>
+      <button id="btn-reload">Reset</button>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">User Information</h2>
+        </div>
+        <div class="card-body">
+          <div id="user-info">
+            <p>Please load a permission profile to begin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card permission-section" data-permission-key="admin_section">
+        <div class="card-header">
+          <h2 class="card-title">Admin Section</h2>
+        </div>
+        <div class="card-body">
+          <p>This section is only visible to administrators</p>
+          <button data-permission-key="create_user" data-permission-action="create" style="background-color: #28a745; margin-right: 10px; margin-bottom: 10px;">Create User</button>
+          <button data-permission-key="edit_user" data-permission-action="edit" style="background-color: #007bff; margin-right: 10px; margin-bottom: 10px;">Edit User</button>
+          <button data-permission-key="delete_user" data-permission-action="delete" style="background-color: #dc3545; margin-bottom: 10px;">Delete User</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Menu Permissions Demo</h2>
+        </div>
+        <div class="card-body">
+          <ul class="nav">
+            <li class="nav-item" data-permission-key="dashboard">
+              <a href="#" class="nav-link active">
+                <strong>Dashboard</strong>
+              </a>
+            </li>
+            <li class="nav-item" data-permission-key="ui_elements">
+              <a href="#" class="nav-link">
+                <strong>UI Elements</strong>
+              </a>
+            </li>
+            <li class="nav-item" data-permission-key="forms">
+              <a href="#" class="nav-link">
+                <strong>Forms</strong>
+              </a>
+            </li>
+            <li class="nav-item" data-permission-key="examples">
+              <a href="#" class="nav-link">
+                <strong>Examples</strong>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Permission Test Results</h2>
+        </div>
+        <div class="card-body">
+          <pre id="permission-results"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Permission System Implementation
+    const PermissionAction = {
+      Create: 'create',
+      Read: 'read',
+      Update: 'update',
+      Delete: 'delete',
+      All: '*'
+    };
+
+    class PermissionManager {
+      constructor() {
+        this.userPermissions = null;
+        this.permissionUpdatedCallback = null;
+      }
+
+      loadPermissions(permissions) {
+        this.userPermissions = permissions;
+        this.updateUI();
+        this.triggerPermissionUpdated();
+      }
+
+      checkRoutePermission(path, action) {
+        if (!this.userPermissions || !this.userPermissions.routes) return false;
+        
+        for (const route of this.userPermissions.routes) {
+          if (route.path === '/*' || route.path === path) {
+            return route.actions.includes('*') || route.actions.includes(action);
+          }
+        }
+        return false;
+      }
+
+      checkMenuPermission(menuKey, action) {
+        if (!this.userPermissions || !this.userPermissions.menus) return false;
+        
+        const menu = this.userPermissions.menus.find(m => m.key === menuKey);
+        if (!menu || !menu.visible) return false;
+        return menu.actions.includes('*') || menu.actions.includes(action);
+      }
+
+      checkElementPermission(elementKey) {
+        if (!this.userPermissions || !this.userPermissions.elements) return false;
+        
+        const element = this.userPermissions.elements.find(e => e.key === elementKey);
+        if (!element) return false;
+        return element.visible && element.enabled;
+      }
+
+      updateUI() {
+        // Update elements
+        document.querySelectorAll('[data-permission-key]').forEach(el => {
+          const key = el.getAttribute('data-permission-key');
+          const hasPermission = this.checkElementPermission(key);
+          
+          if (hasPermission) {
+            el.classList.remove('permission-hidden');
+            el.classList.remove('permission-disabled');
+          } else {
+            el.classList.add('permission-hidden');
+          }
+        });
+
+        // Update menus
+        document.querySelectorAll('.nav-item[data-permission-key]').forEach(el => {
+          const key = el.getAttribute('data-permission-key');
+          const hasPermission = this.checkMenuPermission(key, 'view');
+          
+          if (hasPermission) {
+            el.style.display = 'block';
+          } else {
+            el.style.display = 'none';
+          }
+        });
+      }
+
+      triggerPermissionUpdated() {
+        const event = new CustomEvent('lte.permission.permissionUpdated', {
+          detail: { permissions: this.userPermissions }
+        });
+        document.dispatchEvent(event);
+      }
+    }
+
+    // Initialize permission system
+    const Permission = new PermissionManager();
+
+    // Permission configurations
+    const adminPermissions = {
+      user: {
+        id: '1',
+        username: 'admin@example.com',
+        avatar: null
+      },
+      roles: [
+        {
+          id: 'role_admin',
+          name: 'Administrator',
+          description: 'Full system access',
+          priority: 100
+        }
+      ],
+      routes: [
+        { path: '/*', name: 'All Pages', actions: ['*'] }
+      ],
+      menus: [
+        { key: 'dashboard', text: 'Dashboard', visible: true, actions: ['view'] },
+        { key: 'ui_elements', text: 'UI Elements', visible: true, actions: ['view'] },
+        { key: 'forms', text: 'Forms', visible: true, actions: ['view'] },
+        { key: 'examples', text: 'Examples', visible: true, actions: ['view'] }
+      ],
+      elements: [
+        { key: 'admin_section', visible: true, enabled: true },
+        { key: 'create_user', visible: true, enabled: true },
+        { key: 'edit_user', visible: true, enabled: true },
+        { key: 'delete_user', visible: true, enabled: true }
+      ]
+    };
+
+    const userPermissions = {
+      user: {
+        id: '2',
+        username: 'user@example.com',
+        avatar: null
+      },
+      roles: [
+        {
+          id: 'role_user',
+          name: 'User',
+          description: 'Limited system access',
+          priority: 50
+        }
+      ],
+      routes: [
+        { path: '/local-permission-test.html', name: 'Permission Test', actions: ['view'] },
+        { path: '/dashboard', name: 'Dashboard', actions: ['view'] }
+      ],
+      menus: [
+        { key: 'dashboard', text: 'Dashboard', visible: true, actions: ['view'] },
+        { key: 'ui_elements', text: 'UI Elements', visible: true, actions: ['view'] },
+        { key: 'forms', text: 'Forms', visible: false, actions: [] },
+        { key: 'examples', text: 'Examples', visible: false, actions: [] }
+      ],
+      elements: [
+        { key: 'admin_section', visible: true, enabled: true },
+        { key: 'create_user', visible: false, enabled: false },
+        { key: 'edit_user', visible: true, enabled: true },
+        { key: 'delete_user', visible: false, enabled: false }
+      ]
+    };
+
+    const guestPermissions = {
+      user: {
+        id: '3',
+        username: 'guest@example.com',
+        avatar: null
+      },
+      roles: [
+        {
+          id: 'role_guest',
+          name: 'Guest',
+          description: 'Read-only access',
+          priority: 10
+        }
+      ],
+      routes: [
+        { path: '/local-permission-test.html', name: 'Permission Test', actions: ['view'] }
+      ],
+      menus: [
+        { key: 'dashboard', text: 'Dashboard', visible: true, actions: ['view'] },
+        { key: 'ui_elements', text: 'UI Elements', visible: false, actions: [] },
+        { key: 'forms', text: 'Forms', visible: false, actions: [] },
+        { key: 'examples', text: 'Examples', visible: false, actions: [] }
+      ],
+      elements: [
+        { key: 'admin_section', visible: false, enabled: false },
+        { key: 'create_user', visible: false, enabled: false },
+        { key: 'edit_user', visible: false, enabled: false },
+        { key: 'delete_user', visible: false, enabled: false }
+      ]
+    };
+
+    function updateUserInfo(permissions) {
+      const userInfo = document.getElementById('user-info');
+      if (permissions && permissions.user) {
+        userInfo.innerHTML = `
+          <div class="user-info-card">
+            <h3>${permissions.user.username}</h3>
+            <p><strong>User ID:</strong> ${permissions.user.id}</p>
+            <p><strong>Roles:</strong> ${permissions.roles.map(r => r.name).join(', ')}</p>
+            <p><strong>Role Priority:</strong> ${permissions.roles[0].priority}</p>
+          </div>
+        `;
+      } else {
+        userInfo.innerHTML = '<p>Please load a permission profile to begin.</p>';
+      }
+    }
+
+    function updatePermissionResults() {
+      const results = [];
+      results.push('=== Permission Check Results ===');
+      results.push(`Dashboard Access: ${Permission.checkMenuPermission('dashboard', 'view') ? '✅ Allowed' : '❌ Denied'}`);
+      results.push(`UI Elements Access: ${Permission.checkMenuPermission('ui_elements', 'view') ? '✅ Allowed' : '❌ Denied'}`);
+      results.push(`Forms Access: ${Permission.checkMenuPermission('forms', 'view') ? '✅ Allowed' : '❌ Denied'}`);
+      results.push(`Examples Access: ${Permission.checkMenuPermission('examples', 'view') ? '✅ Allowed' : '❌ Denied'}`);
+      results.push(``);
+      results.push(`Create User Button: ${Permission.checkElementPermission('create_user') ? '✅ Visible' : '❌ Hidden'}`);
+      results.push(`Edit User Button: ${Permission.checkElementPermission('edit_user') ? '✅ Visible' : '❌ Hidden'}`);
+      results.push(`Delete User Button: ${Permission.checkElementPermission('delete_user') ? '✅ Visible' : '❌ Hidden'}`);
+      results.push(`Admin Section: ${Permission.checkElementPermission('admin_section') ? '✅ Visible' : '❌ Hidden'}`);
+      results.push(``);
+      results.push(`Current Page Access: ${Permission.checkRoutePermission('/local-permission-test.html', 'view') ? '✅ Allowed' : '❌ Denied'}`);
+      
+      document.getElementById('permission-results').textContent = results.join('\n');
+    }
+
+    document.getElementById('btn-load-admin').addEventListener('click', function() {
+      Permission.loadPermissions(adminPermissions);
+      updateUserInfo(adminPermissions);
+      updatePermissionResults();
+      alert('Admin permissions loaded successfully!');
+    });
+
+    document.getElementById('btn-load-user').addEventListener('click', function() {
+      Permission.loadPermissions(userPermissions);
+      updateUserInfo(userPermissions);
+      updatePermissionResults();
+      alert('User permissions loaded successfully!');
+    });
+
+    document.getElementById('btn-load-guest').addEventListener('click', function() {
+      Permission.loadPermissions(guestPermissions);
+      updateUserInfo(guestPermissions);
+      updatePermissionResults();
+      alert('Guest permissions loaded successfully!');
+    });
+
+    document.getElementById('btn-reload').addEventListener('click', function() {
+      window.location.reload();
+    });
+
+    // Listen for permission updates
+    document.addEventListener('lte.permission.permissionUpdated', function() {
+      console.log('Permissions updated!');
+    });
+  </script>
+</body>
+</html>

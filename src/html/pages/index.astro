@@ -780,6 +780,199 @@ sales_chart.render()
         option_sparkline3
       )
       sparkline3.render()
+
+      // Permission Management System
+      class PermissionManager {
+        constructor() {
+          this.currentUser = null;
+          this.permissions = {
+            admin: {
+              dashboard: true,
+              theme_generator: true,
+              widgets: true,
+              layout: true,
+              ui_elements: true,
+              forms: true,
+              edit: true,
+              delete: true,
+              create: true,
+              view: true
+            },
+            user: {
+              dashboard: true,
+              theme_generator: false,
+              widgets: true,
+              layout: false,
+              ui_elements: true,
+              forms: true,
+              edit: true,
+              delete: false,
+              create: false,
+              view: true
+            },
+            guest: {
+              dashboard: true,
+              theme_generator: false,
+              widgets: false,
+              layout: false,
+              ui_elements: false,
+              forms: false,
+              edit: false,
+              delete: false,
+              create: false,
+              view: true
+            }
+          };
+        }
+
+        setUser(userRole, userInfo) {
+          this.currentUser = { role: userRole, ...userInfo };
+          this.updateUI();
+        }
+
+        hasPermission(permissionKey) {
+          if (!this.currentUser) return false;
+          return this.permissions[this.currentUser.role]?.[permissionKey] || false;
+        }
+
+        updateUI() {
+          // Update user info in topbar
+          if (this.currentUser) {
+            document.getElementById('current-user-name').textContent = this.currentUser.name;
+            document.getElementById('current-user-role').textContent = this.currentUser.role;
+            document.getElementById('current-user-avatar').src = this.currentUser.avatar;
+          } else {
+            document.getElementById('current-user-name').textContent = 'Select Account';
+            document.getElementById('current-user-role').textContent = 'Not logged in';
+            document.getElementById('current-user-avatar').src = deploymentPath + "assets/img/user2-160x160.jpg";
+          }
+
+          // Update sidebar menu items
+          document.querySelectorAll('[data-permission-key]').forEach(item => {
+            const permissionKey = item.getAttribute('data-permission-key');
+            const hasAccess = this.hasPermission(permissionKey);
+            
+            if (hasAccess) {
+              item.style.display = '';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+
+          // Update page action buttons
+          this.updateActionButtons();
+        }
+
+        updateActionButtons() {
+          // Create example action buttons if they don't exist
+          let actionContainer = document.getElementById('permission-action-container');
+          if (!actionContainer) {
+            actionContainer = document.createElement('div');
+            actionContainer.id = 'permission-action-container';
+            actionContainer.className = 'card mt-4';
+            actionContainer.innerHTML = `
+              <div class="card-header">
+                <h3 class="card-title">Permission Test Actions</h3>
+              </div>
+              <div class="card-body">
+                <div class="d-flex gap-2">
+                  <button class="btn btn-success" data-permission="create">Create New Item</button>
+                  <button class="btn btn-primary" data-permission="edit">Edit Item</button>
+                  <button class="btn btn-danger" data-permission="delete">Delete Item</button>
+                  <button class="btn btn-info" data-permission="view">View Details</button>
+                </div>
+                <div class="mt-3 alert alert-info" id="permission-status">
+                  Please select an account from the top navigation to test permissions
+                </div>
+              </div>
+            `;
+            const contentWrapper = document.querySelector('.content-wrapper');
+            if (contentWrapper) {
+              contentWrapper.appendChild(actionContainer);
+            }
+          }
+
+          // Update button access
+          document.querySelectorAll('[data-permission]').forEach(button => {
+            const permissionKey = button.getAttribute('data-permission');
+            const hasAccess = this.hasPermission(permissionKey);
+            
+            if (hasAccess) {
+              button.disabled = false;
+              button.classList.remove('opacity-50');
+            } else {
+              button.disabled = true;
+              button.classList.add('opacity-50');
+            }
+          });
+
+          // Update status message
+          const statusElement = document.getElementById('permission-status');
+          if (statusElement && this.currentUser) {
+            statusElement.textContent = `Current user: ${this.currentUser.name} (${this.currentUser.role}). Permissions are now active.`;
+          }
+        }
+      }
+
+      // Initialize permission manager when DOM is ready
+      let permissionManager;
+      
+      document.addEventListener('DOMContentLoaded', function() {
+        // Fix OverlayScrollbarsGlobal error by checking if it exists before using
+        if (typeof OverlayScrollbarsGlobal !== 'undefined') {
+          try {
+            // Initialize overlay scrollbars only if available
+            OverlayScrollbarsGlobal(document.querySelectorAll(".layout-fixed .main-sidebar"), {
+              scrollbars: { autoHide: 'leave' }
+            });
+          } catch (e) {
+            console.warn('OverlayScrollbars initialization skipped:', e);
+          }
+        }
+        
+        // Initialize permission manager
+        permissionManager = new PermissionManager();
+      });
+
+      // Expose functions globally so they can be called from HTML onclick handlers
+      window.loadAdminPermissions = function() {
+        if (permissionManager) {
+          permissionManager.setUser('admin', {
+            name: 'Admin User',
+            avatar: deploymentPath + "assets/img/user1-128x128.jpg",
+            email: 'admin@example.com'
+          });
+        }
+      };
+
+      // Load regular user account
+      window.loadUserPermissions = function() {
+        if (permissionManager) {
+          permissionManager.setUser('user', {
+            name: 'John Doe',
+            avatar: deploymentPath + "assets/img/user2-160x160.jpg",
+            email: 'john@example.com'
+          });
+        }
+      };
+
+      // Load guest account
+      window.loadGuestPermissions = function() {
+        if (permissionManager) {
+          permissionManager.setUser('guest', {
+            name: 'Guest User',
+            avatar: deploymentPath + "assets/img/user3-128x128.jpg",
+            email: 'guest@example.com'
+          });
+        }
+      };
+
+      // Reset permissions
+      window.resetPermissions = function() {
+        if (permissionManager) {
+          permissionManager.setUser(null);
+        }
+      };
     </script>
     <!--end::Script-->
   </body><!--end::Body-->

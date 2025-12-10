@@ -42,7 +42,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
         data-accordion="false"
         id="navigation"
       >
-        <li class:list={["nav-item", mainPage === "dashboard" && "menu-open"]}>
+        <li class:list={["nav-item", mainPage === "dashboard" && "menu-open"]} data-permission-key="dashboard">
           <a
             href="#"
             class:list={["nav-link", mainPage === "dashboard" && "active"]}
@@ -83,7 +83,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             </li>
           </ul>
         </li>
-        <li class="nav-item">
+        <li class="nav-item" data-permission-key="theme_generator">
           <a
             href={htmlPath + "/generate/theme.html"}
             class:list={["nav-link", page === "theme-generate" && "active"]}
@@ -92,7 +92,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             <p>Theme Generate</p>
           </a>
         </li>
-        <li class:list={["nav-item", mainPage === "widgets" && "menu-open"]}>
+        <li class:list={["nav-item", mainPage === "widgets" && "menu-open"]} data-permission-key="widgets">
           <a
             href="#"
             class:list={["nav-link", mainPage === "widgets" && "active"]}
@@ -133,7 +133,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             </li>
           </ul>
         </li>
-        <li class:list={["nav-item", mainPage === "layout" && "menu-open"]}>
+        <li class:list={["nav-item", mainPage === "layout" && "menu-open"]} data-permission-key="layout">
           <a
             href="#"
             class:list={["nav-link", mainPage === "layout" && "active"]}
@@ -248,6 +248,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
         </li>
         <li
           class:list={["nav-item", mainPage === "ui-elements" && "menu-open"]}
+          data-permission-key="ui_elements"
         >
           <a
             href="#"
@@ -289,7 +290,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             </li>
           </ul>
         </li>
-        <li class:list={["nav-item", mainPage === "forms" && "menu-open"]}>
+        <li class:list={["nav-item", mainPage === "forms" && "menu-open"]} data-permission-key="forms">
           <a
             href="#"
             class:list={["nav-link", mainPage === "forms" && "active"]}
