@@ -77,6 +77,24 @@
       integrity="sha256-+uGLJmmTKOqBr+2E6KDYs/NRsHxSkONXFHUL0fy2O/4="
       crossorigin="anonymous"
     />
+
+    <!-- Permission System Styles -->
+    <style>
+      .user-switch {
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .user-switch .btn {
+        margin: 0 0.25rem;
+        font-size: 0.8rem;
+      }
+      .alert-custom {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+      }
+    </style>
   </head>
   <!--end::Head-->
   <!--begin::Body-->
@@ -252,6 +270,15 @@
                 <span class="d-none d-md-inline">Alexander Pierce</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <!--begin::User Switch-->
+                <li class="user-switch">
+                  <div class="d-flex justify-content-center">
+                    <button class="btn btn-xs btn-outline-light" onclick="switchUser('admin')">Admin</button>
+                    <button class="btn btn-xs btn-outline-light" onclick="switchUser('editor')">Editor</button>
+                    <button class="btn btn-xs btn-outline-light" onclick="switchUser('viewer')">Viewer</button>
+                  </div>
+                </li>
+                <!--end::User Switch-->
                 <!--begin::User Image-->
                 <li class="user-header text-bg-primary">
                   <img
@@ -329,7 +356,7 @@
               data-accordion="false"
               id="navigation"
             >
-              <li class="nav-item menu-open">
+              <li class="nav-item menu-open" data-permission="dashboard.view">
                 <a href="#" class="nav-link active">
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
@@ -338,19 +365,19 @@
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="dashboard.view">
                     <a href="./index.html" class="nav-link active">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v1</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="dashboard.view">
                     <a href="./index2.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v2</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="dashboard.view">
                     <a href="./index3.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v3</p>
@@ -358,13 +385,13 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
+              <li class="nav-item" data-permission="theme.generate">
                 <a href="./generate/theme.html" class="nav-link">
                   <i class="nav-icon bi bi-palette"></i>
                   <p>Theme Generate</p>
                 </a>
               </li>
-              <li class="nav-item">
+              <li class="nav-item" data-permission="widgets.view">
                 <a href="#" class="nav-link">
                   <i class="nav-icon bi bi-box-seam-fill"></i>
                   <p>
@@ -373,19 +400,19 @@
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="widgets.view">
                     <a href="./widgets/small-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Small Box</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="widgets.view">
                     <a href="./widgets/info-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>info Box</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="widgets.view">
                     <a href="./widgets/cards.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Cards</p>
@@ -393,7 +420,7 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
+              <li class="nav-item" data-permission="layout.view">
                 <a href="#" class="nav-link">
                   <i class="nav-icon bi bi-clipboard-fill"></i>
                   <p>
@@ -403,61 +430,61 @@
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/unfixed-sidebar.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Default Sidebar</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/fixed-sidebar.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Fixed Sidebar</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/fixed-header.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Fixed Header</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/fixed-footer.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Fixed Footer</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/fixed-complete.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Fixed Complete</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/layout-custom-area.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Layout <small>+ Custom Area </small></p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/sidebar-mini.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Sidebar Mini</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/collapsed-sidebar.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Sidebar Mini <small>+ Collapsed</small></p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/logo-switch.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Sidebar Mini <small>+ Logo Switch</small></p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="layout.view">
                     <a href="./layout/layout-rtl.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Layout RTL</p>
@@ -465,7 +492,7 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
+              <li class="nav-item" data-permission="ui.view">
                 <a href="#" class="nav-link">
                   <i class="nav-icon bi bi-tree-fill"></i>
                   <p>
@@ -474,19 +501,19 @@
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="ui.view">
                     <a href="./UI/general.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>General</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="ui.view">
                     <a href="./UI/icons.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Icons</p>
                     </a>
                   </li>
-                  <li class="nav-item">
+                  <li class="nav-item" data-permission="ui.view">
                     <a href="./UI/timeline.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Timeline</p>
@@ -1497,6 +1524,107 @@
       sparkline3.render();
     </script>
     <!--end::Script-->
+    <!--begin::Permission System Script-->
+    <script src="./js/permission.js"></script>
+    <script>
+      let permissionData = null;
+      let currentUser = null;
+
+      // Load permission data on page load
+      document.addEventListener('DOMContentLoaded', async () => {
+        try {
+          const response = await fetch('./js/permission-example.json');
+          permissionData = await response.json();
+          currentUser = permissionData.user;
+
+          // Initialize permission system
+          PermissionSystem.init(permissionData);
+          updateUserInfo(currentUser);
+
+          console.log('Permission system initialized for user:', currentUser.username);
+        } catch (error) {
+          console.error('Failed to load permission data:', error);
+        }
+      });
+
+      // Update user info display
+      function updateUserInfo(user) {
+        // Update user image
+        const userImages = document.querySelectorAll('.user-image');
+        userImages.forEach(img => {
+          img.src = user.avatar;
+          img.alt = user.name;
+        });
+
+        // Update user name
+        const userNameElements = document.querySelectorAll('.d-none.d-md-inline, .user-header p');
+        userNameElements.forEach((el, index) => {
+          if (index === 0) {
+            el.textContent = user.name;
+          } else {
+            el.innerHTML = `${user.name} - ${user.role}<small>Member since ${user.joinDate}</small>`;
+          }
+        });
+      }
+
+      // Switch user function
+      function switchUser(username) {
+        if (!permissionData) return;
+
+        const user = permissionData.users.find(u => u.username === username);
+        if (!user) {
+          showAlert('User not found!', 'danger');
+          return;
+        }
+
+        // Update current user
+        currentUser = user;
+
+        // Update permission system with new user permissions
+        PermissionSystem.updatePermissions(user.permissions);
+
+        // Update UI
+        updateUserInfo(user);
+
+        // Show success message
+        showAlert(`Switched to ${user.name} (${user.role})`, 'success');
+
+        // Close dropdown menu
+        const dropdownToggle = document.querySelector('.user-menu .dropdown-toggle');
+        const bootstrapDropdown = bootstrap.Dropdown.getInstance(dropdownToggle);
+        if (bootstrapDropdown) {
+          bootstrapDropdown.hide();
+        }
+      }
+
+      // Show custom alert
+      function showAlert(message, type = 'info') {
+        // Remove existing alert
+        const existingAlert = document.querySelector('.alert-custom');
+        if (existingAlert) {
+          existingAlert.remove();
+        }
+
+        // Create new alert
+        const alert = document.createElement('div');
+        alert.className = `alert alert-${type} alert-dismissible fade show alert-custom`;
+        alert.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+
+        // Add to page
+        document.body.appendChild(alert);
+
+        // Auto dismiss after 3 seconds
+        setTimeout(() => {
+          if (alert.parentNode) {
+            alert.remove();
+          }
+        }, 3000);
+      }
+    </script>
+    <!--end::Permission System Script-->
   </body>
   <!--end::Body-->
 </html>
