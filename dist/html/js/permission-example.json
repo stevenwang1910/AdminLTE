@@ -1,0 +1,52 @@
+{
+  "userId": "test-user-123",
+  "role": "Editor",
+  "routePermissions": [
+    "/",
+    "/dashboard",
+    "/theme-generate",
+    "/edit",
+    "/widgets",
+    "/layout",
+    "/ui",
+    "/ui/buttons",
+    "/ui/forms",
+    "/ui/tables",
+    "/ui/icons",
+    "/ui/alerts",
+    "/ui/modals",
+    "/ui/navs",
+    "/ui/pagination",
+    "/ui/progress",
+    "/ui/tabs",
+    "/ui/toasts",
+    "/ui/tooltip-popovers",
+    "/ui/dropdowns",
+    "/ui/cards",
+    "/ui/carousels"
+  ],
+  "menuPermissions": {
+    "Dashboard": true,
+    "Theme Generate": true,
+    "Edit": true,
+    "Widgets": true,
+    "Layout Options": true,
+    "UI Elements": {
+      "Buttons": true,
+      "Forms": true,
+      "Tables": true,
+      "Icons": true,
+      "Alerts": true,
+      "Modals": true,
+      "Navs": true,
+      "Pagination": true,
+      "Progress": true,
+      "Tabs": true,
+      "Toasts": true,
+      "Tooltip & Popovers": true,
+      "Dropdowns": true,
+      "Cards": true,
+      "Carousels": true
+    }
+  }
+}

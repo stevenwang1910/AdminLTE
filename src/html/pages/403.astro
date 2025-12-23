@@ -1,0 +1,52 @@
+---
+import Head from "@components/_head.astro"
+import Scripts from "@components/_scripts.astro"
+
+const title = "AdminLTE 4 | 403 Forbidden"
+const description = "AdminLTE 4 403 Forbidden page"
+const path = "../dist"
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} path={path} />
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" crossorigin="anonymous">
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/icheck-bootstrap@3.0.1/icheck-bootstrap.min.css" crossorigin="anonymous">
+  </head>
+  <body class="hold-transition login-page">
+    <div class="login-box">
+      <div class="card card-outline card-danger">
+        <div class="card-header text-center">
+          <a href="../index.html" class="h1"><b>Admin</b>LTE</a>
+        </div>
+        <div class="card-body">
+          <p class="login-box-msg">403 - Forbidden</p>
+          <p class="text-center">
+            <i class="fas fa-exclamation-triangle fa-5x text-danger mb-3"></i>
+          </p>
+          <p class="text-center">
+            You do not have permission to access this page.
+          </p>
+          <p class="text-center">
+            Please contact your administrator if you believe this is an error.
+          </p>
+          <div class="row">
+            <div class="col-12">
+              <a href="../index.html" class="btn btn-primary btn-block">
+                <i class="fas fa-home mr-2"></i> Return to Dashboard
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Scripts />
+  </body>
+</html>

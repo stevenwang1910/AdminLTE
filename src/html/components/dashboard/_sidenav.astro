@@ -335,6 +335,38 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             </li>
           </ul>
         </li>
+        <li class:list={["nav-item", mainPage === "edit" && "menu-open"]}>
+          <a
+            href="#"
+            class:list={["nav-link", mainPage === "edit" && "active"]}
+          >
+            <i class="nav-icon bi bi-pencil"></i>
+            <p>
+              Edit
+              <i class="nav-arrow bi bi-chevron-right"></i>
+            </p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/edit/profile.html"}
+                class:list={["nav-link", page === "profile" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Profile</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/edit/settings.html"}
+                class:list={["nav-link", page === "settings" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Settings</p>
+              </a>
+            </li>
+          </ul>
+        </li>
 
         <li class="nav-header">EXAMPLES</li>
         <li class="nav-item">
