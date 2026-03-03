@@ -316,7 +316,7 @@
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="nav-icon bi bi-speedometer"></i>
-                  <p>
+                  <p data-i18n="dashboard">
                     Dashboard
                     <i class="nav-arrow bi bi-chevron-right"></i>
                   </p>
@@ -345,13 +345,13 @@
               <li class="nav-item">
                 <a href="../generate/theme.html" class="nav-link">
                   <i class="nav-icon bi bi-palette"></i>
-                  <p>Theme Generate</p>
+                  <p data-i18n="theme_generate">Theme Generate</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="nav-icon bi bi-box-seam-fill"></i>
-                  <p>
+                  <p data-i18n="widgets">
                     Widgets
                     <i class="nav-arrow bi bi-chevron-right"></i>
                   </p>
@@ -380,7 +380,7 @@
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <i class="nav-icon bi bi-clipboard-fill"></i>
-                  <p>
+                  <p data-i18n="layout">
                     Layout Options
                     <span class="nav-badge badge text-bg-secondary me-3">6</span>
                     <i class="nav-arrow bi bi-chevron-right"></i>
@@ -882,7 +882,17 @@
     </div>
     <!--end::App Wrapper-->
     <!--begin::Script-->
-    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <!--begin::Third Party Plugin(i18next)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/i18next@25.6.3/dist/umd/i18next.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Third Party Plugin(i18next)--><!--begin::Third Party Plugin(i18next-browser-languagedetector)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/i18next-browser-languagedetector@8.2.0/dist/umd/i18nextBrowserLanguageDetector.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Third Party Plugin(i18next-browser-languagedetector)--><!--begin::Third Party Plugin(OverlayScrollbars)-->
     <script
       src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
       crossorigin="anonymous"

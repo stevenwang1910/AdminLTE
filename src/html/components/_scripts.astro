@@ -8,7 +8,11 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
 const adminlteJsUrl = deploymentPath + "js/adminlte.js";
 ---
 
-<!--begin::Third Party Plugin(OverlayScrollbars)-->
+<!--begin::Third Party Plugin(i18next)-->
+<script src="https://cdn.jsdelivr.net/npm/i18next@25.6.3/dist/umd/i18next.min.js" crossorigin="anonymous"></script>
+<!--end::Third Party Plugin(i18next)--><!--begin::Third Party Plugin(i18next-browser-languagedetector)-->
+<script src="https://cdn.jsdelivr.net/npm/i18next-browser-languagedetector@8.2.0/dist/umd/i18nextBrowserLanguageDetector.min.js" crossorigin="anonymous"></script>
+<!--end::Third Party Plugin(i18next-browser-languagedetector)--><!--begin::Third Party Plugin(OverlayScrollbars)-->
 <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js" crossorigin="anonymous"></script>
 <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous"></script>
