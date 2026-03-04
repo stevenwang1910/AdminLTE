@@ -1,0 +1,71 @@
+---
+import Head from "@components/_head.astro"
+import Scripts from "@components/_scripts.astro"
+import FileUpload from "@components/javascript/file-upload.astro"
+
+const title = "AdminLTE 4 | File Upload Example"
+const path = "../../../dist"
+const htmlPath = "..";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <Head title={title} path={path} />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+      <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+          <div class="container-fluid">
+            <div class="row mb-2">
+              <div class="col-sm-6">
+                <h1>File Upload Example</h1>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                  <li class="breadcrumb-item"><a href="/">Home</a></li>
+                  <li class="breadcrumb-item active">File Upload</li>
+                </ol>
+              </div>
+            </div>
+          </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">File Upload Component</h3>
+                  </div>
+                  <!-- /.card-header -->
+                  <div class="card-body">
+                    <FileUpload />
+                  </div>
+                  <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+          </div>
+          <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+      </div>
+    </div>
+    <!--end::Wrapper-->
+    <!--begin::Scripts-->
+    <Scripts path={path} />
+    <!--end::Scripts-->
+  </body>
+  <!--end::Body-->
+</html>
