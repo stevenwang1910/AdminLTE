@@ -1,11 +1,6 @@
 ---
-// Smart path resolution: calculate relative path based on directory depth
-const pathname = Astro.url.pathname;
-// Only count directories, not the filename itself
-const pathSegments = pathname.split('/').filter(segment => segment !== '');
-const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0;
-const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
-const adminlteJsUrl = deploymentPath + "js/adminlte.js";
+// Use static path for adminlte.js since Astro needs to resolve it at build time
+const adminlteJsUrl = "./js/adminlte.js";
 ---
 
 <!--begin::Third Party Plugin(OverlayScrollbars)-->
