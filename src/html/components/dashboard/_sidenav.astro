@@ -310,6 +310,15 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
                 <p>General Elements</p>
               </a>
             </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/forms/wizard.html"}
+                class:list={["nav-link", page === "wizard" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Form Wizard</p>
+              </a>
+            </li>
           </ul>
         </li>
         <li class:list={["nav-item", mainPage === "tables" && "menu-open"]}>

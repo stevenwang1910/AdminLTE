@@ -5,8 +5,8 @@ import mdx from '@astrojs/mdx'
 export default defineConfig({
   output: 'static',
   build: {
-    // Example: Generate `page.html` instead of `page/index.html` during build.
-    format: 'file'
+    // Example: Generate `page/index.html` instead of `page.html` during build.
+    format: 'directory'
   },
   compressHTML: false,
   markdown: {
