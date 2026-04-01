@@ -138,13 +138,13 @@
      * Constants
      * ====================================================
      */
-    const DATA_KEY$4 = 'lte.card-widget';
-    const EVENT_KEY$4 = `.${DATA_KEY$4}`;
-    const EVENT_COLLAPSED$2 = `collapsed${EVENT_KEY$4}`;
-    const EVENT_EXPANDED$2 = `expanded${EVENT_KEY$4}`;
-    const EVENT_REMOVE = `remove${EVENT_KEY$4}`;
-    const EVENT_MAXIMIZED$1 = `maximized${EVENT_KEY$4}`;
-    const EVENT_MINIMIZED$1 = `minimized${EVENT_KEY$4}`;
+    const DATA_KEY$5 = 'lte.card-widget';
+    const EVENT_KEY$5 = `.${DATA_KEY$5}`;
+    const EVENT_COLLAPSED$2 = `collapsed${EVENT_KEY$5}`;
+    const EVENT_EXPANDED$2 = `expanded${EVENT_KEY$5}`;
+    const EVENT_REMOVE = `remove${EVENT_KEY$5}`;
+    const EVENT_MAXIMIZED$1 = `maximized${EVENT_KEY$5}`;
+    const EVENT_MINIMIZED$1 = `minimized${EVENT_KEY$5}`;
     const CLASS_NAME_CARD = 'card';
     const CLASS_NAME_COLLAPSED = 'collapsed-card';
     const CLASS_NAME_COLLAPSING = 'collapsing-card';
@@ -325,11 +325,11 @@
      * ------------------------------------------------------------------------
      */
     // const NAME = 'Treeview'
-    const DATA_KEY$3 = 'lte.treeview';
-    const EVENT_KEY$3 = `.${DATA_KEY$3}`;
-    const EVENT_EXPANDED$1 = `expanded${EVENT_KEY$3}`;
-    const EVENT_COLLAPSED$1 = `collapsed${EVENT_KEY$3}`;
-    const EVENT_LOAD_DATA_API = `load${EVENT_KEY$3}`;
+    const DATA_KEY$4 = 'lte.treeview';
+    const EVENT_KEY$4 = `.${DATA_KEY$4}`;
+    const EVENT_EXPANDED$1 = `expanded${EVENT_KEY$4}`;
+    const EVENT_COLLAPSED$1 = `collapsed${EVENT_KEY$4}`;
+    const EVENT_LOAD_DATA_API = `load${EVENT_KEY$4}`;
     const CLASS_NAME_MENU_OPEN$1 = 'menu-open';
     const SELECTOR_NAV_ITEM$1 = '.nav-item';
     const SELECTOR_NAV_LINK = '.nav-link';
@@ -410,7 +410,12 @@
                 const target = event.target;
                 const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
                 const targetLink = target.closest(SELECTOR_NAV_LINK);
+                const targetTreeviewMenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU);
                 const lteToggleElement = event.currentTarget;
+                // Avoid creating Treeview instances on non menu elements
+                if (!targetTreeviewMenu) {
+                    return;
+                }
                 if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
                     event.preventDefault();
                 }
@@ -441,10 +446,10 @@
      * Constants
      * ====================================================
      */
-    const DATA_KEY$2 = 'lte.direct-chat';
-    const EVENT_KEY$2 = `.${DATA_KEY$2}`;
-    const EVENT_EXPANDED = `expanded${EVENT_KEY$2}`;
-    const EVENT_COLLAPSED = `collapsed${EVENT_KEY$2}`;
+    const DATA_KEY$3 = 'lte.direct-chat';
+    const EVENT_KEY$3 = `.${DATA_KEY$3}`;
+    const EVENT_EXPANDED = `expanded${EVENT_KEY$3}`;
+    const EVENT_COLLAPSED = `collapsed${EVENT_KEY$3}`;
     const SELECTOR_DATA_TOGGLE = '[data-lte-toggle="chat-pane"]';
     const SELECTOR_DIRECT_CHAT = '.direct-chat';
     const CLASS_NAME_DIRECT_CHAT_OPEN = 'direct-chat-contacts-open';
@@ -501,10 +506,10 @@
      * Constants
      * ============================================================================
      */
-    const DATA_KEY$1 = 'lte.fullscreen';
-    const EVENT_KEY$1 = `.${DATA_KEY$1}`;
-    const EVENT_MAXIMIZED = `maximized${EVENT_KEY$1}`;
-    const EVENT_MINIMIZED = `minimized${EVENT_KEY$1}`;
+    const DATA_KEY$2 = 'lte.fullscreen';
+    const EVENT_KEY$2 = `.${DATA_KEY$2}`;
+    const EVENT_MAXIMIZED = `maximized${EVENT_KEY$2}`;
+    const EVENT_MINIMIZED = `minimized${EVENT_KEY$2}`;
     const SELECTOR_FULLSCREEN_TOGGLE = '[data-lte-toggle="fullscreen"]';
     const SELECTOR_MAXIMIZE_ICON = '[data-lte-icon="maximize"]';
     const SELECTOR_MINIMIZE_ICON = '[data-lte-icon="minimize"]';
@@ -587,12 +592,12 @@
      * Constants
      * ------------------------------------------------------------------------
      */
-    const DATA_KEY = 'lte.push-menu';
-    const EVENT_KEY = `.${DATA_KEY}`;
-    const EVENT_OPEN = `open${EVENT_KEY}`;
-    const EVENT_COLLAPSE = `collapse${EVENT_KEY}`;
-    const CLASS_NAME_SIDEBAR_MINI = 'sidebar-mini';
-    const CLASS_NAME_SIDEBAR_COLLAPSE = 'sidebar-collapse';
+    const DATA_KEY$1 = 'lte.push-menu';
+    const EVENT_KEY$1 = `.${DATA_KEY$1}`;
+    const EVENT_OPEN = `open${EVENT_KEY$1}`;
+    const EVENT_COLLAPSE = `collapse${EVENT_KEY$1}`;
+    const CLASS_NAME_SIDEBAR_MINI$1 = 'sidebar-mini';
+    const CLASS_NAME_SIDEBAR_COLLAPSE$1 = 'sidebar-collapse';
     const CLASS_NAME_SIDEBAR_OPEN = 'sidebar-open';
     const CLASS_NAME_SIDEBAR_EXPAND = 'sidebar-expand';
     const CLASS_NAME_SIDEBAR_OVERLAY = 'sidebar-overlay';
@@ -634,14 +639,14 @@
         }
         expand() {
             const event = new Event(EVENT_OPEN);
-            document.body.classList.remove(CLASS_NAME_SIDEBAR_COLLAPSE);
+            document.body.classList.remove(CLASS_NAME_SIDEBAR_COLLAPSE$1);
             document.body.classList.add(CLASS_NAME_SIDEBAR_OPEN);
             this._element.dispatchEvent(event);
         }
         collapse() {
             const event = new Event(EVENT_COLLAPSE);
             document.body.classList.remove(CLASS_NAME_SIDEBAR_OPEN);
-            document.body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE);
+            document.body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE$1);
             this._element.dispatchEvent(event);
         }
         addSidebarBreakPoint() {
@@ -660,16 +665,16 @@
                 }
             }
             else {
-                if (!document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI)) {
+                if (!document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI$1)) {
                     this.expand();
                 }
-                if (document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI) && document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE)) {
+                if (document.body.classList.contains(CLASS_NAME_SIDEBAR_MINI$1) && document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE$1)) {
                     this.collapse();
                 }
             }
         }
         toggle() {
-            if (document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE)) {
+            if (document.body.classList.contains(CLASS_NAME_SIDEBAR_COLLAPSE$1)) {
                 this.expand();
             }
             else {
@@ -1021,10 +1026,13 @@
                         label.append(indicator);
                     }
                 }
-                // Handle invalid states
-                htmlInput.addEventListener('invalid', () => {
-                    this.handleFormError(htmlInput);
-                });
+                // Handle invalid state unless the element explicitly opts out via the
+                // 'disable-adminlte-validations' class.
+                if (!htmlInput.classList.contains('disable-adminlte-validations')) {
+                    htmlInput.addEventListener('invalid', () => {
+                        this.handleFormError(htmlInput);
+                    });
+                }
             });
         }
         handleFormError(input) {
@@ -1035,7 +1043,11 @@
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
                 errorElement.setAttribute('role', 'alert');
-                input.parentNode?.insertBefore(errorElement, input.nextSibling);
+                // Always append the error element as the last child of the parent.
+                // This prevents breaking layouts where inputs use Bootstrap's
+                // `.input-group-text` decorators, ensuring the error stays below
+                // the entire input group.
+                input.parentNode?.append(errorElement);
             }
             errorElement.textContent = input.validationMessage;
             input.setAttribute('aria-describedby', errorId);
@@ -1148,6 +1160,271 @@
     };
 
     /**
+     * --------------------------------------------
+     * @file AdminLTE theme-manager.ts
+     * @description Theme manager for AdminLTE.
+     * @license MIT
+     * --------------------------------------------
+     */
+    /**
+     * ------------------------------------------------------------------------
+     * Constants
+     * ------------------------------------------------------------------------
+     */
+    const DATA_KEY = 'lte.theme-manager';
+    const EVENT_KEY = `.${DATA_KEY}`;
+    const EVENT_THEME_CHANGED = `themeChanged${EVENT_KEY}`;
+    const EVENT_LAYOUT_CHANGED = `layoutChanged${EVENT_KEY}`;
+    const EVENT_SIDEBAR_MODE_CHANGED = `sidebarModeChanged${EVENT_KEY}`;
+    const STORAGE_KEY = 'adminlte.settings';
+    // Theme constants
+    const THEME_LIGHT = 'light';
+    const THEME_DARK = 'dark';
+    const THEME_SYSTEM = 'system';
+    // Layout constants
+    const LAYOUT_FIXED = 'fixed';
+    const LAYOUT_FLUID = 'fluid';
+    // Sidebar mode constants
+    const SIDEBAR_MODE_EXPANDED = 'expanded';
+    const SIDEBAR_MODE_COLLAPSED = 'collapsed';
+    const SIDEBAR_MODE_MINI = 'mini';
+    // CSS class names
+    const CLASS_NAME_THEME_DARK = 'dark-mode';
+    const CLASS_NAME_LAYOUT_FIXED = 'layout-fixed';
+    const CLASS_NAME_SIDEBAR_MINI = 'sidebar-mini';
+    const CLASS_NAME_SIDEBAR_COLLAPSE = 'sidebar-collapse';
+    const DefaultSettings = {
+        theme: THEME_LIGHT,
+        layout: LAYOUT_FLUID,
+        sidebarMode: SIDEBAR_MODE_EXPANDED,
+        fontSize: 16
+    };
+    /**
+     * Class Definition
+     * ====================================================
+     */
+    class ThemeManager {
+        _settings;
+        constructor() {
+            this._settings = this.loadSettings();
+        }
+        /**
+         * Load settings from localStorage
+         */
+        loadSettings() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    return { ...DefaultSettings, ...JSON.parse(stored) };
+                }
+            }
+            catch (error) {
+                console.error('Failed to load settings from localStorage:', error);
+            }
+            return DefaultSettings;
+        }
+        /**
+         * Save settings to localStorage
+         */
+        saveSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(this._settings));
+            }
+            catch (error) {
+                console.error('Failed to save settings to localStorage:', error);
+            }
+        }
+        /**
+         * Apply current settings
+         */
+        applySettings() {
+            this.applyTheme();
+            this.applyLayout();
+            this.applySidebarMode();
+            this.applyFontSize();
+        }
+        /**
+         * Apply theme
+         */
+        applyTheme() {
+            const root = document.documentElement;
+            const body = document.body;
+            // Remove existing theme classes
+            body.classList.remove(CLASS_NAME_THEME_DARK);
+            // Determine the actual theme to apply
+            let themeToApply = this._settings.theme;
+            if (themeToApply === THEME_SYSTEM) {
+                themeToApply = window.matchMedia('(prefers-color-scheme: dark)').matches ? THEME_DARK : THEME_LIGHT;
+            }
+            // Apply theme class
+            if (themeToApply === THEME_DARK) {
+                body.classList.add(CLASS_NAME_THEME_DARK);
+            }
+            // Dispatch event
+            const event = new CustomEvent(EVENT_THEME_CHANGED, { detail: { theme: themeToApply } });
+            root.dispatchEvent(event);
+        }
+        /**
+         * Apply layout mode
+         */
+        applyLayout() {
+            const root = document.documentElement;
+            const body = document.body;
+            // Remove existing layout classes
+            body.classList.remove(CLASS_NAME_LAYOUT_FIXED);
+            // Apply layout class
+            if (this._settings.layout === LAYOUT_FIXED) {
+                body.classList.add(CLASS_NAME_LAYOUT_FIXED);
+            }
+            // Dispatch event
+            const event = new CustomEvent(EVENT_LAYOUT_CHANGED, { detail: { layout: this._settings.layout } });
+            root.dispatchEvent(event);
+        }
+        /**
+         * Apply sidebar mode
+         */
+        applySidebarMode() {
+            const root = document.documentElement;
+            const body = document.body;
+            // Remove existing sidebar classes
+            body.classList.remove(CLASS_NAME_SIDEBAR_MINI, CLASS_NAME_SIDEBAR_COLLAPSE);
+            // Apply sidebar classes
+            switch (this._settings.sidebarMode) {
+                case SIDEBAR_MODE_MINI:
+                    body.classList.add(CLASS_NAME_SIDEBAR_MINI);
+                    break;
+                case SIDEBAR_MODE_COLLAPSED:
+                    body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE);
+                    break;
+            }
+            // Dispatch event
+            const event = new CustomEvent(EVENT_SIDEBAR_MODE_CHANGED, { detail: { sidebarMode: this._settings.sidebarMode } });
+            root.dispatchEvent(event);
+        }
+        /**
+         * Apply font size
+         */
+        applyFontSize() {
+            const root = document.documentElement;
+            root.style.fontSize = `${this._settings.fontSize}px`;
+        }
+        /**
+         * Set theme
+         */
+        setTheme(theme) {
+            this._settings.theme = theme;
+            this.saveSettings();
+            this.applyTheme();
+        }
+        /**
+         * Set layout mode
+         */
+        setLayout(layout) {
+            this._settings.layout = layout;
+            this.saveSettings();
+            this.applyLayout();
+        }
+        /**
+         * Set sidebar mode
+         */
+        setSidebarMode(mode) {
+            this._settings.sidebarMode = mode;
+            this.saveSettings();
+            this.applySidebarMode();
+        }
+        /**
+         * Set font size
+         */
+        setFontSize(size) {
+            this._settings.fontSize = Math.max(12, Math.min(24, size)); // Clamp between 12px and 24px
+            this.saveSettings();
+            this.applyFontSize();
+        }
+        /**
+         * Get current settings
+         */
+        getSettings() {
+            return { ...this._settings };
+        }
+        /**
+         * Reset settings to default values
+         */
+        resetSettings() {
+            this._settings = { ...DefaultSettings };
+            this.saveSettings();
+        }
+    }
+    /**
+     * ------------------------------------------------------------------------
+     * Data Api implementation
+     * ------------------------------------------------------------------------
+     */
+    onDOMContentLoaded(() => {
+        const themeManager = new ThemeManager();
+        themeManager.applySettings();
+        window.AdminLTE = window.AdminLTE || {};
+        window.AdminLTE.ThemeManager = themeManager;
+        // Add event listener for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (themeManager.getSettings().theme === THEME_SYSTEM) {
+                themeManager.applyTheme();
+            }
+        });
+        // Initialize theme manager controls
+        const themeSelectors = document.querySelectorAll('[data-lte-theme]');
+        themeSelectors.forEach(selector => {
+            selector.addEventListener('click', (event) => {
+                const target = event.currentTarget;
+                const theme = target.dataset.lteTheme;
+                if (theme) {
+                    themeManager.setTheme(theme);
+                }
+            });
+        });
+        // Initialize layout controls
+        const layoutSelectors = document.querySelectorAll('[data-lte-layout]');
+        layoutSelectors.forEach(selector => {
+            selector.addEventListener('click', (event) => {
+                const target = event.currentTarget;
+                const layout = target.dataset.lteLayout;
+                if (layout) {
+                    themeManager.setLayout(layout);
+                }
+            });
+        });
+        // Initialize sidebar mode controls
+        const sidebarModeSelectors = document.querySelectorAll('[data-lte-sidebar-mode]');
+        sidebarModeSelectors.forEach(selector => {
+            selector.addEventListener('click', (event) => {
+                const target = event.currentTarget;
+                const mode = target.dataset.lteSidebarMode;
+                if (mode) {
+                    themeManager.setSidebarMode(mode);
+                }
+            });
+        });
+        // Initialize font size controls
+        const fontSizeSelectors = document.querySelectorAll('[data-lte-font-size]');
+        fontSizeSelectors.forEach(selector => {
+            selector.addEventListener('click', (event) => {
+                const target = event.currentTarget;
+                const size = parseInt(target.dataset.lteFontSize || '16', 10);
+                themeManager.setFontSize(size);
+            });
+        });
+        // Initialize font size slider
+        const fontSizeSlider = document.querySelector('[data-lte-font-size-slider]');
+        if (fontSizeSlider) {
+            fontSizeSlider.value = themeManager.getSettings().fontSize.toString();
+            fontSizeSlider.addEventListener('input', (event) => {
+                const target = event.currentTarget;
+                const size = parseInt(target.value, 10);
+                themeManager.setFontSize(size);
+            });
+        }
+    });
+
+    /**
      * AdminLTE v4.0.0-rc5
      * Author: Colorlib
      * Website: AdminLTE.io <https://adminlte.io>
@@ -1160,6 +1437,12 @@
          */
         const layout = new Layout(document.body);
         layout.holdTransition();
+        /**
+         * Initialize Theme Manager
+         * -------------------------------
+         */
+        const themeManager = new ThemeManager();
+        themeManager.applySettings();
         /**
          * Initialize Accessibility Features - WCAG 2.1 AA Compliance
          * --------------------------------------------------------
@@ -1184,6 +1467,7 @@
     exports.FullScreen = FullScreen;
     exports.Layout = Layout;
     exports.PushMenu = PushMenu;
+    exports.ThemeManager = ThemeManager;
     exports.Treeview = Treeview;
     exports.initAccessibility = initAccessibility;
 

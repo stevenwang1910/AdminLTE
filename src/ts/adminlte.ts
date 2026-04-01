@@ -6,6 +6,7 @@ import DirectChat from './direct-chat.js'
 import FullScreen from './fullscreen.js'
 import PushMenu from './push-menu.js'
 import { initAccessibility } from './accessibility.js'
+import ThemeManager from './theme-manager.js'
 
 /**
  * AdminLTE v4.0.0-rc5
@@ -21,7 +22,14 @@ onDOMContentLoaded(() => {
    */
   const layout = new Layout(document.body)
   layout.holdTransition()
-  
+
+  /**
+   * Initialize Theme Manager
+   * -------------------------------
+   */
+  const themeManager = new ThemeManager()
+  themeManager.applySettings()
+
   /**
    * Initialize Accessibility Features - WCAG 2.1 AA Compliance
    * --------------------------------------------------------
@@ -33,10 +41,10 @@ onDOMContentLoaded(() => {
     keyboardNavigation: true,
     reducedMotion: true
   })
-  
+
   // Add semantic landmarks
   accessibilityManager.addLandmarks()
-  
+
   // Mark app as loaded after initialization
   setTimeout(() => {
     document.body.classList.add('app-loaded')
@@ -50,5 +58,6 @@ export {
   DirectChat,
   FullScreen,
   PushMenu,
+  ThemeManager,
   initAccessibility
 }
